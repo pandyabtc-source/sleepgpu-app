@@ -1525,6 +1525,7 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip";
 var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，收款信息与收益均记录于账号下。");return false;}
@@ -1546,7 +1547,7 @@ $("#downloadBtn").addEventListener("click",function(){
   var boxes=$$("[data-consent]");
   var done=boxes.filter(function(b){return b.getAttribute("aria-pressed")==="true"}).length;
   if(done<boxes.length){toast("请先逐项确认上面的知情事项（已确认 "+done+"/"+boxes.length+" 项）");return;}
-  toast("正在准备下载…");
+  toast("正在跳转 GitHub 下载…");window.location.href=SG_GITHUB_MAIN;return;/* sg-github-direct */
   api("/download-ticket",{}).then(function(j){
     var fallback="https://gpu.x-mining.ru/api/download?ticket="+encodeURIComponent(j.ticket);
     if(!j.cdn_url||!j.size){window.location.href=fallback;return;}
@@ -1561,8 +1562,8 @@ $("#downloadBtn").addEventListener("click",function(){
       toast("下载中 "+pct+"% · "+sp.toFixed(2)+" MB/s");
       if(!sgSwitched&&el>25&&sp<0.1&&pct<50){
         sgSwitched=true;
-        toast("下载太慢，自动切换国内镜像…");
-        window.location.href=SG_MIRROR_MAIN;
+        toast("下载太慢，自动跳转 GitHub 下载…");
+        window.location.href=SG_GITHUB_MAIN;
       }
     }
     function part(i){
@@ -1611,8 +1612,8 @@ $("#downloadBtn").addEventListener("click",function(){
       a.href=URL.createObjectURL(blob);a.download=NAME;a.click();
       toast("下载完成。解压后双击打开，登录账号 "+currentUser.id+"，点「开始出租」就行。");
     }).catch(function(){
-      toast("官网下载失败，自动切换国内镜像…");
-      window.location.href=SG_MIRROR_MAIN;
+      toast("官网下载失败，自动跳转 GitHub 下载…");
+      window.location.href=SG_GITHUB_MAIN;
     });
   }).catch(function(e){toast(e.message)});
 });
