@@ -635,6 +635,7 @@ section.block{padding-top:68px}
   .alert{padding:20px}
 }
 </style>
+<style>/* sg-mirror-v1 */.sg-mirror{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}.sg-mirror-link{padding:6px 14px;border:1px solid rgba(94,234,212,.45);border-radius:999px;color:#5eead4;text-decoration:none;font-size:14px}.sg-mirror-link:hover{background:rgba(94,234,212,.12)}</style>
 </head>
 <body>
 
@@ -943,6 +944,8 @@ section.block{padding-top:68px}
         </button>
       </div>
       <button class="btn primary download-btn main-cta" id="downloadBtn">免费下载客户端</button>
+      <!-- sg-mirror-v1 -->
+      <p class="note sg-mirror">下载慢或下不动？换国内镜像：<a class="sg-mirror-link" href="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip" target="_blank" rel="noopener">线路一</a><a class="sg-mirror-link" href="https://edgeone.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip" target="_blank" rel="noopener">线路二</a><a class="sg-mirror-link" href="https://hk.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip" target="_blank" rel="noopener">线路三</a><a class="sg-mirror-link" href="https://cdn.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip" target="_blank" rel="noopener">线路四</a><a class="sg-mirror-link" href="https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip" target="_blank" rel="noopener">GitHub直连</a></p>
       <p class="note" id="downloadHint">请先注册 / 登录、绑定收款方式并逐项确认上述事项，即可下载。安装后请使用注册账号登录。</p>
       <p class="antivirus-note"><b>杀毒软件安全提示：</b>客户端未进行代码签名时，Windows 或杀毒软件可能弹出拦截提示。请选择「更多信息 → 仍要运行」，并将 SleepGPU 加入杀毒软件信任名单；请勿关闭杀毒软件。客户端仅在用户启动后运行，可随时停止并完整卸载。</p>
     </article>
@@ -1521,6 +1524,22 @@ $$("[data-consent]").forEach(function(b){
     refreshDownload();
   });
 });
+/* sg-mirror-v1: 国内镜像兜底 */
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v20/SleepGPU-client-v20.zip";
+function sgMirrorGate(){
+  if(!currentUser){openAuth("register");toast("请先注册或登录账号，收款信息与收益均记录于账号下。");return false;}
+  if(!payoutSaved){document.getElementById("payout").scrollIntoView({behavior:"smooth"});toast("请先将收款方式绑定至账号，再下载客户端。");return false;}
+  var boxes=$$("[data-consent]");
+  var done=boxes.filter(function(b){return b.getAttribute("aria-pressed")==="true"}).length;
+  if(done<boxes.length){toast("请先逐项确认上面的知情事项（已确认 "+done+"/"+boxes.length+" 项）");return false;}
+  return true;
+}
+$$(".sg-mirror-link").forEach(function(a){
+  a.addEventListener("click",function(ev){
+    if(!sgMirrorGate()){ev.preventDefault();return;}
+    toast("正在通过国内镜像下载…");
+  });
+});
 $("#downloadBtn").addEventListener("click",function(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，收款信息与收益均记录于账号下。");return;}
   if(!payoutSaved){document.getElementById("payout").scrollIntoView({behavior:"smooth"});toast("请先将收款方式绑定至账号，再下载客户端。");return;}
@@ -1534,10 +1553,17 @@ $("#downloadBtn").addEventListener("click",function(){
     /* sg-perf-v1: 8 线程分片并行拉 CDN 缓存, 不再跳 gpu-api 首跳 */
     var SIZE=j.size,NAME=j.name||"SleepGPU客户端.zip",per=262144,
         N=Math.ceil(SIZE/per),parts=new Array(N),doneB=0,next=0,t0=Date.now();
+    var sgSwitched=false;
     function prog(){
       var pct=Math.min(100,Math.round(doneB/SIZE*100));
-      var sp=doneB/1048576/Math.max(1,(Date.now()-t0)/1000);
+      var el=(Date.now()-t0)/1000;
+      var sp=doneB/1048576/Math.max(1,el);
       toast("下载中 "+pct+"% · "+sp.toFixed(2)+" MB/s");
+      if(!sgSwitched&&el>25&&sp<0.1&&pct<50){
+        sgSwitched=true;
+        toast("下载太慢，自动切换国内镜像…");
+        window.location.href=SG_MIRROR_MAIN;
+      }
     }
     function part(i){
       var a=i*per,b=Math.min(SIZE-1,a+per-1),want=b-a+1;
@@ -1585,8 +1611,8 @@ $("#downloadBtn").addEventListener("click",function(){
       a.href=URL.createObjectURL(blob);a.download=NAME;a.click();
       toast("下载完成。解压后双击打开，登录账号 "+currentUser.id+"，点「开始出租」就行。");
     }).catch(function(){
-      toast("加速下载失败，切换普通下载…");
-      window.location.href=fallback;
+      toast("官网下载失败，自动切换国内镜像…");
+      window.location.href=SG_MIRROR_MAIN;
     });
   }).catch(function(e){toast(e.message)});
 });
