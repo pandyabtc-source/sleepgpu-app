@@ -1667,9 +1667,11 @@ function loadEarnings(){
     if(e.gpus&&e.gpus.length)$("#acctDevice").textContent="已绑定 · "+e.gpus.join(" + ");
     $("#earnPaid").innerHTML=e.paid_records.length?
       "<b>已打款记录</b>"+e.paid_records.map(function(r){
-        var amt=window.__sgLang==="en"
-          ?(r.tokens!=null?fmtTok(r.tokens,2)+" Token \u2192 ":"")+(r.usdt?r.usdt.toFixed(4)+" USDT":"")+" paid"
-          :(r.tokens!=null?fmtTok(r.tokens,2)+" Token \u2192 ":"")+(r.cny?r.cny.toFixed(2)+" CNY":"")+(r.usdt&&!r.cny?" \u00b7 "+r.usdt.toFixed(4)+" USDT":"")+" \u5df2\u6253\u6b3e";
+        var _parts=[];if(r.tokens!=null)_parts.push(fmtTok(r.tokens,2)+" Token");
+        var _money=window.__sgLang==="en"?(r.usdt?r.usdt.toFixed(4)+" USDT":"")
+          :[r.cny?r.cny.toFixed(2)+" CNY":"",r.usdt?r.usdt.toFixed(4)+" USDT":""].filter(Boolean).join(" \u00b7 ");
+        if(_money)_parts.push(_money);
+        var amt=(_parts.length?_parts.join(" \u2192 ")+" ":"")+(window.__sgLang==="en"?"paid":"\u5df2\u6253\u6b3e");
         return '<div class="acct-row"><span>'+new Date(r.ts*1000).toLocaleDateString()+
           (r.method?" · "+escapeHtml(r.method):"")+'</span><b>'+amt+"</b></div>";
       }).join(""):'<p class="note">暂无已打款记录，Token 累计后于每周一结算。</p>';
@@ -1682,7 +1684,7 @@ function loadEarnings(){
     }
     if(e.updated_at)$("#earnNote").textContent="Token 每小时更新一次，上次更新 "+
       new Date(e.updated_at*1000).toLocaleString()+"；每周一按结算日换算价兑换至绑定的收款方式，换算价浮动，页面预估不作保底承诺。";
-  }).catch(function(){if(!RATE_PER_SCORE_DAY){RATE_PER_SCORE_DAY=0.01234;renderCalc();renderCards();renderTicker();}});
+  }).catch(function(){if(!RATE_PER_SCORE_DAY){RATE_PER_SCORE_DAY=0.0119278;renderCalc();renderCards();renderTicker();}});
 }
 /* sg-account-state: 标题/步骤条/按钮随登录与收款状态变 */
 /* sg-payout-collapse: 已绑收款只显示摘要+修改按钮，点修改展开表单 */
