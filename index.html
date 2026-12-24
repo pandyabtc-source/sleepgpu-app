@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><!-- sg-download-direct-v2 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -1547,75 +1548,7 @@ $("#downloadBtn").addEventListener("click",function(){
   var boxes=$$("[data-consent]");
   var done=boxes.filter(function(b){return b.getAttribute("aria-pressed")==="true"}).length;
   if(done<boxes.length){toast("请先逐项确认上面的知情事项（已确认 "+done+"/"+boxes.length+" 项）");return;}
-  toast("正在跳转 GitHub 下载…");window.location.href=SG_GITHUB_MAIN;return;/* sg-github-direct */
-  api("/download-ticket",{}).then(function(j){
-    var fallback="https://gpu.x-mining.ru/api/download?ticket="+encodeURIComponent(j.ticket);
-    if(!j.cdn_url||!j.size){window.location.href=fallback;return;}
-    /* sg-perf-v1: 8 线程分片并行拉 CDN 缓存, 不再跳 gpu-api 首跳 */
-    var SIZE=j.size,NAME=j.name||"SleepGPU客户端.zip",per=262144,
-        N=Math.ceil(SIZE/per),parts=new Array(N),doneB=0,next=0,t0=Date.now();
-    var sgSwitched=false;
-    function prog(){
-      var pct=Math.min(100,Math.round(doneB/SIZE*100));
-      var el=(Date.now()-t0)/1000;
-      var sp=doneB/1048576/Math.max(1,el);
-      toast("下载中 "+pct+"% · "+sp.toFixed(2)+" MB/s");
-      if(!sgSwitched&&el>25&&sp<0.1&&pct<50){
-        sgSwitched=true;
-        toast("下载太慢，自动跳转 GitHub 下载…");
-        window.location.href=SG_GITHUB_MAIN;
-      }
-    }
-    function part(i){
-      var a=i*per,b=Math.min(SIZE-1,a+per-1),want=b-a+1;
-      function attempt(n){
-        var got=0;
-        var ctl=("AbortController" in window)?new AbortController():null;
-        var timer=null;
-        function arm(){if(!ctl)return;clearTimeout(timer);
-          timer=setTimeout(function(){ctl.abort();},20000);}
-        arm(); /* 停滞超时: 20秒无数据才断, 慢但在下不断 */
-        var opt={headers:{Range:"bytes="+a+"-"+b}};
-        if(ctl)opt.signal=ctl.signal;
-        return fetch(j.cdn_url,opt).then(function(r){
-          if(r.status!==206&&r.status!==200)throw new Error(r.status);
-          if(r.status===200)return r.arrayBuffer().then(function(buf){
-            if(timer)clearTimeout(timer);
-            parts[0]=buf;doneB=SIZE;next=N;prog();});
-          var chunks=[],reader=r.body.getReader();
-          function rd(){return reader.read().then(function(res){
-            if(res.done)return;
-            chunks.push(res.value);got+=res.value.byteLength;
-            doneB+=res.value.byteLength;arm();prog();return rd();});}
-          return rd().then(function(){
-            if(timer)clearTimeout(timer);
-            if(got!==want)throw new Error("size");
-            parts[i]=new Blob(chunks);});
-        }).catch(function(e){
-          if(timer)clearTimeout(timer);
-          doneB-=got;
-          if(n>=5)throw e;
-          return new Promise(function(res){setTimeout(res,1000*(n+1));})
-            .then(function(){return attempt(n+1);});
-        });
-      }
-      return attempt(0);
-    }
-    function worker(){
-      if(next>=N)return Promise.resolve();
-      return part(next++).then(worker);
-    }
-    var ws=[];for(var w=0;w<16;w++)ws.push(worker());
-    Promise.all(ws).then(function(){
-      var blob=new Blob(parts.filter(Boolean),{type:"application/zip"});
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);a.download=NAME;a.click();
-      toast("下载完成。解压后双击打开，登录账号 "+currentUser.id+"，点「开始出租」就行。");
-    }).catch(function(){
-      toast("官网下载失败，自动跳转 GitHub 下载…");
-      window.location.href=SG_GITHUB_MAIN;
-    });
-  }).catch(function(e){toast(e.message)});
+  toast("正在跳转 GitHub 下载…");window.location.href=SG_GITHUB_MAIN;return;/* sg-github-direct sg-download-direct-v2 */
 });
 function goDownload(){document.getElementById("download").scrollIntoView({behavior:"smooth"})}
 $("#heroDownloadBtn").addEventListener("click",goDownload);
