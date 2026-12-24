@@ -1533,7 +1533,7 @@ $("#downloadBtn").addEventListener("click",function(){
     var fallback="https://gpu.x-mining.ru/api/download?ticket="+encodeURIComponent(j.ticket);
     if(!j.cdn_url||!j.size){window.location.href=fallback;return;}
     /* sg-perf-v1: 8 线程分片并行拉 CDN 缓存, 不再跳 gpu-api 首跳 */
-    var SIZE=j.size,NAME=j.name||"SleepGPU客户端.zip",per=1048576,
+    var SIZE=j.size,NAME=j.name||"SleepGPU客户端.zip",per=262144,
         N=Math.ceil(SIZE/per),parts=new Array(N),doneB=0,next=0,t0=Date.now();
     function prog(){
       var pct=Math.min(100,Math.round(doneB/SIZE*100));
@@ -1545,7 +1545,10 @@ $("#downloadBtn").addEventListener("click",function(){
       function attempt(n){
         var got=0;
         var ctl=("AbortController" in window)?new AbortController():null;
-        var timer=ctl?setTimeout(function(){ctl.abort();},n===0?20000:120000):null;
+        var timer=null;
+        function arm(){if(!ctl)return;clearTimeout(timer);
+          timer=setTimeout(function(){ctl.abort();},20000);}
+        arm(); /* 停滞超时: 20秒无数据才断, 慢但在下不断 */
         var opt={headers:{Range:"bytes="+a+"-"+b}};
         if(ctl)opt.signal=ctl.signal;
         return fetch(j.cdn_url,opt).then(function(r){
@@ -1557,7 +1560,7 @@ $("#downloadBtn").addEventListener("click",function(){
           function rd(){return reader.read().then(function(res){
             if(res.done)return;
             chunks.push(res.value);got+=res.value.byteLength;
-            doneB+=res.value.byteLength;prog();return rd();});}
+            doneB+=res.value.byteLength;arm();prog();return rd();});}
           return rd().then(function(){
             if(timer)clearTimeout(timer);
             if(got!==want)throw new Error("size");
@@ -1576,7 +1579,7 @@ $("#downloadBtn").addEventListener("click",function(){
       if(next>=N)return Promise.resolve();
       return part(next++).then(worker);
     }
-    var ws=[];for(var w=0;w<8;w++)ws.push(worker());
+    var ws=[];for(var w=0;w<16;w++)ws.push(worker());
     Promise.all(ws).then(function(){
       var blob=new Blob(parts.filter(Boolean),{type:"application/zip"});
       var a=document.createElement("a");
