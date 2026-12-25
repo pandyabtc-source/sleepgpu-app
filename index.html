@@ -688,7 +688,7 @@ section.block{padding-top:68px}
     <div class="card example" aria-label="收益示例">
       <div class="ex-label">Token 示例：<span id="exModel">GeForce RTX 5090</span> 运行 24 小时预计获得</div>
       <div class="ex-money"><span id="hero24">—</span></div><div class="tok-est" id="hero24Est"></div>
-      <div class="ex-sub">Token 为内部记账单位，不可交易转让；CNY 为按当前换算价的预估，实际浮动不保底 · 每周一按结算日换算价兑换</div>
+      <div class="ex-sub">Token 为内部记账单位，不可交易转让；CNY 为按当日定价的预估，实际浮动不保底 · 每日定价锁定，每周一打款</div>
     </div>
 
     <div class="hero-cta">
@@ -720,7 +720,7 @@ section.block{padding-top:68px}
         <ul class="calc-points">
           <li><b>连续运行 24 小时</b><span>所有型号统一按 24 小时估算，便于横向比较。</span></li>
           <li><b>不用等派单</b><span>在线即按有效份额累计 Token，暂停、停止或掉线立即冻结。</span></li>
-          <li><b>每周一统一结算</b><span>按结算日换算价兑换 Token，未达门槛顺延累计。</span></li>
+          <li><b>每周一统一结算</b><span>每日定价锁定当日收益，周一打款，未达门槛顺延累计。</span></li>
         </ul>
       </div>
       <div class="calc-right" aria-live="polite">
@@ -730,8 +730,8 @@ section.block{padding-top:68px}
         <div class="money-row"><span>连续运行 30 天预计 Token</span><b><span id="cMonth">—</span><small class="tok-est" id="cMonthEst"></small></b></div>
         <div class="money-row"><span>结算日</span><b>每周一</b></div>
         <div class="money-row big"><span>运行 24 小时预计 Token</span><b><span id="c24">—</span><small class="tok-est" id="c24Est"></small></b></div>
-        <p class="note">本页 Token 按 1 TH/s 有效算力运行 24 小时 = 10 Token 估算，CNY / USDT 为按当前换算价的预估（已扣除平台服务费后的净换算价），不构成收益承诺：Token 换算价随任务产出浮动，不作保底承诺。每周一按结算日换算价兑换结算。</p>
-        <p class="note" id="tokenPriceLine">当前换算价：1 Token ≈ 0.00759 CNY / 0.001193 USDT（浮动，结算日按当日换算价兑换）</p>
+        <p class="note">本页 Token 按矿池有效份额估算（1 个有效份额 = 100 Token），CNY / USDT 为按当日定价的预估（Gate 实际卖出价下浮 2% 结算价差、已扣除平台服务费），不构成收益承诺：Token 换算价随任务产出浮动，不作保底承诺。每日定价锁定当日收益，每周一统一打款。</p>
+        <p class="note" id="tokenPriceLine">当日定价：1 Token ≈ 0.00008166 CNY / 0.00001219 USDT（每日 Gate 实际卖出价下浮 2% 结算价差）</p>
         <div style="margin-top:16px">
           <b>换算曲线</b> <small>所选显卡运行 24 小时 Token 换算预估（CNY）</small>
           <canvas id="earnChart" width="640" height="220" style="width:100%;height:auto;display:block;margin-top:8px"></canvas>
@@ -804,7 +804,7 @@ section.block{padding-top:68px}
           <div class="acct-row"><span>本周佣金 Token</span><b id="inviteCommissionWeek">—</b></div>
         </div>
         <div id="earnPaid" style="margin-top:10px"></div>
-        <p class="note" id="earnNote">Token 每小时更新一次，每周一按结算日换算价兑换至绑定的收款方式；换算价浮动，页面预估不作保底承诺。</p>
+        <p class="note" id="earnNote">Token 每小时更新一次，每日定价锁定当日收益，每周一支付至绑定的收款方式；定价浮动，页面预估不作保底承诺。</p>
         <div class="flow" aria-label="下一步">
           <span id="flowAccount">账号已创建</span><i>→</i><span id="flowPayout">绑定收款方式</span><i>→</i><span id="flowDownload">下载桌面客户端</span><i>→</i><span id="flowClientLogin">客户端登录本账号</span><i>→</i><span id="flowStart">在客户端内启动任务</span>
         </div>
@@ -813,7 +813,7 @@ section.block{padding-top:68px}
           <button class="btn" id="acctPayoutBtn">设置 / 修改收款方式</button>
           <button class="btn danger" id="acctLogoutBtn">退出登录</button>
         </div>
-        <p class="note">运行时长以桌面客户端上报至本账号的记录为准，Token 每周一按账号累计、按结算日换算价兑换结算。</p>
+        <p class="note">运行时长以桌面客户端上报至本账号的记录为准，Token 按账号累计、每日定价锁定，每周一兑换结算。</p>
       </div>
     </article>
   </section>
@@ -822,7 +822,7 @@ section.block{padding-top:68px}
   <section class="block" id="payout">
     <div class="block-head">
       <h2 id="payoutTitle">第二步：设置收款方式</h2>
-      <p>请选择一种收款方式并填写完整，Token 将于每周一按结算日换算价兑换并支付至该账户（CNY 结算汇率已下浮 5%）。新用户首次结算<b>预估达到 20 CNY 即可支付</b>（仅限一次），此后预估达到 50 CNY 后支付；未达门槛的 Token 将顺延累计至下一周。选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。</p>
+      <p>请选择一种收款方式并填写完整，Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一统一支付至该账户。新用户首次结算<b>预估达到 20 CNY 即可支付</b>（仅限一次），此后预估达到 50 CNY 后支付；未达门槛的 Token 将顺延累计至下一周。选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。</p>
     </div>
         <article class="card payout" id="payBoundSummary" hidden>
       <div class="pay-saved on" style="margin:0">
@@ -839,12 +839,12 @@ section.block{padding-top:68px}
     <article class="card withdraw-card" id="withdrawCard" aria-label="提现规则">
       <h3>提现规则</h3>
       <div class="withdraw-grid">
-        <div><b>每周一结算</b><p>Token 按周一至周日累计，于下一周周一按结算日换算价兑换并支付至绑定的收款方式（CNY 结算汇率已下浮 5%）。</p></div>
+        <div><b>每周一结算</b><p>Token 按周一至周日累计、每日定价锁定，于下一周周一支付至绑定的收款方式（Gate 实际卖出价下浮 2% 结算价差）。</p></div>
         <div><b>常规门槛</b><p>Token 预估累计达到 <strong>50 CNY</strong> 后支付。</p></div>
         <div><b>首次结算门槛</b><p>新用户首次结算 Token 预估达到 <strong>20 CNY</strong> 即可支付，仅限一次。</p></div>
         <div><b>未达门槛顺延</b><p>未达门槛的 Token 顺延至下一周继续累计，不予清零；中途停止的，已获得 Token 照常计入当周。</p></div>
       </div>
-      <p class="withdraw-methods">收款方式四选一：支付宝收款码 · 微信收款码 · 银行卡 · USDT 钱包（Plasma / OKX Chain / 币安链）。每周一 Token 按结算日换算价兑换后支付至绑定的收款方式；选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。</p>
+      <p class="withdraw-methods">收款方式四选一：支付宝收款码 · 微信收款码 · 银行卡 · USDT 钱包（Plasma / OKX Chain / 币安链）。Token 每日定价锁定，每周一支付至绑定的收款方式；选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。</p>
     </article>
     <article class="card payout" id="payoutFormCard">
       <div class="pay-tabs" role="tablist" aria-label="收款方式">
@@ -858,7 +858,7 @@ section.block{padding-top:68px}
         <div class="qr-upload">
           <div class="qr-preview" id="alipayQrPreview">支付宝<br>收款码预览</div>
           <div class="qr-upload-main">
-            <p><b>请上传支付宝收款码</b>，无需填写账号。Token 每周一按结算日换算价兑换为 CNY 扫码支付（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。</p>
+            <p><b>请上传支付宝收款码</b>，无需填写账号。Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 扫码支付：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。</p>
             <label class="qr-file">选择支付宝收款码图片
               <input type="file" id="payAlipayQr" accept="image/*">
             </label>
@@ -871,7 +871,7 @@ section.block{padding-top:68px}
         <div class="qr-upload">
           <div class="qr-preview" id="wechatQrPreview">微信<br>收款码预览</div>
           <div class="qr-upload-main">
-            <p><b>请上传微信收款码</b>，无需填写微信号。Token 每周一按结算日换算价兑换为 CNY 扫码支付（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。</p>
+            <p><b>请上传微信收款码</b>，无需填写微信号。Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 扫码支付：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。</p>
             <label class="qr-file">选择微信收款码图片
               <input type="file" id="payWechatQr" accept="image/*">
             </label>
@@ -885,7 +885,7 @@ section.block{padding-top:68px}
           <div class="field">
             <label for="payBankAccount">银行卡号 / IBAN</label>
             <input type="text" id="payBankAccount" placeholder="请粘贴卡号或 IBAN" autocomplete="off" spellcheck="false">
-            <small>Token 兑换为 CNY 结算（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付；到账币种与时间以银行处理为准。</small>
+            <small>Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，兑换为 CNY 结算：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付；到账币种与时间以银行处理为准。</small>
           </div>
           <div class="field">
             <label for="payBankName">开户人姓名</label>
@@ -904,7 +904,7 @@ section.block{padding-top:68px}
               <option value="OKX Chain">OKX Chain（X Layer）</option>
               <option value="BNB Smart Chain">币安链 BNB Smart Chain（BEP20）</option>
             </select>
-            <small>Token 兑换为 USDT 支付（不下浮）。USDT 仅支持 Plasma、OKX Chain 与币安链三条网络。所选网络须与收款钱包对应，网络选择错误可能导致资产无法找回。新用户首次结算预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付。</small>
+            <small>Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，兑换为 USDT 支付。USDT 仅支持 Plasma、OKX Chain 与币安链三条网络。所选网络须与收款钱包对应，网络选择错误可能导致资产无法找回。新用户首次结算预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付。</small>
           </div>
           <div class="field">
             <label for="payWallet">USDT 收款钱包</label>
@@ -951,7 +951,7 @@ section.block{padding-top:68px}
         </button>
         <button class="toggle-row" data-consent aria-pressed="false">
           <span class="box" aria-hidden="true"></span>
-          <span><b>我已知悉 Token 换算价浮动且不作保底承诺</b><small>页面 CNY / USDT 金额为按当前换算价的预估。Token 换算价随任务产出浮动，每周一按结算日换算价兑换结算，平台不承诺最低金额；Token 为内部记账单位，不可交易转让。</small></span>
+          <span><b>我已知悉 Token 换算价浮动且不作保底承诺</b><small>页面 CNY / USDT 金额为按当前换算价的预估。Token 换算价随任务产出浮动，每日定价锁定当日收益，每周一统一打款，平台不承诺最低金额；Token 为内部记账单位，不可交易转让。</small></span>
         </button>
         <button class="toggle-row" data-consent aria-pressed="false">
           <span class="box" aria-hidden="true"></span>
@@ -999,9 +999,9 @@ section.block{padding-top:68px}
       <div class="rule-rows">
         <div><b>怎么算有效邀请</b><p>好友注册时填写您的邀请码，并开始运行获得 Token，即计为 1 位有效邀请。仅注册未运行的不计入。</p></div>
         <div><b>档位怎么升</b><p>只看有效邀请人数：满 <b>10 人</b>升进阶档 2%，满 <b>30 人</b>升资深档 3%，满 <b>100 人</b>升合伙人档 5%。档位按月评估、次月生效。</p></div>
-        <div><b>佣金怎么发</b><p>按好友获得 Token 的对应比例以 Token 计算，由平台支付、不扣好友 Token，随您的周结 Token 一并按结算日换算价兑换结算到绑定的收款方式。</p></div>
+        <div><b>佣金怎么发</b><p>按好友获得 Token 的对应比例以 Token 计算，由平台支付、不扣好友 Token，随您的周结 Token 一并兑换结算到绑定的收款方式。</p></div>
       </div>
-      <p style="margin-top:14px">有效邀请人数以平台统计为准；Token 换算价浮动，佣金预估随之浮动，不作保底承诺。佣金 Token 将与您的周结 Token 一并兑换支付至绑定的收款方式，门槛与收款规则一致：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计；选择 USDT 钱包收款的，门槛见收款方式中的 USDT 钱包选项说明。</p>
+      <p style="margin-top:14px">有效邀请人数以平台统计为准；Token 每日定价浮动，佣金预估随之浮动，不作保底承诺。佣金 Token 将与您的周结 Token 一并兑换支付至绑定的收款方式，门槛与收款规则一致：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计；选择 USDT 钱包收款的，门槛见收款方式中的 USDT 钱包选项说明。</p>
       <div class="invite-box">
         <div>
           <small>您的专属邀请码</small>
@@ -1055,7 +1055,7 @@ section.block{padding-top:68px}
       </details>
       <details>
         <summary>2. Token 记账、收益与结算</summary>
-        <div class="terms-body"><p>显卡完成算力任务、产生有效份额后，账户按有效工作量获得 Token（1 TH/s 有效算力运行 24 小时 = 10 Token；暂停、停止、掉线或份额过期后立即冻结，不再增加）。Token 为平台内部记账单位，仅用于记录出租算力份额及结算金额，不是货币、证券、虚拟资产或可交易代币，不可购买、出售、转让、质押或提现至任何钱包，不上链，不具有独立市场价值，平台不承诺升值。Token 换算价由平台根据实际任务产出定期确定并浮动（已扣除平台服务费后的净换算价），待结算 Token 在打款前不锁定金额，页面展示的 CNY / USDT 金额均为按当前换算价的预估，不构成收益承诺，平台不承诺最低收益或固定回报。结算周期周一至周日，每周一按结算日换算价将上一周 Token 兑换后支付至绑定的收款方式（支付宝/微信/银行卡以 CNY 支付，CNY 结算汇率已在参考汇率基础上向下调整 5%；USDT 钱包以 USDT 支付，不下浮）。新用户首次结算门槛为预估 20 CNY / 3 USDT（仅限一次），此后常规门槛为预估 50 CNY / 10 USDT；未达门槛顺延累计不清零，收款信息错误导致的失败顺延至更正后一周。平台可对异常份额、作弊或违规账户的 Token 进行冻结、扣减或清零，并保留审计记录。</p></div>
+        <div class="terms-body"><p>显卡完成算力任务、产生有效份额后，账户按有效工作量获得 Token（1 个有效份额 = 100 Token；暂停、停止、掉线或份额过期后立即冻结，不再增加）。Token 为平台内部记账单位，仅用于记录出租算力份额及结算金额，不是货币、证券、虚拟资产或可交易代币，不可购买、出售、转让、质押或提现至任何钱包，不上链，不具有独立市场价值，平台不承诺升值。Token 每日根据实际任务产出定价：以 Gate 实际卖出价下浮 2% 作为结算价差（已扣除平台服务费），当日收益当日锁定；页面展示的 CNY / USDT 金额为按当日定价的预估，不构成收益承诺，平台不承诺最低收益或固定回报。结算周期周一至周日，每周一将上一周已定价 Token 兑换后支付至绑定的收款方式（支付宝/微信/银行卡以 CNY 支付，每日按 Gate 实际卖出价下浮 2% 作为结算价差定价，CNY 按参考汇率换算；USDT 钱包以 USDT 支付）。新用户首次结算门槛为预估 20 CNY / 3 USDT（仅限一次），此后常规门槛为预估 50 CNY / 10 USDT；未达门槛顺延累计不清零，收款信息错误导致的失败顺延至更正后一周。平台可对异常份额、作弊或违规账户的 Token 进行冻结、扣减或清零，并保留审计记录。</p></div>
       </details>
       <details>
         <summary>3. 账号、收款与桌面客户端</summary>
@@ -1063,27 +1063,27 @@ section.block{padding-top:68px}
       </details>
       <details>
         <summary>4. 邀请代理佣金</summary>
-        <div class="terms-body"><p>佣金以 Token 发放，由平台支付、不扣被推荐用户的 Token，以其实际获得的 Token 为基数：基础档 1%，有效邀请满 10 人升进阶档 2%，满 30 人升资深档 3%，满 100 人升合伙人档 5%。有效邀请指好友注册时填写邀请码并产生实际收益，人数以平台统计为准；档位按月评估、次月生效。佣金 Token 随换算价浮动不保底，随周结按结算日换算价一并兑换结算。</p></div>
+        <div class="terms-body"><p>佣金以 Token 发放，由平台支付、不扣被推荐用户的 Token，以其实际获得的 Token 为基数：基础档 1%，有效邀请满 10 人升进阶档 2%，满 30 人升资深档 3%，满 100 人升合伙人档 5%。有效邀请指好友注册时填写邀请码并产生实际收益，人数以平台统计为准；档位按月评估、次月生效。佣金 Token 按好友当日定价浮动不保底，随周结一并兑换结算。</p></div>
       </details>
       <details>
         <summary>5. 法规、税务与条款更新</summary>
         <div class="terms-body"><p>用户须自行确认所在地法规是否允许运行此类算力任务并以此结算，自行承担申报与税务义务；平台可能在首次结算前要求身份核验。注册、收款绑定与客户端下载现已开放，包括中国大陆用户。平台可因法规、支付与税务要求更新本条款，重要变更提前通过本网站或注册邮箱通知，更新后继续使用即视为接受。</p></div>
       </details>
     </article>
-    <div class="alert"><b>重要事项摘要：</b>高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每周一按结算日换算价兑换结算（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。</div>
+    <div class="alert"><b>重要事项摘要：</b>高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每日定价锁定当日收益，每周一统一打款（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。</div>
 
     <article class="card faq">
       <details>
         <summary>Token 是什么？</summary>
-        <p>Token 是 SleepGPU 内部记账单位：显卡完成算力任务、产生有效份额后按有效工作量获得（1 TH/s 有效算力运行 24 小时 = 10 Token）。Token 不是加密货币或可交易代币，不可购买、出售、转让、质押或提现到钱包，不上链、不承诺升值；无需买币或建钱包（选择 USDT 收款的除外），结算时兑换为 CNY 或 USDT 打款。</p>
+        <p>Token 是 SleepGPU 内部记账单位：显卡完成算力任务、产生有效份额后按有效工作量获得（1 个有效份额 = 100 Token）。Token 不是加密货币或可交易代币，不可购买、出售、转让、质押或提现到钱包，不上链、不承诺升值；无需买币或建钱包（选择 USDT 收款的除外），结算时兑换为 CNY 或 USDT 打款。</p>
       </details>
       <details>
         <summary>Token 价格会变吗？</summary>
-        <p>会。Token 换算价由平台实际任务产出决定，随任务收益与行情浮动；页面 CNY / USDT 金额只是按当前换算价的预估，待结算 Token 不锁定金额，每周一按结算日换算价兑换，不作保底承诺。</p>
+        <p>会。Token 每日根据实际任务产出定价，以 Gate 实际卖出价下浮 2% 作为结算价差，随任务收益与行情浮动；当日收益当日锁定，页面 CNY / USDT 金额为按当日定价的预估，每周一统一打款，不作保底承诺。</p>
       </details>
       <details>
         <summary>怎么把 Token 变成钱？</summary>
-        <p>每周一统一结算：平台按结算日换算价把 Token 兑换为 CNY 或 USDT，打到你绑定的收款方式（CNY 结算汇率已下浮 5%，USDT 不下浮）。新用户首次结算预估达到 20 CNY / 3 USDT 即可支付（仅限一次），此后预估达到 50 CNY / 10 USDT，未达门槛顺延累计不清零。</p>
+        <p>每周一统一结算：平台把每日已定价的 Token 兑换为 CNY 或 USDT，打到你绑定的收款方式（每日 Gate 实际卖出价下浮 2% 结算价差）。新用户首次结算预估达到 20 CNY / 3 USDT 即可支付（仅限一次），此后预估达到 50 CNY / 10 USDT，未达门槛顺延累计不清零。</p>
       </details>
       <details>
         <summary>需要技术基础吗？流程是怎样的？</summary>
@@ -1216,18 +1216,19 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 
 /* 收益估算口径（页面已标注为估算、非实时行情） */
-var RATE_PER_SCORE_DAY=0.0119278, /* sg-rates-fallback 内嵌最近一期实际系数兜底先显示, 接口回来刷新 */ CARD_HOURS=24, CALC_HOURS=24; /* 各型号卡片与收益测算均按运行 24 小时估算 */
+var RATE_PER_SCORE_DAY=0.0116892, /* sg-rates-fallback 内嵌最近一期实际系数兜底先显示, 接口回来刷新 */ CARD_HOURS=24, CALC_HOURS=24; /* 各型号卡片与收益测算均按运行 24 小时估算 */
 
 /* 后台结算口径（界面收益金额只以 CNY 展示，不展示口径本身）；界面金额按当前结算口径换算 */
-var SETTLE_CNY_PER_USDT=6.365;
+var SETTLE_CNY_PER_USDT=6.70;
 var MIN_PAYOUT_CNY=50,MIN_PAYOUT_USDT=10;
 var FIRST_MIN_PAYOUT_CNY=20,FIRST_MIN_PAYOUT_USDT=3; /* 新用户首次结算门槛，仅限一次 */
 function cnyFromUsdt(n){return n*SETTLE_CNY_PER_USDT}
 function cny(usdtAmount,d){if(!RATE_PER_SCORE_DAY)return "—";return window.__sgLang==="en"?usdtAmount.toFixed(d==null?2:d)+" USDT":cnyFromUsdt(usdtAmount).toFixed(d==null?2:d)+" CNY"}
 function yuan(cnyAmount,d){return window.__sgLang==="en"?(cnyAmount/SETTLE_CNY_PER_USDT).toFixed(d==null?2:d)+" USDT":cnyAmount.toFixed(d==null?2:d)+" CNY"}
-/* sg-token-v1 Token记账: 1 TH/s x 24h = 10 Token; CNY预估汇率已含下浮5%, 不再乘0.95 */
+/* sg-share-pricing-v1 真实份额: 1有效份额=100Token, 约9.59份额/TH/天; 每日Gate卖价下浮2% */
+var SHARES_PER_TH_DAY=9.59,TOKENS_PER_SHARE=100;
 var TOKEN_PRICE_USDT=null,TOKEN_PRICE_CNY=null;
-function tokenPriceUsdt(){return TOKEN_PRICE_USDT>0?TOKEN_PRICE_USDT:RATE_PER_SCORE_DAY/10}
+function tokenPriceUsdt(){return TOKEN_PRICE_USDT>0?TOKEN_PRICE_USDT:RATE_PER_SCORE_DAY/(SHARES_PER_TH_DAY*TOKENS_PER_SHARE)}
 function tokenPriceCny(){return TOKEN_PRICE_CNY>0?TOKEN_PRICE_CNY:tokenPriceUsdt()*SETTLE_CNY_PER_USDT}
 function fmtTok(n,d){d=d==null?0:d;return Number(n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function tokEst(tokens){return window.__sgLang==="en"?"\u2248 "+(tokens*tokenPriceUsdt()).toFixed(2)+" USDT est.":"\u2248 "+(tokens*tokenPriceCny()).toFixed(2)+" CNY \u9884\u4f30"}
@@ -1236,17 +1237,18 @@ function tokLine(tokens,d){return tokMain(tokens,d)+" \u00b7 "+tokEst(tokens)}
 function tokHtml(tokens,d){return tokMain(tokens,d)+'<small class="tok-est">'+tokEst(tokens)+"</small>"}
 function renderTokenPrice(){
   var en=window.__sgLang==="en";
-  var txt=en?("1 Token \u2248 "+tokenPriceUsdt().toFixed(6)+" USDT (floating)")
-            :("1 Token \u2248 "+tokenPriceCny().toFixed(5)+" CNY / "+tokenPriceUsdt().toFixed(6)+" USDT\uff08\u6d6e\u52a8\uff09");
+  var txt=en?("1 Token \u2248 "+tokenPriceUsdt().toFixed(8)+" USDT (daily price, Gate sell price less 2% settlement spread)")
+            :("1 Token \u2248 "+tokenPriceCny().toFixed(8)+" CNY / "+tokenPriceUsdt().toFixed(8)+" USDT\uff08\u5f53\u65e5\u5b9a\u4ef7\uff0cGate \u5b9e\u9645\u5356\u51fa\u4ef7\u4e0b\u6d6e 2% \u7ed3\u7b97\u4ef7\u5dee\uff09");
   var a=document.getElementById("earnTokenPrice");if(a)a.textContent=txt;
   var b=document.getElementById("tokenPriceLine");
-  if(b)b.textContent=en?("Current rate: "+txt+" \u00b7 converted at the payout-day rate")
+  if(b)b.textContent=en?("Current rate: "+txt+" \u00b7 priced daily")
                        :("\u5f53\u524d\u6362\u7b97\u4ef7\uff1a"+txt+"\uff0c\u7ed3\u7b97\u65e5\u6309\u5f53\u65e5\u6362\u7b97\u4ef7\u5151\u6362");
 }
 function adoptTokenPrices(r){
   if(!r)return;
   var tp=parseFloat(r.token_price_usdt);if(tp>0)TOKEN_PRICE_USDT=tp;
   var tc=parseFloat(r.token_price_cny_est);if(tc>0)TOKEN_PRICE_CNY=tc;
+  var sp=parseFloat(r.shares_per_th_day);if(sp>1&&sp<100)SHARES_PER_TH_DAY=sp;
 }
 
 /* 支持的 44 款型号及收益估算口径；界面仅展示收益结果 */
@@ -1299,7 +1301,7 @@ var models=[
 function earnPerHour(m){return m.score*RATE_PER_SCORE_DAY/24}
 function estimate(m,hoursPerDay){
   var day=earnPerHour(m)*hoursPerDay;
-  return {day:day,week:day*7,tokensDay:m.score*hoursPerDay/2.4};
+  return {day:day,week:day*7,tokensDay:m.score*hoursPerDay/24*SHARES_PER_TH_DAY*TOKENS_PER_SHARE};
 }
 
 var payoutSaved=null; /* 当前账号绑定的收款方式 */
@@ -1558,8 +1560,8 @@ $("#paySaveBtn").addEventListener("click",function(){
     else{savedQr.removeAttribute("src");savedQr.classList.remove("on");}
     var wkEst=estimate(currentModel(),CALC_HOURS),wk=wkEst.week;
     $("#paySavedMeta").textContent=window.__sgLang==="en"
-      ?"Token is converted to USDT at the payout-day rate and paid to this account every Monday; estimated weekly "+tokLine(wkEst.tokensDay*7)+". First payout at an estimated "+FIRST_MIN_PAYOUT_USDT+" USDT (once), then at an estimated "+MIN_PAYOUT_USDT+" USDT; below-threshold Token rolls over."
-      :(payMethod==="usdt"?"Token 每周一按结算日换算价兑换为 USDT 支付至该账户，按当前测算预计周结 "+tokLine(wkEst.tokensDay*7)+"；新用户首次结算预估达到 "+FIRST_MIN_PAYOUT_USDT+" USDT 后支付（仅限一次），此后预估达到 "+MIN_PAYOUT_USDT+" USDT 后支付，未达门槛顺延累计。":"Token 每周一按结算日换算价兑换为 CNY 支付至该账户（CNY 结算汇率已下浮 5%），按当前测算预计周结 "+tokLine(wkEst.tokensDay*7)+"；新用户首次结算预估达到 "+FIRST_MIN_PAYOUT_CNY+" CNY 后支付（仅限一次，当前测算"+(cnyFromUsdt(wk)>=FIRST_MIN_PAYOUT_CNY?"已达":"未达")+"），此后预估达到 "+MIN_PAYOUT_CNY+" CNY 后支付，未达门槛顺延累计。");
+      ?"Token is converted to USDT at the daily price and paid to this account every Monday; estimated weekly "+tokLine(wkEst.tokensDay*7)+". First payout at an estimated "+FIRST_MIN_PAYOUT_USDT+" USDT (once), then at an estimated "+MIN_PAYOUT_USDT+" USDT; below-threshold Token rolls over."
+      :(payMethod==="usdt"?"Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 USDT 支付至该账户，按当前测算预计周结 "+tokLine(wkEst.tokensDay*7)+"；新用户首次结算预估达到 "+FIRST_MIN_PAYOUT_USDT+" USDT 后支付（仅限一次），此后预估达到 "+MIN_PAYOUT_USDT+" USDT 后支付，未达门槛顺延累计。":"Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 支付至该账户，按当前测算预计周结 "+tokLine(wkEst.tokensDay*7)+"；新用户首次结算预估达到 "+FIRST_MIN_PAYOUT_CNY+" CNY 后支付（仅限一次，当前测算"+(cnyFromUsdt(wk)>=FIRST_MIN_PAYOUT_CNY?"已达":"未达")+"），此后预估达到 "+MIN_PAYOUT_CNY+" CNY 后支付，未达门槛顺延累计。");
     $("#paySaved").classList.add("on");
     toast("收款方式已绑定至账号 "+currentUser.id+"。确认知情事项后即可下载桌面客户端。");
   }).catch(function(e){btn.disabled=false;$("#payPassword").value="";payFail(e.message)});
@@ -1684,8 +1686,8 @@ function loadEarnings(){
       if(e.invite.invite_code&&currentUser){currentUser.invite_code=e.invite.invite_code;renderInvite();}
     }
     if(e.updated_at)$("#earnNote").textContent="Token 每小时更新一次，上次更新 "+
-      new Date(e.updated_at*1000).toLocaleString()+"；每周一按结算日换算价兑换至绑定的收款方式，换算价浮动，页面预估不作保底承诺。";
-  }).catch(function(){if(!RATE_PER_SCORE_DAY){RATE_PER_SCORE_DAY=0.0119278;renderCalc();renderCards();renderTicker();}});
+      new Date(e.updated_at*1000).toLocaleString()+"；每日定价锁定当日收益，每周一支付至绑定的收款方式，定价浮动，页面预估不作保底承诺。";
+  }).catch(function(){if(!RATE_PER_SCORE_DAY){RATE_PER_SCORE_DAY=0.0116892;renderCalc();renderCards();renderTicker();}});
 }
 /* sg-account-state: 标题/步骤条/按钮随登录与收款状态变 */
 /* sg-payout-collapse: 已绑收款只显示摘要+修改按钮，点修改展开表单 */
@@ -1704,10 +1706,10 @@ function renderPayoutCollapse(){
     $("#payBoundTitle").textContent=T("✓ 收款方式已绑定","✓ Payout method linked");
     $("#payBoundDest").textContent=payoutSaved.label+" · "+payoutSaved.masked;
     $("#payBoundMeta").textContent=payoutSaved.method==="usdt"
-      ?T("Token 每周一按结算日换算价兑换为 USDT 结算至该账户；首次预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付，未达门槛顺延累计。",
-          "Token is converted to USDT at the payout-day rate and paid to this account every Monday; first payout at an estimated 3 USDT (once), then at an estimated 10 USDT; below-threshold Token rolls over.")
-      :T("Token 每周一按结算日换算价兑换为 CNY 结算至该账户（CNY 结算汇率已下浮 5%）；首次预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。",
-          "Token is converted at the payout-day rate and paid to this account every Monday; first payout at an estimated 3 USDT (once), then at an estimated 10 USDT; below-threshold Token rolls over.");
+      ?T("Token 每日定价锁定，每周一兑换为 USDT 结算至该账户；首次预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付，未达门槛顺延累计。",
+          "Token is converted to USDT at the daily price and paid to this account every Monday; first payout at an estimated 3 USDT (once), then at an estimated 10 USDT; below-threshold Token rolls over.")
+      :T("Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 结算至该账户；首次预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。",
+          "Token is priced daily and paid to this account every Monday; first payout at an estimated 3 USDT (once), then at an estimated 10 USDT; below-threshold Token rolls over.");
     $("#payModifyBtn").textContent=T("修改收款方式","Change payout method");
     $("#payBoundNote").textContent=T("只认这一种收款方式；修改须输入账号密码确认，并经 24 小时冷静期后生效（冷静期内暂停打款）。",
       "This is your only payout method. Changes require your account password and take effect after a 24-hour cooling-off period (payouts paused meanwhile).");
@@ -1959,7 +1961,7 @@ var RATE_HISTORY=[{"ts":1792843200,"net_rate":0.015951},{"ts":1792929600,"net_ra
 function renderTicker(){
   $$("[data-net-cny]").forEach(function(el){
     var p=el.getAttribute("data-net-cny").split(":");
-    el.textContent=tokLine(parseFloat(p[0])*parseFloat(p[1])/2.4);
+    el.textContent=tokLine(parseFloat(p[0])*parseFloat(p[1])/24*SHARES_PER_TH_DAY*TOKENS_PER_SHARE);
   });
 }
 function drawChart(){
@@ -2012,7 +2014,7 @@ function drawChart(){
 renderTicker();drawChart();
 function loadRates(){
   /* sg-rates-fallback: 缓存优先于内嵌兜底, 两路竞速+超时重试, 首个成功刷新 */
-  try{var c=JSON.parse(localStorage.getItem("sgRatesCache")||"null");
+  try{var c=JSON.parse(localStorage.getItem("sgRatesCacheShare2Share2Share2")||"null");
     if(c&&c.v>0.001&&c.v<0.1){RATE_PER_SCORE_DAY=c.v;
       if(c.fx>0)SETTLE_CNY_PER_USDT=c.fx;
       if(c.tp>0)TOKEN_PRICE_USDT=c.tp;
@@ -2029,7 +2031,7 @@ function loadRates(){
     if(r.cny_per_usdt>0)SETTLE_CNY_PER_USDT=parseFloat(r.cny_per_usdt);
     adoptTokenPrices(r);
     RATE_HISTORY=(r.history||[]).filter(function(h){return h.net_rate>0.001&&h.net_rate<0.1});
-    try{localStorage.setItem("sgRatesCache",JSON.stringify(
+    try{localStorage.setItem("sgRatesCacheShare2Share2Share2",JSON.stringify(
       {v:v,fx:SETTLE_CNY_PER_USDT,tp:TOKEN_PRICE_USDT,tc:TOKEN_PRICE_CNY,h:RATE_HISTORY,t:Date.now()}));}catch(e){}
     renderCalc();renderCards();renderTicker();drawChart();
   }
@@ -2139,7 +2141,7 @@ var DICT={
 "无需买币或建钱包（选择 USDT 收款的除外），结算时兑换为 CNY 或 USDT 打款。":"No need to buy coins or create a wallet (unless you choose USDT payout); Token is converted to USDT at settlement.",
 "我已知悉可随时停止任务":"I understand I can stop the task anytime",
 "在客户端停止后任务即不再运行，已获得 Token 照常计入本周结算。":"Stopping in the client ends the task; earned Token still counts for this week.",
-"高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每周一按结算日换算价兑换结算（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。":"High load, heat and power draw; the Token rate floats with no minimum and page amounts are estimates; converted every Monday at the payout-day rate (first an estimated 3 USDT, then an estimated 10 USDT); Token cannot be traded or transferred; stop anytime. Please confirm before use.",
+"高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每日定价锁定当日收益，每周一统一打款（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。":"High load, heat and power draw; the Token rate floats with no minimum and page amounts are estimates; converted every Monday at the daily price (first an estimated 3 USDT, then an estimated 10 USDT); Token cannot be traded or transferred; stop anytime. Please confirm before use.",
 "包括：高负载发热耗电、Token 换算价浮动且不作保底承诺、Token 不可交易转让、可随时停止。":"Including: high load, heat and power draw; the Token rate floats with no minimum guaranteed; Token cannot be traded or transferred; stop anytime.",
 "这是算力出租：运行期间显卡持续高负载、发热并耗电，电费由用户自行承担。任务仅在用户于桌面客户端确认启动后运行，停止后即不再运行，不存在不知情的后台运行；用户可随时停止，无罚金，已获得 Token 计入当周。算力任务为显卡正常工作负载，散热正常时不造成额外损坏，但不构成对硬件状态或寿命的绝对保证；温度过高时自动降速或暂停，请确保散热通风。":"This is GPU compute rental: while running, your GPU is under sustained high load, hot and drawing power at your own cost. Tasks run only after you confirm start in the desktop client and stop when you stop them — no background running without your knowledge. You may stop anytime with no penalty; earned Token counts for that week. Compute tasks are a normal GPU workload and cause no extra damage with proper cooling, but this is not an absolute guarantee of hardware condition or lifespan. Tasks slow or pause if temperatures get too high — keep ventilation good.",
 /* sg-token-v1 dict */
@@ -2150,7 +2152,7 @@ var DICT={
 "Token 兑换 CNY / USDT 打款":"Token converted to USDT and paid out",
 "Token 示例：":"Token example:",
 "运行 24 小时预计获得":"estimated Token for 24 hours of runtime",
-"Token 为内部记账单位，不可交易转让；CNY 为按当前换算价的预估，实际浮动不保底 · 每周一按结算日换算价兑换":"Token is an internal accounting unit and cannot be traded or transferred; the USDT figure is an estimate at the current rate, actual amounts fluctuate with no minimum · Converted at the payout-day rate every Monday",
+"Token 为内部记账单位，不可交易转让；CNY 为按当日定价的预估，实际浮动不保底 · 每日定价锁定，每周一打款":"Token is an internal accounting unit and cannot be traded or transferred; the USDT figure is an estimate at the current rate, actual amounts fluctuate with no minimum · Converted at the daily price every Monday",
 "测算我的显卡 Token":"Estimate my GPU Token",
 "Token 示例":"Token examples",
 "运行 100 小时，预计获得":"Estimated Token for 100 hours",
@@ -2158,12 +2160,12 @@ var DICT={
 "运行 86 小时，预计获得":"Estimated Token for 86 hours",
 "显卡 Token 测算":"GPU Token estimator",
 "预计获得的 Token 与预估换算。":" estimated Token and conversion.",
-"按结算日换算价兑换 Token，未达门槛顺延累计。":"Token converted at the payout-day rate; below-threshold amounts roll over.",
+"每日定价锁定当日收益，周一打款，未达门槛顺延累计。":"Token priced daily; below-threshold amounts roll over.",
 "预计获得 Token":"Estimated Token",
 "连续运行 7 天预计 Token":"Estimated Token, 7 days continuous",
 "连续运行 30 天预计 Token":"Estimated Token, 30 days continuous",
 "运行 24 小时预计 Token":"Estimated Token for 24 hours",
-"当前换算价：1 Token ≈ 0.00759 CNY / 0.001193 USDT（浮动，结算日按当日换算价兑换）":"Current rate: 1 Token ≈ 0.001193 USDT (floating; converted at the payout-day rate)",
+"当日定价：1 Token ≈ 0.00008166 CNY / 0.00001219 USDT（每日 Gate 实际卖出价下浮 2% 结算价差）":"Current rate: 1 Token ≈ 0.001193 USDT (floating; priced daily)",
 "换算曲线":"Conversion curve",
 "所选显卡运行 24 小时 Token 换算预估（CNY）":"Selected GPU 24-hour Token conversion estimate (USDT)",
 "实线为近两个月 Token 换算价历史（按实际任务产出折算，7 日移动平均平滑显示），虚线为未来一个月预测（行情上涨与算力难度调整情景测算）；":"Solid line: past two months of Token conversion-rate history (from actual task output, smoothed with a 7-day moving average). Dashed line: next-month forecast (market-up / difficulty-adjusted scenario); ",
@@ -2176,39 +2178,39 @@ var DICT={
 "当前换算价":"Current rate",
 "累计佣金 Token":"Total commission Token",
 "本周佣金 Token":"Commission Token this week",
-"Token 每小时更新一次，每周一按结算日换算价兑换至绑定的收款方式；换算价浮动，页面预估不作保底承诺。":"Token updates hourly and is converted every Monday at the payout-day rate to your linked payout method. The rate fluctuates; page estimates carry no minimum guarantee.",
-"运行时长以桌面客户端上报至本账号的记录为准，Token 每周一按账号累计、按结算日换算价兑换结算。":"Runtime follows the desktop client reports on this account; Token is totalled per account and converted every Monday at the payout-day rate.",
-"请选择一种收款方式并填写完整，Token 将于每周一按结算日换算价兑换并支付至该账户（CNY 结算汇率已下浮 5%）。新用户首次结算":"Link your USDT wallet below; Token is converted at the payout-day rate and paid to it every Monday. New users get their first payout at ",
+"Token 每小时更新一次，每日定价锁定当日收益，每周一支付至绑定的收款方式；定价浮动，页面预估不作保底承诺。":"Token updates hourly and is converted every Monday at the daily price to your linked payout method. The rate fluctuates; page estimates carry no minimum guarantee.",
+"运行时长以桌面客户端上报至本账号的记录为准，Token 按账号累计、每日定价锁定，每周一兑换结算。":"Runtime follows the desktop client reports on this account; Token is totalled per account and converted every Monday at the daily price.",
+"请选择一种收款方式并填写完整，Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一统一支付至该账户。新用户首次结算":"Link your USDT wallet below; Token is priced daily and paid to it every Monday. New users get their first payout at ",
 "预估达到 20 CNY 即可支付":"an estimated 3 USDT",
 "（仅限一次），此后预估达到 50 CNY 后支付；未达门槛的 Token 将顺延累计至下一周。选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。":" (one time only), then at an estimated 10 USDT thereafter. Token below the threshold rolls over to the next week.",
-"Token 按周一至周日累计，于下一周周一按结算日换算价兑换并支付至绑定的收款方式（CNY 结算汇率已下浮 5%）。":"Token accrues Monday to Sunday and is converted at the payout-day rate and paid the following Monday to your linked payout method.",
+"Token 按周一至周日累计、每日定价锁定，于下一周周一支付至绑定的收款方式（Gate 实际卖出价下浮 2% 结算价差）。":"Token accrues Monday to Sunday and is priced daily and paid the following Monday to your linked payout method.",
 "Token 预估累计达到":"Token estimated at",
 "新用户首次结算 Token 预估达到":"New users: first payout at an estimated",
 "未达门槛的 Token 顺延至下一周继续累计，不予清零；中途停止的，已获得 Token 照常计入当周。":"Token below the threshold rolls over and keeps accruing — never reset to zero. If you stop mid-week, Token already earned still counts for that week.",
-"收款方式四选一：支付宝收款码 · 微信收款码 · 银行卡 · USDT 钱包（Plasma / OKX Chain / 币安链）。每周一 Token 按结算日换算价兑换后支付至绑定的收款方式；选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。":"Payout method: USDT wallet only (Plasma / OKX Chain / BNB Smart Chain). Token is converted at the payout-day rate and paid every Monday to your linked wallet.",
-"，无需填写账号。Token 每周一按结算日换算价兑换为 CNY 扫码支付（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no account number needed. Token is converted at the payout-day rate and paid by QR scan every Monday: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT; below-threshold Token rolls over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
-"，无需填写微信号。Token 每周一按结算日换算价兑换为 CNY 扫码支付（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no WeChat ID needed. Token is converted at the payout-day rate and paid by QR scan every Monday: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT; below-threshold Token rolls over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
-"Token 兑换为 CNY 结算（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付；到账币种与时间以银行处理为准。":"Token is converted for payout: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT. Credited currency and timing depend on your bank.",
-"Token 兑换为 USDT 支付（不下浮）。USDT 仅支持 Plasma、OKX Chain 与币安链三条网络。所选网络须与收款钱包对应，网络选择错误可能导致资产无法找回。新用户首次结算预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付。":"Token is converted to USDT for payout (no downward adjustment). USDT is supported only on Plasma, OKX Chain and BNB Smart Chain. The network must match your receiving wallet — a wrong network may make funds unrecoverable. First payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT.",
+"收款方式四选一：支付宝收款码 · 微信收款码 · 银行卡 · USDT 钱包（Plasma / OKX Chain / 币安链）。Token 每日定价锁定，每周一支付至绑定的收款方式；选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。":"Payout method: USDT wallet only (Plasma / OKX Chain / BNB Smart Chain). Token is priced daily and paid every Monday to your linked wallet.",
+"，无需填写账号。Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 扫码支付：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no account number needed. Token is priced daily and paid by QR scan every Monday: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT; below-threshold Token rolls over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
+"，无需填写微信号。Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 扫码支付：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no WeChat ID needed. Token is priced daily and paid by QR scan every Monday: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT; below-threshold Token rolls over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
+"Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，兑换为 CNY 结算：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付；到账币种与时间以银行处理为准。":"Token is converted for payout: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT. Credited currency and timing depend on your bank.",
+"Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，兑换为 USDT 支付。USDT 仅支持 Plasma、OKX Chain 与币安链三条网络。所选网络须与收款钱包对应，网络选择错误可能导致资产无法找回。新用户首次结算预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付。":"Token is priced daily at the Gate sell price less a 2% settlement spread and converted to USDT for payout. USDT is supported only on Plasma, OKX Chain and BNB Smart Chain. The network must match your receiving wallet — a wrong network may make funds unrecoverable. First payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT.",
 "在客户端启动任务后，显卡将持续高负载运行，明显发热、耗电并占用性能；运行时长与已获得 Token 将在客户端持续显示，停止后即不再运行。":"Once started in the client, your GPU runs at sustained high load — noticeably hot, drawing power and using performance. Runtime and earned Token are shown in the client; stopping ends the task.",
 "我已知悉 Token 换算价浮动且不作保底承诺":"I understand the Token rate floats with no minimum guaranteed",
-"页面 CNY / USDT 金额为按当前换算价的预估。Token 换算价随任务产出浮动，每周一按结算日换算价兑换结算，平台不承诺最低金额；Token 为内部记账单位，不可交易转让。":"Page USDT amounts are estimates at the current conversion rate. The Token rate floats with task output and is converted every Monday at the payout-day rate; no minimum amount is promised. Token is an internal accounting unit and cannot be traded or transferred.",
+"页面 CNY / USDT 金额为按当前换算价的预估。Token 换算价随任务产出浮动，每日定价锁定当日收益，每周一统一打款，平台不承诺最低金额；Token 为内部记账单位，不可交易转让。":"Page USDT amounts are estimates at the current conversion rate. The Token rate floats with task output and is converted every Monday at the daily price; no minimum amount is promised. Token is an internal accounting unit and cannot be traded or transferred.",
 "在客户端停止后任务即不再运行，已获得 Token 照常计入本周结算；运行产生的电费由用户承担。":"Stopping in the client ends the task; earned Token still counts for this week. Electricity used is at your cost.",
 "将邀请码分享给好友，好友获得 Token 后，您将获得由平台以 Token 发放的推荐佣金，该佣金不从好友 Token 中扣除。佣金比例自":"Share your invite code; when friends earn Token, you receive commission paid in Token by the platform — never deducted from their Token. Rates start at ",
 "注册后分享邀请码，好友获得 Token 即按 1% 计算佣金 Token。":"Share your code after sign-up; earn 1% of friends Token as commission Token.",
 "好友注册时填写您的邀请码，并开始运行获得 Token，即计为 1 位有效邀请。仅注册未运行的不计入。":"A friend who signs up with your code and starts running and earning Token counts as 1 active invite. Sign-ups that never run do not count.",
-"按好友获得 Token 的对应比例以 Token 计算，由平台支付、不扣好友 Token，随您的周结 Token 一并按结算日换算价兑换结算到绑定的收款方式。":"Calculated in Token on friends earned Token, paid by the platform without deducting from them, and converted with your weekly Token at the payout-day rate to your linked payout method.",
-"有效邀请人数以平台统计为准；Token 换算价浮动，佣金预估随之浮动，不作保底承诺。佣金 Token 将与您的周结 Token 一并兑换支付至绑定的收款方式，门槛与收款规则一致：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计；选择 USDT 钱包收款的，门槛见收款方式中的 USDT 钱包选项说明。":"Active invite counts are based on platform statistics. The Token rate floats, so commission estimates fluctuate too, with no minimum guaranteed. Commission Token is converted and paid with your weekly Token to your linked method under the same thresholds: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT; below-threshold Token rolls over.",
+"按好友获得 Token 的对应比例以 Token 计算，由平台支付、不扣好友 Token，随您的周结 Token 一并兑换结算到绑定的收款方式。":"Calculated in Token on friends earned Token, paid by the platform without deducting from them, and converted with your weekly Token at the daily price to your linked payout method.",
+"有效邀请人数以平台统计为准；Token 每日定价浮动，佣金预估随之浮动，不作保底承诺。佣金 Token 将与您的周结 Token 一并兑换支付至绑定的收款方式，门槛与收款规则一致：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计；选择 USDT 钱包收款的，门槛见收款方式中的 USDT 钱包选项说明。":"Active invite counts are based on platform statistics. The Token rate floats, so commission estimates fluctuate too, with no minimum guaranteed. Commission Token is converted and paid with your weekly Token to your linked method under the same thresholds: first payout at an estimated 3 USDT for new users (one time only), then at an estimated 10 USDT; below-threshold Token rolls over.",
 "2. Token 记账、收益与结算":"2. Token accounting, earnings & settlement",
-"显卡完成算力任务、产生有效份额后，账户按有效工作量获得 Token（1 TH/s 有效算力运行 24 小时 = 10 Token；暂停、停止、掉线或份额过期后立即冻结，不再增加）。Token 为平台内部记账单位，仅用于记录出租算力份额及结算金额，不是货币、证券、虚拟资产或可交易代币，不可购买、出售、转让、质押或提现至任何钱包，不上链，不具有独立市场价值，平台不承诺升值。Token 换算价由平台根据实际任务产出定期确定并浮动（已扣除平台服务费后的净换算价），待结算 Token 在打款前不锁定金额，页面展示的 CNY / USDT 金额均为按当前换算价的预估，不构成收益承诺，平台不承诺最低收益或固定回报。结算周期周一至周日，每周一按结算日换算价将上一周 Token 兑换后支付至绑定的收款方式（支付宝/微信/银行卡以 CNY 支付，CNY 结算汇率已在参考汇率基础上向下调整 5%；USDT 钱包以 USDT 支付，不下浮）。新用户首次结算门槛为预估 20 CNY / 3 USDT（仅限一次），此后常规门槛为预估 50 CNY / 10 USDT；未达门槛顺延累计不清零，收款信息错误导致的失败顺延至更正后一周。平台可对异常份额、作弊或违规账户的 Token 进行冻结、扣减或清零，并保留审计记录。":"After your GPU completes compute tasks and produces valid shares, your account earns Token for the valid work (1 TH/s of valid compute for 24 hours = 10 Token; pausing, stopping, going offline or share expiry freezes accrual immediately). Token is an internal accounting unit used only to record rented compute shares and settlement amounts. It is not currency, a security, a virtual asset or a tradable token; it cannot be bought, sold, transferred, pledged or withdrawn to any wallet, is not on any blockchain, has no independent market value, and no appreciation is promised. The Token conversion rate is set periodically from actual task output and floats (net of the platform service fee); pending Token is not locked to an amount before payout, and USDT amounts on this page are estimates at the current rate, not an earnings promise, with no minimum or fixed return promised. The cycle runs Monday to Sunday; every Monday the previous week Token is converted at the payout-day rate and paid to your linked payout method (USDT wallet in USDT, with no downward adjustment). First payout threshold for new users is an estimated 3 USDT (one time only), then the standard estimated 10 USDT. Below-threshold Token rolls over and is never reset; payments failing due to incorrect payout details move to the week after correction. The platform may freeze, deduct or zero Token for abnormal shares, cheating or rule violations, keeping audit records.",
-"佣金以 Token 发放，由平台支付、不扣被推荐用户的 Token，以其实际获得的 Token 为基数：基础档 1%，有效邀请满 10 人升进阶档 2%，满 30 人升资深档 3%，满 100 人升合伙人档 5%。有效邀请指好友注册时填写邀请码并产生实际收益，人数以平台统计为准；档位按月评估、次月生效。佣金 Token 随换算价浮动不保底，随周结按结算日换算价一并兑换结算。":"Commission is paid in Token by the platform, never deducted from referred users Token, based on the Token they actually earn: Starter 1%, 10 active invites to Growth 2%, 30 to Pro 3%, 100 to Partner 5%. An active invite entered your code at sign-up and generated actual earnings; counts follow platform statistics. Tiers are assessed monthly and take effect the next month. Commission Token floats with the conversion rate, with no minimum, and is converted with the weekly settlement at the payout-day rate.",
-"高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每周一按结算日换算价兑换结算（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。":"High load, heat and power at your cost; the Token rate floats with no minimum and page amounts are estimates; converted every Monday at the payout-day rate (first an estimated 3 USDT, then an estimated 10 USDT); Token cannot be traded or transferred; stop anytime. Please confirm before use.",
+"显卡完成算力任务、产生有效份额后，账户按有效工作量获得 Token（1 个有效份额 = 100 Token；暂停、停止、掉线或份额过期后立即冻结，不再增加）。Token 为平台内部记账单位，仅用于记录出租算力份额及结算金额，不是货币、证券、虚拟资产或可交易代币，不可购买、出售、转让、质押或提现至任何钱包，不上链，不具有独立市场价值，平台不承诺升值。Token 每日根据实际任务产出定价：以 Gate 实际卖出价下浮 2% 作为结算价差（已扣除平台服务费），当日收益当日锁定；页面展示的 CNY / USDT 金额为按当日定价的预估，不构成收益承诺，平台不承诺最低收益或固定回报。结算周期周一至周日，每周一将上一周已定价 Token 兑换后支付至绑定的收款方式（支付宝/微信/银行卡以 CNY 支付，每日按 Gate 实际卖出价下浮 2% 作为结算价差定价，CNY 按参考汇率换算；USDT 钱包以 USDT 支付）。新用户首次结算门槛为预估 20 CNY / 3 USDT（仅限一次），此后常规门槛为预估 50 CNY / 10 USDT；未达门槛顺延累计不清零，收款信息错误导致的失败顺延至更正后一周。平台可对异常份额、作弊或违规账户的 Token 进行冻结、扣减或清零，并保留审计记录。":"After your GPU completes compute tasks and produces valid shares, your account earns Token for the valid work (1 valid share = 100 Token; pausing, stopping, going offline or share expiry freezes accrual immediately). Token is an internal accounting unit used only to record rented compute shares and settlement amounts. It is not currency, a security, a virtual asset or a tradable token; it cannot be bought, sold, transferred, pledged or withdrawn to any wallet, is not on any blockchain, has no independent market value, and no appreciation is promised. The Token conversion rate is set periodically from actual task output and floats (net of the platform service fee); each day Token is priced and locked that day, and USDT amounts on this page are estimates at the daily price, not an earnings promise, with no minimum or fixed return promised. The cycle runs Monday to Sunday; every Monday the previous week Token is priced daily and paid to your linked payout method (daily price is the Gate sell price less a 2% settlement spread; USDT wallet in USDT). First payout threshold for new users is an estimated 3 USDT (one time only), then the standard estimated 10 USDT. Below-threshold Token rolls over and is never reset; payments failing due to incorrect payout details move to the week after correction. The platform may freeze, deduct or zero Token for abnormal shares, cheating or rule violations, keeping audit records.",
+"佣金以 Token 发放，由平台支付、不扣被推荐用户的 Token，以其实际获得的 Token 为基数：基础档 1%，有效邀请满 10 人升进阶档 2%，满 30 人升资深档 3%，满 100 人升合伙人档 5%。有效邀请指好友注册时填写邀请码并产生实际收益，人数以平台统计为准；档位按月评估、次月生效。佣金 Token 按好友当日定价浮动不保底，随周结一并兑换结算。":"Commission is paid in Token by the platform, never deducted from referred users Token, based on the Token they actually earn: Starter 1%, 10 active invites to Growth 2%, 30 to Pro 3%, 100 to Partner 5%. An active invite entered your code at sign-up and generated actual earnings; counts follow platform statistics. Tiers are assessed monthly and take effect the next month. Commission Token floats with the conversion rate, with no minimum, and is converted with the weekly settlement at the daily price.",
+"高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每日定价锁定当日收益，每周一统一打款（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。":"High load, heat and power at your cost; the Token rate floats with no minimum and page amounts are estimates; converted every Monday at the daily price (first an estimated 3 USDT, then an estimated 10 USDT); Token cannot be traded or transferred; stop anytime. Please confirm before use.",
 "Token 是什么？":"What is Token?",
-"Token 是 SleepGPU 内部记账单位：显卡完成算力任务、产生有效份额后按有效工作量获得（1 TH/s 有效算力运行 24 小时 = 10 Token）。Token 不是加密货币或可交易代币，不可购买、出售、转让、质押或提现到钱包，不上链、不承诺升值；无需买币或建钱包（选择 USDT 收款的除外），结算时兑换为 CNY 或 USDT 打款。":"Token is SleepGPU internal accounting unit: your GPU earns it for valid work after completing compute tasks and producing valid shares (1 TH/s of valid compute for 24 hours = 10 Token). Token is not cryptocurrency or a tradable token; it cannot be bought, sold, transferred, pledged or withdrawn to a wallet, is not on any blockchain, and no appreciation is promised. At settlement it is converted to USDT and paid out.",
+"Token 是 SleepGPU 内部记账单位：显卡完成算力任务、产生有效份额后按有效工作量获得（1 个有效份额 = 100 Token）。Token 不是加密货币或可交易代币，不可购买、出售、转让、质押或提现到钱包，不上链、不承诺升值；无需买币或建钱包（选择 USDT 收款的除外），结算时兑换为 CNY 或 USDT 打款。":"Token is SleepGPU internal accounting unit: your GPU earns it for valid work after completing compute tasks and producing valid shares (1 valid share = 100 Token). Token is not cryptocurrency or a tradable token; it cannot be bought, sold, transferred, pledged or withdrawn to a wallet, is not on any blockchain, and no appreciation is promised. At settlement it is converted to USDT and paid out.",
 "Token 价格会变吗？":"Does the Token price change?",
-"会。Token 换算价由平台实际任务产出决定，随任务收益与行情浮动；页面 CNY / USDT 金额只是按当前换算价的预估，待结算 Token 不锁定金额，每周一按结算日换算价兑换，不作保底承诺。":"Yes. The Token conversion rate is set by actual platform task output and floats with task earnings and market conditions; USDT amounts on this page are only estimates at the current rate, pending Token is not locked to an amount, and conversion happens every Monday at the payout-day rate with no minimum guaranteed.",
+"会。Token 每日根据实际任务产出定价，以 Gate 实际卖出价下浮 2% 作为结算价差，随任务收益与行情浮动；当日收益当日锁定，页面 CNY / USDT 金额为按当日定价的预估，每周一统一打款，不作保底承诺。":"Yes. The Token conversion rate is set by actual platform task output and floats with task earnings and market conditions; USDT amounts on this page are only estimates at the current rate, pending Token is not locked to an amount, and conversion happens every Monday at the daily price with no minimum guaranteed.",
 "怎么把 Token 变成钱？":"How does Token become money?",
-"每周一统一结算：平台按结算日换算价把 Token 兑换为 CNY 或 USDT，打到你绑定的收款方式（CNY 结算汇率已下浮 5%，USDT 不下浮）。新用户首次结算预估达到 20 CNY / 3 USDT 即可支付（仅限一次），此后预估达到 50 CNY / 10 USDT，未达门槛顺延累计不清零。":"Settled every Monday: the platform converts Token to USDT at the payout-day rate and pays your linked wallet (no downward adjustment for USDT). New users are paid at an estimated 3 USDT for the first payout (one time only), then at an estimated 10 USDT; below-threshold Token rolls over and is never reset.",
+"每周一统一结算：平台把每日已定价的 Token 兑换为 CNY 或 USDT，打到你绑定的收款方式（每日 Gate 实际卖出价下浮 2% 结算价差）。新用户首次结算预估达到 20 CNY / 3 USDT 即可支付（仅限一次），此后预估达到 50 CNY / 10 USDT，未达门槛顺延累计不清零。":"Settled every Monday: the platform converts Token to USDT at the daily price and pays your linked wallet (2% settlement spread on the Gate sell price). New users are paid at an estimated 3 USDT for the first payout (one time only), then at an estimated 10 USDT; below-threshold Token rolls over and is never reset.",
 "无需专业基础：注册账号、绑定收款方式、下载桌面客户端登录同一账号，确认知情说明后启动任务即可。客户端显示运行时长、已获得 Token 与结算时间。":"No specialist skills needed: sign up, link a payout method, download the desktop client, sign in with the same account, confirm the acknowledgment and start. The client shows runtime, earned Token and payout timing.",
 "在客户端停止任务即可，已获得 Token 不清零、照常计入本周结算；需要时重新启动。":"Stop the task in the client — earned Token is kept and counts for this week. Restart whenever you like.",
 "用户可随时停止任务，停止后立即结束运行；已获得 Token 照常计入当周结算，不收取罚金。":"Stop the task anytime — it ends immediately. Earned Token still counts for that week, with no penalty.",
@@ -2222,7 +2224,7 @@ var DICT={
 "3. 账号、收款与桌面客户端":"3. Account, payout & desktop client",
 "参与前须注册账号并绑定收款方式，设备、运行时长与收益均记录于账号 ID 下按账号对账。在出租显卡的电脑安装桌面客户端、登录同一账号后自动识别显卡并绑定设备，即可启动任务。修改已有收款方式须输入账号密码确认，经 24 小时冷静期后生效，冷静期内暂停提现/打款，首次绑定立即生效。平台不会索取密码、助记词、私钥或支付密码，任何此类索取均属诈骗。":"Sign up and link a payout method first; devices, runtime and earnings are recorded under your account ID and reconciled per account. Install the desktop client on the PC whose GPU you rent and sign in with the same account — it auto-detects the GPU and binds the device. Changing an existing payout method requires your account password and takes effect after a 24-hour cooling period, during which withdrawals/payouts are paused; first-time linking takes effect immediately. We never ask for passwords, seed phrases, private keys or payment passwords — any such request is fraud.",
 "4. 邀请代理佣金":"4. Referral commission",
-"佣金以 Token 发放，由平台支付、不扣被推荐用户的 Token，以其实际获得的 Token 为基数：基础档 1%，有效邀请满 10 人升进阶档 2%，满 30 人升资深档 3%，满 100 人升合伙人档 5%。有效邀请指好友注册时填写邀请码并产生实际收益，人数以平台统计为准；档位按月评估、次月生效。佣金 Token 随换算价浮动不保底，随周结按结算日换算价一并兑换结算。":"Commission is paid by the platform, never deducted from referred users, based on their actual earnings: Starter 1%, 10 active invites → Growth 2%, 30 → Pro 3%, 100 → Partner 5%. An active invite entered your code at sign-up and generated actual earnings; counts follow platform statistics. Tiers are assessed monthly and take effect the next month. Commission fluctuates with actual earnings, with no minimum, settled weekly.",
+"佣金以 Token 发放，由平台支付、不扣被推荐用户的 Token，以其实际获得的 Token 为基数：基础档 1%，有效邀请满 10 人升进阶档 2%，满 30 人升资深档 3%，满 100 人升合伙人档 5%。有效邀请指好友注册时填写邀请码并产生实际收益，人数以平台统计为准；档位按月评估、次月生效。佣金 Token 按好友当日定价浮动不保底，随周结一并兑换结算。":"Commission is paid by the platform, never deducted from referred users, based on their actual earnings: Starter 1%, 10 active invites → Growth 2%, 30 → Pro 3%, 100 → Partner 5%. An active invite entered your code at sign-up and generated actual earnings; counts follow platform statistics. Tiers are assessed monthly and take effect the next month. Commission fluctuates with actual earnings, with no minimum, settled weekly.",
 "5. 法规、税务与条款更新":"5. Laws, tax & term changes",
 "用户须自行确认所在地法规是否允许运行此类算力任务并以此结算，自行承担申报与税务义务；平台可能在首次结算前要求身份核验。注册、收款绑定与客户端下载现已开放，包括中国大陆用户。平台可因法规、支付与税务要求更新本条款，重要变更提前通过本网站或注册邮箱通知，更新后继续使用即视为接受。":"Confirm that local laws allow running such compute tasks and receiving payment, and handle your own reporting and tax obligations; identity verification may be required before first payout. Sign-up, payout linking and client download are open now, including for mainland China users. Terms may be updated for legal, payment and tax requirements, announced in advance on this site or by registered email; continued use means acceptance.",
 "需要技术基础吗？流程是怎样的？":"Do I need technical skills? How does it work?",
@@ -2233,7 +2235,7 @@ var DICT={
 "可随时修改，保存须输入账号密码确认；修改已有收款经 24 小时冷静期生效（期间暂停打款，首次绑定立即生效）。已支付款项无法更改，保存前请核对收款码为本人且清晰完整，USDT 请确认网络（Plasma、OKX Chain、币安链）与钱包对应。":"Yes — saving requires your account password. Changing an existing method takes effect after a 24-hour cooling period with payouts paused (first-time linking is immediate). Paid amounts cannot be changed, so check your USDT network (Plasma, OKX Chain, BNB Smart Chain) and wallet before saving.",
 "中国大陆地区可以使用吗？":"Can mainland China users join?",
 "可以，注册时选择「中国大陆」即可正常注册、绑定收款并下载客户端。页面金额为估算，不构成收益承诺。":"Yes — select Mainland China at sign-up to register, link payout and download the client. Page amounts are estimates, not earnings promises.",
-"高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每周一按结算日换算价兑换结算（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。":"High load, heat and power at your cost; earnings fluctuate with no minimum; paid Mondays (first 3 USDT, then 10 USDT); stop anytime. Please confirm before use.",
+"高负载发热耗电；Token 换算价浮动不保底，页面金额为预估；每日定价锁定当日收益，每周一统一打款（首结预估 20 CNY / 3 USDT，此后预估 50 CNY / 10 USDT）；Token 不可交易转让；随时可停。确认接受后再开始使用。":"High load, heat and power at your cost; earnings fluctuate with no minimum; paid Mondays (first 3 USDT, then 10 USDT); stop anytime. Please confirm before use.",
 "服务介绍":"How it works","收益测算":"Earnings estimator",
 "提现规则":"Payout rules","下载客户端":"Download client","邀请好友":"Invite friends","安全保障":"Safety",
 "登录":"Log in","注册账号":"Sign up","已登录":"Signed in","退出":"Log out",
@@ -2293,18 +2295,18 @@ var DICT={
 "首次结算门槛":"First payout threshold","新用户首次结算达到":"New users: first payout at","即可支付，仅限一次。":" (one time only).",
 "未达门槛顺延":"Below threshold rolls over",
 "未达门槛的金额顺延至下一周继续累计，不予清零；中途停止的，已产生收益照常计入当周。":"Amounts below the threshold roll over and keep accruing — never reset to zero. If you stop mid-week, earnings already accrued still count for that week.",
-"收款方式四选一：支付宝收款码 · 微信收款码 · 银行卡 · USDT 钱包（Plasma / OKX Chain / 币安链）。每周一 Token 按结算日换算价兑换后支付至绑定的收款方式；选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。":"Payout method: USDT wallet only (Plasma / OKX Chain / BNB Smart Chain). Paid every Monday to your linked wallet.",
+"收款方式四选一：支付宝收款码 · 微信收款码 · 银行卡 · USDT 钱包（Plasma / OKX Chain / 币安链）。Token 每日定价锁定，每周一支付至绑定的收款方式；选择 USDT 钱包的，结算门槛见下方 USDT 钱包选项说明。":"Payout method: USDT wallet only (Plasma / OKX Chain / BNB Smart Chain). Paid every Monday to your linked wallet.",
 "① 支付宝收款码":"1. Alipay QR","② 微信收款码":"2. WeChat QR","③ 银行卡":"3. Bank account","④ USDT 钱包":"4. USDT wallet",
 "支付宝":"Alipay","微信":"WeChat","银行卡 / 其他":"Bank / Other","USDT 钱包":"USDT wallet","收款码预览":"QR preview",
 "请上传支付宝收款码":"Upload your Alipay QR code",
-"，无需填写账号。Token 每周一按结算日换算价兑换为 CNY 扫码支付（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no account number needed. Paid by QR scan every Monday: first payout at 3 USDT for new users (one time only), then at 10 USDT; below-threshold amounts roll over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
+"，无需填写账号。Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 扫码支付：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no account number needed. Paid by QR scan every Monday: first payout at 3 USDT for new users (one time only), then at 10 USDT; below-threshold amounts roll over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
 "选择支付宝收款码图片":"Choose Alipay QR image","尚未选择图片":"No image selected","请上传微信收款码":"Upload your WeChat QR code",
-"，无需填写微信号。Token 每周一按结算日换算价兑换为 CNY 扫码支付（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no WeChat ID needed. Paid by QR scan every Monday: first payout at 3 USDT for new users (one time only), then at 10 USDT; below-threshold amounts roll over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
+"，无需填写微信号。Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一兑换为 CNY 扫码支付：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计。请上传清晰、完整的收款码图片；收款码失效或上传错误将导致支付失败并顺延至下一周。":", no WeChat ID needed. Paid by QR scan every Monday: first payout at 3 USDT for new users (one time only), then at 10 USDT; below-threshold amounts roll over. Upload a clear, complete QR image; an invalid or wrong QR will delay payment to the following week.",
 "选择微信收款码图片":"Choose WeChat QR image","银行卡号 / IBAN":"Bank account / IBAN",
-"Token 兑换为 CNY 结算（CNY 结算汇率已下浮 5%）：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付；到账币种与时间以银行处理为准。":"First payout at 3 USDT for new users (one time only), then at 10 USDT. Credited currency and timing depend on your bank.",
+"Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，兑换为 CNY 结算：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付；到账币种与时间以银行处理为准。":"First payout at 3 USDT for new users (one time only), then at 10 USDT. Credited currency and timing depend on your bank.",
 "开户人姓名":"Account holder name","如银行要求补充开户行信息，平台将通过注册邮箱与您确认。":"If your bank requires branch details, we will confirm with you via your registered email.",
 "收款网络":"Network","币安链 BNB Smart Chain（BEP20）":"BNB Smart Chain (BEP20)",
-"Token 兑换为 USDT 支付（不下浮）。USDT 仅支持 Plasma、OKX Chain 与币安链三条网络。所选网络须与收款钱包对应，网络选择错误可能导致资产无法找回。新用户首次结算预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付。":"USDT is supported only on Plasma, OKX Chain and BNB Smart Chain. The network must match your receiving wallet — a wrong network may make funds unrecoverable. First payout at 3 USDT for new users (one time only), then at 10 USDT.",
+"Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，兑换为 USDT 支付。USDT 仅支持 Plasma、OKX Chain 与币安链三条网络。所选网络须与收款钱包对应，网络选择错误可能导致资产无法找回。新用户首次结算预估达到 3 USDT 后支付（仅限一次），此后预估达到 10 USDT 后支付。":"USDT is supported only on Plasma, OKX Chain and BNB Smart Chain. The network must match your receiving wallet — a wrong network may make funds unrecoverable. First payout at 3 USDT for new users (one time only), then at 10 USDT.",
 "USDT 收款钱包":"USDT receiving wallet",
 "仅需填写收款钱包地址。切勿提供助记词或私钥，平台不会索取此类信息。":"Only your receiving wallet address is needed. Never share your seed phrase or private key — we will never ask for them.",
 "保存收款方式":"Save payout method",
@@ -2354,7 +2356,7 @@ var DICT={
 "100 人":"100","升合伙人档 5%。档位按月评估、次月生效。":" → Partner 5%. Tiers are assessed monthly and take effect the next month.",
 "佣金怎么发":"How commission is paid",
 "按好友实际收益的对应比例计算，由平台支付、不扣好友收益，随您的周结收益一并结算到绑定的收款方式。":"Calculated on friends actual earnings, paid by the platform without deducting from them, and settled with your weekly payout to your linked method.",
-"有效邀请人数以平台统计为准；Token 换算价浮动，佣金预估随之浮动，不作保底承诺。佣金 Token 将与您的周结 Token 一并兑换支付至绑定的收款方式，门槛与收款规则一致：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计；选择 USDT 钱包收款的，门槛见收款方式中的 USDT 钱包选项说明。":"Active invite counts are based on platform statistics. Referred users earnings fluctuate, so commission fluctuates too, with no minimum guaranteed. Commission is paid with your weekly payout to your linked method under the same thresholds: first payout at 3 USDT for new users (one time only), then at 10 USDT; below-threshold amounts roll over.",
+"有效邀请人数以平台统计为准；Token 每日定价浮动，佣金预估随之浮动，不作保底承诺。佣金 Token 将与您的周结 Token 一并兑换支付至绑定的收款方式，门槛与收款规则一致：新用户首次结算预估达到 20 CNY 后支付（仅限一次），此后预估达到 50 CNY 后支付，未达门槛顺延累计；选择 USDT 钱包收款的，门槛见收款方式中的 USDT 钱包选项说明。":"Active invite counts are based on platform statistics. Referred users earnings fluctuate, so commission fluctuates too, with no minimum guaranteed. Commission is paid with your weekly payout to your linked method under the same thresholds: first payout at 3 USDT for new users (one time only), then at 10 USDT; below-threshold amounts roll over.",
 "您的专属邀请码":"Your invite code","登录后生成":"Generated after sign-in",
 "注册 / 登录后，此处将显示您的邀请码，好友注册时填写即可。":"After sign-up / login, your invite code will appear here for friends to enter at registration.",
 "注册 / 登录获取邀请码":"Sign up / log in for your code","复制邀请码":"Copy invite code",
@@ -2462,7 +2464,7 @@ var DICT={
 var PHRASES=[
 /* sg-token-v1 phrases */
 ["Token 每小时更新一次，上次更新 ","Token updates hourly. Last updated "],
-["；每周一按结算日换算价兑换至绑定的收款方式，换算价浮动，页面预估不作保底承诺。","; converted every Monday at the payout-day rate to your linked payout method. The rate fluctuates; page estimates carry no minimum guarantee."],
+["；每日定价锁定当日收益，每周一支付至绑定的收款方式，定价浮动，页面预估不作保底承诺。","; converted every Monday at the daily price to your linked payout method. The rate fluctuates; page estimates carry no minimum guarantee."],
 ["已打款记录","Payout history"],
 ["暂无已打款记录，Token 累计后于每周一结算。","No payouts yet; Token is settled every Monday."],
 ["每 24 小时预计 Token","Estimated Token per 24 hours"],
@@ -2534,7 +2536,7 @@ var lang=(function(){
  return /^zh/i.test(navigator.language||"")?"zh":"en";
 })();
 window.__sgLang=lang;
-function rate(){return (typeof SETTLE_CNY_PER_USDT!=="undefined"&&SETTLE_CNY_PER_USDT>0)?SETTLE_CNY_PER_USDT:6.365}
+function rate(){return (typeof SETTLE_CNY_PER_USDT!=="undefined"&&SETTLE_CNY_PER_USDT>0)?SETTLE_CNY_PER_USDT:6.70}
 function toEn(t){
  if(DICT[t])return DICT[t];
  var out=t;
