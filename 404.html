@@ -795,7 +795,6 @@ section.block{padding-top:68px}
           <div class="acct-row"><span>累计 Token</span><b id="earnTotal">—</b></div>
           <div class="acct-row"><span>待结算 Token</span><b id="earnPending">—</b></div>
           <div class="acct-row"><span>已结算 Token</span><b id="earnPaidTokens">—</b></div>
-          <div class="acct-row"><span>当前换算价</span><b id="earnTokenPrice">—</b></div>
           <div class="acct-row"><span>累计运行时长</span><b id="earnRuntime">—</b></div>
           <div class="acct-row"><span>运行显卡</span><b id="earnGpus">—</b></div>
           <div class="acct-row"><span>运行状态</span><b id="earnOnline">—</b></div>
@@ -804,7 +803,7 @@ section.block{padding-top:68px}
           <div class="acct-row"><span>本周佣金 Token</span><b id="inviteCommissionWeek">—</b></div>
         </div>
         <div id="earnPaid" style="margin-top:10px"></div>
-        <p class="note" id="earnNote">Token 每小时更新一次，每日定价锁定当日收益，每周一支付至绑定的收款方式；定价浮动，页面预估不作保底承诺。</p>
+        <p class="note" id="earnNote">Token 每小时更新一次，按有效份额累计，每周一结算至绑定的收款方式。</p>
         <div class="flow" aria-label="下一步">
           <span id="flowAccount">账号已创建</span><i>→</i><span id="flowPayout">绑定收款方式</span><i>→</i><span id="flowDownload">下载桌面客户端</span><i>→</i><span id="flowClientLogin">客户端登录本账号</span><i>→</i><span id="flowStart">在客户端内启动任务</span>
         </div>
@@ -960,7 +959,7 @@ section.block{padding-top:68px}
       </div>
       <button class="btn primary download-btn main-cta" id="downloadBtn">免费下载客户端</button>
       <!-- sg-mirror-v1 -->
-      <p class="note sg-mirror">下载慢或下不动？换国内镜像：<a class="sg-mirror-link" href="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip" target="_blank" rel="noopener">线路一</a><a class="sg-mirror-link" href="https://edgeone.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip" target="_blank" rel="noopener">线路二</a><a class="sg-mirror-link" href="https://hk.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip" target="_blank" rel="noopener">线路三</a><a class="sg-mirror-link" href="https://cdn.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip" target="_blank" rel="noopener">线路四</a><a class="sg-mirror-link" href="https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip" target="_blank" rel="noopener">GitHub直连</a></p>
+      <p class="note sg-mirror">下载慢或下不动？换国内镜像：<a class="sg-mirror-link" href="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip" target="_blank" rel="noopener">线路一</a><a class="sg-mirror-link" href="https://edgeone.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip" target="_blank" rel="noopener">线路二</a><a class="sg-mirror-link" href="https://hk.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip" target="_blank" rel="noopener">线路三</a><a class="sg-mirror-link" href="https://cdn.gh-proxy.org/https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip" target="_blank" rel="noopener">线路四</a><a class="sg-mirror-link" href="https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip" target="_blank" rel="noopener">GitHub直连</a></p>
       <p class="note" id="downloadHint">请先注册 / 登录、绑定收款方式并逐项确认上述事项，即可下载。安装后请使用注册账号登录。</p>
       <p class="antivirus-note"><b>杀毒软件安全提示：</b>客户端未进行代码签名时，Windows 或杀毒软件可能弹出拦截提示。请选择「更多信息 → 仍要运行」，并将 SleepGPU 加入杀毒软件信任名单；请勿关闭杀毒软件。客户端仅在用户启动后运行，可随时停止并完整卸载。</p>
     </article>
@@ -1586,8 +1585,8 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
-var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip";
-var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v24/SleepGPU-client-v24.zip";
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip";
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v25/SleepGPU-client-v25.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，收款信息与收益均记录于账号下。");return false;}
   if(!payoutSaved){document.getElementById("payout").scrollIntoView({behavior:"smooth"});toast("请先将收款方式绑定至账号，再下载客户端。");return false;}
@@ -1647,7 +1646,7 @@ function earnTokensOf(top,key,obj){
   if(v==null&&obj&&obj.usdt!=null&&tokenPriceUsdt()>0)v=obj.usdt/tokenPriceUsdt();
   return Number(v)||0;
 }
-function fmtEarnTok(top,key,obj){return tokHtml(earnTokensOf(top,key,obj),2)}
+function fmtEarnTok(top,key,obj){return tokMain(earnTokensOf(top,key,obj),2)} /* sg-personal-token-only */
 function loadEarnings(){
   if(!currentUser)return;
   api("/earnings").then(function(j){
@@ -1669,15 +1668,11 @@ function loadEarnings(){
     if(e.online)["#flowDownload","#flowClientLogin","#flowStart"].forEach(function(id){var el=$(id);if(el){el.classList.remove("current");el.classList.add("done")}});
     if(e.gpus&&e.gpus.length)$("#acctDevice").textContent="已绑定 · "+e.gpus.join(" + ");
     $("#earnPaid").innerHTML=e.paid_records.length?
-      "<b>已打款记录</b>"+e.paid_records.map(function(r){
-        var _parts=[];if(r.tokens!=null)_parts.push(fmtTok(r.tokens,2)+" Token");
-        var _money=window.__sgLang==="en"?(r.usdt?r.usdt.toFixed(4)+" USDT":"")
-          :[r.cny?r.cny.toFixed(2)+" CNY":"",r.usdt?r.usdt.toFixed(4)+" USDT":""].filter(Boolean).join(" \u00b7 ");
-        if(_money)_parts.push(_money);
-        var amt=(_parts.length?_parts.join(" \u2192 ")+" ":"")+(window.__sgLang==="en"?"paid":"\u5df2\u6253\u6b3e");
+      "<b>结算记录</b>"+e.paid_records.map(function(r){
+        var amt=(r.tokens!=null?fmtTok(r.tokens,2)+" Token ":"")+(window.__sgLang==="en"?"settled":"\u5df2\u7ed3\u7b97");
         return '<div class="acct-row"><span>'+new Date(r.ts*1000).toLocaleDateString()+
           (r.method?" · "+escapeHtml(r.method):"")+'</span><b>'+amt+"</b></div>";
-      }).join(""):'<p class="note">暂无已打款记录，Token 累计后于每周一结算。</p>';
+      }).join(""):'<p class="note">暂无结算记录，Token 累计后于每周一结算。</p>';
     if(e.invite){
       $("#inviteCount").textContent=e.invite.total_invited+" 人（本月有效 "+e.invite.effective_this_month+" 人）";
       $("#inviteCommission").innerHTML=fmtEarnTok(e.invite,"commission_total",e.invite.commission_total);
@@ -1686,7 +1681,7 @@ function loadEarnings(){
       if(e.invite.invite_code&&currentUser){currentUser.invite_code=e.invite.invite_code;renderInvite();}
     }
     if(e.updated_at)$("#earnNote").textContent="Token 每小时更新一次，上次更新 "+
-      new Date(e.updated_at*1000).toLocaleString()+"；每日定价锁定当日收益，每周一支付至绑定的收款方式，定价浮动，页面预估不作保底承诺。";
+      new Date(e.updated_at*1000).toLocaleString()+"；按有效份额累计，每周一结算至绑定的收款方式。";
   }).catch(function(){if(!RATE_PER_SCORE_DAY){RATE_PER_SCORE_DAY=0.0116892;renderCalc();renderCards();renderTicker();}});
 }
 /* sg-account-state: 标题/步骤条/按钮随登录与收款状态变 */
@@ -2178,7 +2173,7 @@ var DICT={
 "当前换算价":"Current rate",
 "累计佣金 Token":"Total commission Token",
 "本周佣金 Token":"Commission Token this week",
-"Token 每小时更新一次，每日定价锁定当日收益，每周一支付至绑定的收款方式；定价浮动，页面预估不作保底承诺。":"Token updates hourly and is converted every Monday at the daily price to your linked payout method. The rate fluctuates; page estimates carry no minimum guarantee.",
+"Token 每小时更新一次，按有效份额累计，每周一结算至绑定的收款方式。":"Token updates hourly, accrues by valid shares, and is settled every Monday to your linked payout method.",
 "运行时长以桌面客户端上报至本账号的记录为准，Token 按账号累计、每日定价锁定，每周一兑换结算。":"Runtime follows the desktop client reports on this account; Token is totalled per account and converted every Monday at the daily price.",
 "请选择一种收款方式并填写完整，Token 每日按 Gate 实际卖出价下浮 2%（结算价差）定价，每周一统一支付至该账户。新用户首次结算":"Link your USDT wallet below; Token is priced daily and paid to it every Monday. New users get their first payout at ",
 "预估达到 20 CNY 即可支付":"an estimated 3 USDT",
@@ -2216,7 +2211,7 @@ var DICT={
 "用户可随时停止任务，停止后立即结束运行；已获得 Token 照常计入当周结算，不收取罚金。":"Stop the task anytime — it ends immediately. Earned Token still counts for that week, with no penalty.",
 "包括：高负载发热耗电、Token 换算价浮动且不作保底承诺、Token 不可交易转让、可随时停止。":"Including: high load, heat and power draw; electricity at my cost; the Token rate floats with no minimum guaranteed; Token cannot be traded or transferred; stop anytime.",
 "每 24 小时预计 Token":"Estimated Token per 24 hours",
-"暂无已打款记录，Token 累计后于每周一结算。":"No payouts yet; Token is settled every Monday.",
+"暂无结算记录，Token 累计后于每周一结算。":"No settlements yet; Token is settled every Monday.",
 
 "1. 算力任务与知情同意":"1. Compute tasks & acknowledgment",
 "2. 收益与结算":"2. Earnings & settlement",
@@ -2448,7 +2443,7 @@ var DICT={
 "客服 · 进群咨询":"Support · Join group","客服与用户群":"Support & user group",
 "扫码加入 SleepGPU 用户群，注册、客户端安装与每周结算问题都可以在群里咨询。":"Scan to join the SleepGPU user group for help with sign-up, client installation and weekly payouts.",
 "群聊二维码":"Group QR code","即将上线，敬请期待":"Coming soon","关闭":"Close",
-"网站导航":"Site navigation","服务流程":"How it works","已打款记录":"Payout history",
+"网站导航":"Site navigation","服务流程":"How it works","已打款记录":"Payout history","结算记录":"Settlement history",
 "暂无已打款记录，收益累计后于每周一结算。":"No payouts yet; earnings are settled every Monday.",
 "每 24 小时预计收益":"Estimated earnings per 24 hours","按此型号测算":"Estimate with this model",
 "运行中":"Running","未运行":"Not running","发送中…":"Sending…","生成中…":"Generating…","正在准备下载…":"Preparing download…",
@@ -2464,9 +2459,9 @@ var DICT={
 var PHRASES=[
 /* sg-token-v1 phrases */
 ["Token 每小时更新一次，上次更新 ","Token updates hourly. Last updated "],
-["；每日定价锁定当日收益，每周一支付至绑定的收款方式，定价浮动，页面预估不作保底承诺。","; converted every Monday at the daily price to your linked payout method. The rate fluctuates; page estimates carry no minimum guarantee."],
-["已打款记录","Payout history"],
-["暂无已打款记录，Token 累计后于每周一结算。","No payouts yet; Token is settled every Monday."],
+["；按有效份额累计，每周一结算至绑定的收款方式。","; accrues by valid shares, settled every Monday to your linked payout method."],
+["已打款记录","Payout history"],["结算记录","Settlement history"],
+["暂无结算记录，Token 累计后于每周一结算。","No settlements yet; Token is settled every Monday."],
 ["每 24 小时预计 Token","Estimated Token per 24 hours"],
 ["已打款","paid"],
 ["预估","est."],
@@ -2781,19 +2776,19 @@ function poster(tpl){
   center(150,"SleepGPU",64,"#fff");
   center(215,E?"Rent out your idle GPU":"闲置显卡出租",34,"#a5cdeb",false);
   var T={
-    main:E?["While you sleep,","your GPU works","Invite friends,","earn commission too",
+    main:E?["While you sleep,","your GPU works","Invite friends,","commission in Token",
             "Paid by platform · Weekly settlement"]:
            ["你睡觉","显卡上班","朋友一起开","你再多一份佣金",
             "不扣好友收益 · 平台出佣金 · 每周结算"],
-    gamers:E?["Your gaming GPU","shouldn't sit idle","Class, sleep, AFK —","let it earn",
+    gamers:E?["Your gaming GPU","shouldn't sit idle","Class, sleep, AFK —","rent it out",
               "One click · Pause anytime · Weekly pay"]:
-             ["打游戏的显卡","下线别闲着","上课睡觉挂机时","让它自己赚钱",
+             ["打游戏的显卡","下线别闲着","上课睡觉挂机时","让它自己出租",
               "一键开始 · 随时可停 · 每周结算"],
     partner:E?["Become a partner","Commission up to 5%","10 / 30 / 100 invites","tier up automatically",
                "Commission on friends' real earnings"]:
               ["合伙人招募","佣金最高 5%","满 10 / 30 / 100 人","自动升档",
                "按好友实际收益计佣 · 周结"]}[tpl]||null;
-  if(!T)T=(en()?["While you sleep,","your GPU works","Invite friends,","earn commission too","Paid by platform · Weekly settlement"]
+  if(!T)T=(en()?["While you sleep,","your GPU works","Invite friends,","commission in Token","Paid by platform · Weekly settlement"]
                :["你睡觉","显卡上班","朋友一起开","你再多一份佣金","不扣好友收益 · 平台出佣金 · 每周结算"]);
   center(420,T[0],104);center(545,T[1],104,"#2debd5");
   center(680,T[2],68);center(765,T[3],68,"#ffcd50");
@@ -2808,7 +2803,7 @@ function poster(tpl){
   x.drawImage(qrCv,(W-400)/2,1240);
   center(1712,(E?"Invite code: ":"邀请码：")+code(),42,"#ffffff");
   center(1810,E?"Scan to register — invite bound automatically":"扫码注册，邀请关系自动绑定",38,"#c8e4fa",false);
-  center(1870,E?"Earnings float with market · No guarantee · Electricity at your cost"
+  center(1870,E?"Token floats with valid shares · No guarantee · Electricity at your cost"
                :"收益随市场浮动，不保底。",28,"#96b4d2",false);
   return cv;
 }
@@ -2826,6 +2821,12 @@ function posterGemini(cb){
     x.drawImage(img,0,0,1152,2048);
     try{x.filter="none"}catch(e){}
     function rr(px,py,w,h,r){x.beginPath();x.roundRect(px,py,w,h,r)}
+    /* 覆盖模板图内嵌金额条（只 Token）：实心条+Token 文案 */
+    rr(142,1384,868,112,28);x.fillStyle="#061a38";x.fill();
+    x.strokeStyle="rgba(120,220,255,.55)";x.lineWidth=2;x.stroke();
+    x.font="700 40px 'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif";
+    x.fillStyle="#ffffff";x.textAlign="center";x.textBaseline="middle";
+    x.fillText("按有效份额累计 Token · 每周结算",576,1441);
     /* 白框与原图假二维码框实测对齐 x475-676/y1558-1763，实心覆盖 */
     rr(474,1557,204,208,14);x.fillStyle="#ffffff";x.fill();
     x.strokeStyle="rgba(10,30,60,.14)";x.lineWidth=1;x.stroke();
