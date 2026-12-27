@@ -2851,7 +2851,7 @@ function refresh(){
   if(!c)return;
   $("#sgInviteLink").value=li;
   drawQR($("#sgInviteQR"),li,220);
-  $("#sgInviteCodeTxt").textContent=c;
+  $("#sgInviteCodeTxt").textContent=c;renderPosterPreview();
 }
 var origRender=window.renderInvite;
 window.renderInvite=function(){if(origRender)origRender();refresh();};
@@ -2961,6 +2961,39 @@ function posterAsync(tpl,cb){
     posterGemini(function(cv){cb(cv||poster(tpl))});
   }else cb(poster(tpl));
 }
+
+/* sg-topbar-v7：海报只留主海报 C 版，内嵌预览（真实二维码+邀请码） */
+var sgPreviewKey="";
+function renderPosterPreview(){
+  var box=$("#sgInviteShare");if(!box||!code())return;
+  var fig=$("#sgPosterPreview");
+  if(!fig){
+    fig=document.createElement("figure");fig.id="sgPosterPreview";fig.className="sg-poster-preview";
+    fig.innerHTML='<img alt="SleepGPU invite poster"><figcaption></figcaption>';
+    var row=box.querySelector('div[style*="flex-wrap"]')||box;
+    row.appendChild(fig);
+    fig.querySelector("img").addEventListener("click",function(){
+      var lb=document.createElement("div");lb.className="sg-poster-lightbox";
+      lb.innerHTML='<img alt="SleepGPU invite poster">';
+      lb.querySelector("img").src=this.src;
+      lb.addEventListener("click",function(){lb.remove()});
+      document.body.appendChild(lb);
+    });
+  }
+  fig.querySelector("figcaption").textContent=en()?"Poster preview · tap to enlarge":"海报预览 · 点击放大";
+  var key=code()+"|"+(en()?"en":"zh");
+  if(key===sgPreviewKey)return;
+  sgPreviewKey=key;
+  posterAsync("main",function(cv){
+    if(!cv)return;
+    try{fig.querySelector("img").src=cv.toDataURL("image/jpeg",0.85)}catch(e){}
+  });
+}
+function dropPosterTplSelect(){
+  var sel=$("#sgPosterTpl");if(!sel)return;
+  var wrap=sel.closest?sel.closest(".sg-select-wrap"):null;
+  (wrap||sel).remove();
+}
 function downloadPoster(){
   if(!code()){toast(en()?"Log in first":"请先登录");return}
   var tpl=($("#sgPosterTpl")||{}).value||"main";
@@ -2985,6 +3018,7 @@ function sharePoster(){
   },"image/png");});
 }
 document.addEventListener("DOMContentLoaded",function(){
+  dropPosterTplSelect();
   var bl=$("#sgCopyLink");if(bl)bl.addEventListener("click",function(){
     if(link())copyText(link(),en()?"Invite link copied":"邀请链接已复制，发给好友即可");});
   var bp=$("#sgPosterBtn");if(bp)bp.addEventListener("click",downloadPoster);
@@ -3371,5 +3405,61 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else init();
 })();
 </script>
+
+<style id="sg-topbar-v7">
+/* sg-topbar-v7：顶栏按钮统一体系 + 状态切换零位移 + 海报预览 */
+html{scrollbar-gutter:stable;overflow-y:scroll}
+html body .wrap,html body .head-in{box-sizing:border-box;width:100%}
+html body .head-in.head-in{width:100%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+padding:12px 20px;box-sizing:border-box}
+html body .head-in .brand-logo{height:38px;width:auto}
+html body .head-in nav{display:inline-flex;align-items:center;gap:2px;height:38px;
+padding:3px;box-sizing:border-box;border:1px solid #26214d;border-radius:12px;
+background:#0d0a20;margin-left:auto;max-width:100%}
+html body .head-in nav a{height:30px;padding:0 12px;box-sizing:border-box;
+display:inline-flex;align-items:center;border:1px solid transparent;border-radius:9px;
+background:transparent;color:#c3cdea;font-size:14px;font-weight:600;line-height:1;
+white-space:nowrap;text-decoration:none;transition:background-color .16s ease,color .16s ease}
+html body .head-in nav a:hover{background:#1f1b45;color:#fff}
+html body .head-in nav a:active{background:#1f5fa8;color:#fff}
+html body .auth-actions.auth-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body .auth-actions.auth-actions .btn.btn.btn,html body .auth-actions.auth-actions .sg-lang-btn.sg-lang-btn.sg-lang-btn{
+height:38px;min-height:38px;box-sizing:border-box;border-radius:10px;padding:0 16px;
+display:inline-flex;align-items:center;justify-content:center;
+font-size:14px;font-weight:600;line-height:1;white-space:nowrap;
+box-shadow:none!important;transform:none!important;transition:background-color .16s ease}
+html body .auth-actions.auth-actions .btn.btn.btn:not(.primary),html body .auth-actions.auth-actions .sg-lang-btn.sg-lang-btn.sg-lang-btn{
+background:#171431!important;border:1px solid #322d5c!important;color:#eef2ff!important}
+html body .auth-actions.auth-actions .btn.btn.btn:not(.primary):hover,html body .auth-actions.auth-actions .sg-lang-btn.sg-lang-btn.sg-lang-btn:hover{
+background:#1f1b45!important;border-color:#322d5c!important}
+html body .auth-actions.auth-actions .btn.btn.btn.primary{border:1px solid transparent!important}
+html body .user-chip.user-chip{height:38px;min-height:38px;box-sizing:border-box;
+border-radius:10px;padding:0 6px 0 14px;align-items:center}
+html body .user-chip .chip-out.chip-out{height:28px;min-height:28px;box-sizing:border-box;
+border:1px solid transparent!important;border-radius:8px;padding:0 10px;line-height:1}
+@media(max-width:980px){
+html body .head-in nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin-left:0}
+html body .head-in nav::-webkit-scrollbar{display:none}
+html body .head-in nav a{flex:1 0 auto;justify-content:center;padding:0 8px}
+html body .auth-actions.auth-actions{margin-left:auto}
+}
+@media(max-width:640px){
+html body .head-in.head-in{padding:10px 14px;gap:10px}
+html body .head-in nav a{font-size:13px;padding:0 6px}
+html body .auth-actions.auth-actions{width:100%;margin-left:0}
+html body .auth-actions.auth-actions .btn.btn.btn,html body .auth-actions.auth-actions .sg-lang-btn.sg-lang-btn.sg-lang-btn{flex:1;padding:0 8px}
+}
+/* 海报只留主海报 C 版：类型下拉入口去掉（含自绘下拉包裹层） */
+html body #sgPosterTpl,html body .sg-select-wrap:has(>#sgPosterTpl){display:none!important}
+.sg-poster-preview{flex:0 0 200px;width:200px;max-width:100%;min-width:0;margin:0;text-align:center}
+.sg-poster-preview img{display:block;width:100%!important;max-width:100%!important;height:auto!important;border-radius:14px;
+border:1px solid #322d5c;box-sizing:border-box;cursor:zoom-in;background:#0d0a20}
+.sg-poster-preview figcaption{margin-top:6px;font-size:12px;color:#9aa8c9}
+.sg-poster-lightbox{position:fixed;inset:0;z-index:999;background:rgba(4,3,14,.88);
+display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;cursor:zoom-out}
+.sg-poster-lightbox img{max-width:min(480px,100%);max-height:92vh;width:auto;height:auto;
+border-radius:16px;border:1px solid #45407e;box-sizing:border-box}
+@media(max-width:640px){.sg-poster-preview{width:min(220px,100%);margin:0 auto}}
+</style>
 </body>
 </html>
