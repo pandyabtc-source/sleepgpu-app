@@ -1383,6 +1383,7 @@ function estimate(m,hoursPerDay){
 var payoutSaved=null; /* 当前账号绑定的收款方式 */
 var payoutPending=null; /* 24h 冷静期中的收款变更（期间暂停打款） */
 var currentUser=null,registeredUser=null;
+// Security note: token kept in localStorage for current Bearer API compatibility; migrate to HttpOnly Secure cookie when backend session endpoints support it.
 var authToken=localStorage.getItem("idleGpuToken")||null;
 /* sg-perf-v1: 两路接口 gpu-api 直连 + gpu 边缘代理; GET 竞速, POST 走最快路 */
 var SG_ROUTES=["https://gpu-api.x-mining.ru/gpuapi","https://gpu.x-mining.ru/api"];
@@ -1661,8 +1662,8 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
-var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.3/SleepGPU-client-v37.3.zip";
-var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.3/SleepGPU-client-v37.3.zip";
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.4/SleepGPU-client-v37.4.zip";
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.4/SleepGPU-client-v37.4.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，下载后请在客户端内绑定收款方式。");return false;}
   var boxes=$$("[data-consent]");
