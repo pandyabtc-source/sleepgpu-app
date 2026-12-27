@@ -3461,5 +3461,83 @@ display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:b
 border-radius:16px;border:1px solid #45407e;box-sizing:border-box}
 @media(max-width:640px){.sg-poster-preview{width:min(220px,100%);margin:0 auto}}
 </style>
+
+<style id="sg-p0-audit">
+/* sg-p0-audit：P0 全修样式（浅色主题/收款表/份额格/下拉/概览显卡卡） */
+/* 4. 收款表窄屏横向滚动，数字不折行 */
+html body .daily-wrap{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html body .daily-tbl{min-width:540px}
+html body .daily-tbl th,html body .daily-tbl td{white-space:nowrap}
+/* 5. 终端份额格两行完整显示 */
+html body #hud-shares{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+html body #hud-shares small{display:block;font-size:11px;font-weight:600;color:#8e99ad}
+/* 7. 设置下拉完整显示 */
+html body #opt-close-action{width:232px!important;max-width:100%}
+html body select{text-overflow:ellipsis}
+/* 6. 概览显卡卡只留型号+状态 */
+html body .gpu-card.gpu-simple{grid-template-columns:1fr auto}
+html body .gpu-status{font-size:12.5px;font-weight:650;color:var(--text-2);white-space:nowrap}
+html body .gpu-status.on{color:var(--green)}
+/* 3. 无显卡禁用态副文案可读 */
+html body .lease-btn:disabled .btn-sub{color:rgba(255,255,255,.85)}
+/* 2. 浅色主题：覆盖海报深色 !important 与顶栏 v7 深色 */
+html[data-theme="light"]{background:#f5f5f7!important;
+--bg:#f5f5f7!important;--bg-elev:#ffffff!important;--bg-inset:#efeff4!important;--bg-hover:#e5e5ea!important;
+--line:rgba(0,0,0,.08)!important;--line-strong:rgba(0,0,0,.15)!important;
+--text:#1d1d1f!important;--text-2:#55565c!important;--text-3:#6e6e73!important;
+--accent:#007aff!important;--accent-2:#0a84ff!important;--green:#248a3d!important;
+--amber-text:#9a5b00!important;--red:#d70015!important}
+html[data-theme="light"] body .card-label,html[data-theme="light"] body .sub-m .k,
+html[data-theme="light"] body .st-box .k,html[data-theme="light"] body .dk-box .k,
+html[data-theme="light"] body .gpu-card .gk,html[data-theme="light"] body .mode-rec-note,
+html[data-theme="light"] body .pref-title,html[data-theme="light"] body label{color:#55565c!important}
+html[data-theme="light"] body header.topbar .toolbar-right .icon-btn.icon-btn.icon-btn.icon-btn{
+background:#efeff4!important;border-color:rgba(0,0,0,.12)!important;color:#1d1d1f!important}
+html[data-theme="light"] body{background:radial-gradient(ellipse 58% 42% at 85% 0%,#e3e9ff 0%,#eef1fb 45%,#f5f5f7 85%),#f5f5f7!important;color:#1d1d1f!important}
+html[data-theme="light"] body::before{background:radial-gradient(ellipse 58% 42% at 85% 0%,#e3e9ff 0%,#eef1fb 45%,#f5f5f7 85%)!important}
+html[data-theme="light"] body .card,html[data-theme="light"] body section,html[data-theme="light"] body .cust,
+html[data-theme="light"] body .mini,html[data-theme="light"] body .dash-box,html[data-theme="light"] body .gpu{
+background:#ffffff!important;border-color:rgba(0,0,0,.08)!important;color:#1d1d1f!important}
+html[data-theme="light"] body header,html[data-theme="light"] body .topbar.topbar{
+background:rgba(255,255,255,.92)!important;border-color:rgba(0,0,0,.08)!important;color:#1d1d1f!important}
+html[data-theme="light"] body .brand-name,html[data-theme="light"] body h1,html[data-theme="light"] body h2{color:#1d1d1f!important}
+html[data-theme="light"] body .brand-sub,html[data-theme="light"] body .muted{color:#6e6e73!important}
+html[data-theme="light"] body .tiny{color:#86868b!important}
+html[data-theme="light"] body .nav-seg.nav-seg{background:#efeff4!important;border-color:rgba(0,0,0,.08)!important}
+html[data-theme="light"] body .nav-seg.nav-seg.nav-seg button[data-tab][data-tab]{color:#6e6e73!important}
+html[data-theme="light"] body .nav-seg.nav-seg.nav-seg button[data-tab][data-tab]:hover{background:#e5e5ea!important;color:#1d1d1f!important}
+html[data-theme="light"] body .nav-seg.nav-seg.nav-seg button[data-tab][data-tab].active{background:#1f5fa8!important;color:#fff!important}
+html[data-theme="light"] body .status-pill.status-pill,html[data-theme="light"] body .toolbar-right .icon-btn.icon-btn{
+background:#efeff4!important;border-color:rgba(0,0,0,.12)!important;color:#1d1d1f!important}
+html[data-theme="light"] body .toolbar-right .icon-btn.icon-btn:hover{background:#e5e5ea!important}
+html[data-theme="light"] body .hero-master{background:linear-gradient(145deg,rgba(0,122,255,.08),#ffffff 48%,rgba(52,199,89,.07))!important;border-color:rgba(0,0,0,.10)!important}
+html[data-theme="light"] body .hero-right,html[data-theme="light"] body .mode-rec,html[data-theme="light"] body .gpu-card,
+html[data-theme="light"] body .dk-box,html[data-theme="light"] body .daily-bars,html[data-theme="light"] body .pay-summary,
+html[data-theme="light"] body .logo-halo,html[data-theme="light"] body .logo-badge,html[data-theme="light"] body .pref-note{
+background:#efeff4!important;border-color:rgba(0,0,0,.08)!important;color:#1d1d1f!important}
+html[data-theme="light"] body .st-box,html[data-theme="light"] body .notes-box,html[data-theme="light"] body .pref-card,
+html[data-theme="light"] body .banner,html[data-theme="light"] body .modal,html[data-theme="light"] body .menu-pop{
+background:#ffffff!important;border-color:rgba(0,0,0,.08)!important;color:#1d1d1f!important}
+html[data-theme="light"] body input,html[data-theme="light"] body select{
+background:#efeff4!important;border-color:rgba(0,0,0,.15)!important;color:#1d1d1f!important}
+html[data-theme="light"] body select option{background:#ffffff!important;color:#1d1d1f!important}
+html[data-theme="light"] body button.ghost{background:#efeff4!important;color:#1d1d1f!important;border-color:rgba(0,0,0,.12)!important}
+html[data-theme="light"] body button.ghost:hover{background:#e5e5ea!important}
+html[data-theme="light"] body .seg{background:#ffffff!important;border-color:rgba(0,0,0,.08)!important}
+html[data-theme="light"] body .seg button.ghost,html[data-theme="light"] body .tabs button.ghost{background:transparent!important;color:#6e6e73!important;border-color:transparent!important}
+html[data-theme="light"] body .tabs{background:#efeff4!important;border-color:rgba(0,0,0,.08)!important}
+html[data-theme="light"] body .radio label{background:#efeff4!important;border-color:rgba(0,0,0,.15)!important;color:#1d1d1f!important}
+html[data-theme="light"] body .daily-tbl th{background:#efeff4!important;color:#6e6e73!important}
+html[data-theme="light"] body .daily-tbl td{color:#1d1d1f!important;border-color:rgba(0,0,0,.08)!important}
+html[data-theme="light"] body .switch{border-color:rgba(0,0,0,.08)!important}
+html[data-theme="light"] body .switch-text{color:#1d1d1f!important}
+html[data-theme="light"] body .switch-text small{color:#6e6e73!important}
+html[data-theme="light"] body .toggle{background:#e5e5ea!important;border-color:rgba(0,0,0,.15)!important}
+html[data-theme="light"] body .toggle:checked{background:#34c759!important}
+html[data-theme="light"] body .lease-btn.running{background:linear-gradient(135deg,rgba(52,199,89,.16),rgba(52,199,89,.07))!important;color:#1d1d1f!important}
+html[data-theme="light"] body .menu-pop button{color:#1d1d1f!important}
+html[data-theme="light"] body .menu-pop button:hover{background:#efeff4!important}
+html[data-theme="light"] body .sg-poster-preview figcaption{color:#6e6e73!important}
+</style>
 </body>
 </html>
