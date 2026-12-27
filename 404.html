@@ -230,7 +230,7 @@ input[type="range"]{width:100%;accent-color:var(--accent-deep);min-height:40px}
   background:var(--glass-strong);border:1px solid var(--line);border-radius:1rem;padding:15px 16px}
 .toggle-row .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);
   display:grid;place-items:center;font-weight:900;color:var(--accent-ink);margin-top:2px}
-.toggle-row[aria-pressed="true"]{border-color:var(--accent)}
+button.toggle-row[aria-pressed="true"]{border-color:var(--accent)}
 .toggle-row[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent)}
 .toggle-row b{display:block}
 .toggle-row small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
@@ -3111,6 +3111,46 @@ nav a:hover{background:rgba(124,92,255,.16)!important}
 .sg-lang-btn:hover{background:rgba(124,92,255,.16)!important}
 @media(max-width:640px){.sg-mobile-cta{background:rgba(9,7,20,.9)!important;border-top-color:rgba(148,163,255,.3)!important}.sg-mobile-cta button{background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important}.hero-cta .btn.primary.main-cta{box-shadow:0 12px 32px rgba(80,90,255,.4)!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card{background:rgba(20,18,44,.94)!important}.auth-card,.sg-support-card{background:#100e24!important}}
+</style>
+<style id="sg-poster-ui-v3">
+/* 2026-12-27 官网UI整体优化：海报色调不变，修字不清+方块刷渐变。
+   根因 button:not(.ghost) 把亮蓝紫渐变刷到知情确认/页签/预设等所有按钮，白字小字压亮底看不清。
+   修法：只有主CTA保留降饱和渐变；选择类方块改深色玻璃+高对比字；全站次级字提亮。 */
+:root{--muted:rgba(214,224,250,.84)!important;--text-2:#c3cdea!important;--text-3:#9aa8c9!important}
+/* 选择类方块/页签/次按钮：深色玻璃，不再亮渐变 */
+.consent-list button.toggle-row[data-consent],.pay-tabs button.pay-tab,button.preset-btn.preset-btn,.btn:not(.primary),button.chip-out,button.sg-lang-btn,button.ghost{
+background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;
+color:#eef2ff!important;border:1px solid rgba(148,163,255,.28)!important;box-shadow:none!important}
+button.toggle-row:hover,button.pay-tab:hover,button.preset-btn:hover,.btn:not(.primary):hover{border-color:rgba(124,180,255,.55)!important;background:linear-gradient(160deg,rgba(56,198,255,.12),rgba(124,92,255,.10))!important}
+.toggle-row b{color:#fff!important;font-size:1.02rem;line-height:1.5}
+.toggle-row small{color:rgba(214,224,250,.88)!important;font-size:.92rem;line-height:1.7;margin-top:6px}
+.toggle-row .box{border-color:rgba(180,196,255,.65)!important;background:rgba(9,7,20,.45)!important;color:#fff!important}
+button.toggle-row[aria-pressed="true"]{border-color:#38c6ff!important;background:linear-gradient(160deg,rgba(56,198,255,.16),rgba(124,92,255,.14))!important;box-shadow:0 0 0 1px rgba(56,198,255,.45) inset!important}
+.toggle-row[aria-pressed="true"] .box{background:linear-gradient(135deg,#0aa6e6,#6a5df0)!important;border-color:transparent!important}
+.pay-tab[aria-selected="true"],.pay-tab.active,.preset-btn.active,.preset-btn[aria-pressed="true"]{
+background:linear-gradient(160deg,rgba(56,198,255,.18),rgba(124,92,255,.16))!important;border-color:rgba(56,198,255,.6)!important;color:#fff!important}
+/* 主CTA：降饱和渐变+细阴影+内高光，字重600 */
+.btn.primary,.download-btn,.main-cta,.sg-support-btn,.cw-btn{
+background:linear-gradient(92deg,#0aa6e6 0%,#2f6bf0 52%,#6a5df0 100%)!important;color:#fff!important;
+border:1px solid rgba(255,255,255,.18)!important;font-weight:650!important;
+box-shadow:0 10px 28px rgba(47,107,240,.35),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.btn.primary:hover,.download-btn:hover{filter:brightness(1.07)}
+.btn.primary:disabled,.download-btn:disabled{filter:saturate(.45) brightness(.82);box-shadow:none!important}
+/* 全站文字对比：标题纯白900紧字距，正文/次级提亮，链接青蓝 */
+h1,h2,h3,.block-head h2,.consent h3{color:#fff!important;letter-spacing:-.01em}
+.block-head p,.hero p,.consent>p,.terms p,.terms li,.faq p,.note,.stat span,.step p,.gpu .per,.gpu .earn small,.field small,.split ul,.agent-card>p,.qr-name{color:rgba(214,224,250,.86)!important}
+a{color:#5fd0ff}
+.consent>p a,.terms a{text-decoration:underline;text-underline-offset:3px}
+/* 卡片玻璃加深一档托字，边框发丝 */
+.card,.cust,.mini,.dash-box,.gpu,.consent,.terms,.faq{
+background:linear-gradient(160deg,rgba(24,20,52,.82),rgba(13,11,34,.78))!important;
+border-color:rgba(148,163,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+.calc-points li,.invite-box,.client-box,.more-hours{background:rgba(255,255,255,.045)!important;border-color:rgba(148,163,255,.24)!important}
+.calc-points li{color:rgba(214,224,250,.88)!important}
+input,select,textarea{background:rgba(9,7,24,.72)!important;border-color:rgba(148,163,255,.34)!important;color:#fff!important}
+input::placeholder,textarea::placeholder{color:rgba(180,196,255,.55)!important}
+:focus-visible{outline:2px solid #38c6ff!important;outline-offset:2px}
+.alert{background:rgba(46,32,8,.55)!important;border-color:rgba(251,191,36,.4)!important;color:#fde9c0!important}
 </style>
 </body>
 </html>
