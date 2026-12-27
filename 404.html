@@ -2922,8 +2922,10 @@ function poster(tpl){
   return cv;
 }
 
+/* sg-poster-c-final-en：英文版同版式模板按语言切换 */
 /* sg-poster-c-final：主海报 C 版定稿模板（2026-12-27 用户确认），动态覆盖真实二维码+邀请码 */
 var SG_POSTER_TPL="assets/ed4902fdd36d.jpg";
+var SG_POSTER_TPL_EN="assets/5fc136752031.jpg";
 function posterGemini(cb){
   var img=new Image();
   img.onload=function(){
@@ -2943,21 +2945,21 @@ function posterGemini(cb){
     for(var r=0;r<n;r++)for(var c=0;c<n;c++)
       if(qr.isDark(r,c))x.fillRect(ox+(c+4)*cell,oy+(r+4)*cell,cell,cell);
     /* 胶囊实心不透明，完全盖住假邀请码 PANDYA88（原胶囊 x360-624/y1546-1604） */
-    rr(358,1544,268,62,12);x.fillStyle="#102a42";x.fill();
+    var capW=en()?336:268;rr(358,1544,capW,62,12);x.fillStyle="#102a42";x.fill();
     x.strokeStyle="#286ea0";x.lineWidth=2;x.stroke();
-    var fs=28,txt="邀请码："+code();
+    var fs=28,txt=en()?"Invite code: "+code():"邀请码："+code();
     x.font="700 "+fs+"px 'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif";
-    while(x.measureText(txt).width>248&&fs>16){fs-=2;
+    while(x.measureText(txt).width>(capW-20)&&fs>16){fs-=2;
       x.font="700 "+fs+"px 'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif";}
     x.fillStyle="#7fd4ff";x.textAlign="center";x.textBaseline="middle";
-    x.fillText(txt,492,1576);
+    x.fillText(txt,358+capW/2,1576);
     cb(cv);
   };
   img.onerror=function(){cb(null)};
-  img.src=SG_POSTER_TPL;
+  img.src=en()?SG_POSTER_TPL_EN:SG_POSTER_TPL;
 }
 function posterAsync(tpl,cb){
-  if(tpl==="main"&&!en()){
+  if(tpl==="main"){
     posterGemini(function(cv){cb(cv||poster(tpl))});
   }else cb(poster(tpl));
 }
