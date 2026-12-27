@@ -1661,8 +1661,8 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
-var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.1/SleepGPU-client-v37.1.zip";
-var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.1/SleepGPU-client-v37.1.zip";
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.2/SleepGPU-client-v37.2.zip";
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v37.2/SleepGPU-client-v37.2.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，下载后请在客户端内绑定收款方式。");return false;}
   var boxes=$$("[data-consent]");
@@ -3036,6 +3036,44 @@ html.sg-js .sg-reveal.sg-in{opacity:1;transform:none;transition:opacity .55s eas
 @media(max-width:640px){.card{backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%)}header{backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:rgba(7,26,63,.94)!important}.card{background:rgba(13,38,80,.92)!important}.auth-card,.sg-support-card{background:#0a1f45!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}html.sg-js .sg-reveal{opacity:1;transform:none;transition:none}}
+/* 海报配色：背景严格按海报上半部分采样渐变（底#090714，右上紫光峰#361d55@85%/30%，无方格、无左下青光） */
+:root{--bg:#090714!important;--bg-elev:#0c0f20!important;--bg-inset:#12172e!important;--bg-hover:#1a2140!important;
+--line:rgba(148,163,255,.15)!important;--line-strong:rgba(148,163,255,.28)!important;
+--text:#f4f6ff!important;--text-2:#a8b3cf!important;--text-3:#7c89ad!important;
+--accent:#00a3ff!important;--accent-2:#38c6ff!important;--accent-soft:rgba(0,163,255,.15)!important;
+--term-bg:#070818!important;--term-fg:#cfe6ff!important;
+--muted:rgba(205,215,245,.68)!important;--glass:rgba(18,23,46,.66)!important;--glass-strong:rgba(24,30,58,.88)!important;
+--border:rgba(148,163,255,.20)!important;--accent-deep:#38c6ff!important;--accent-ink:#ffffff!important;
+--ok:#38c6ff!important;--ok-bg:rgba(0,163,255,.16)!important}
+html{background:#090714!important}
+body{background:radial-gradient(ellipse 58% 42% at 85% 30%,#361d55 0%,#2e1949 16%,#25153d 32%,#1d1131 50%,#140d24 68%,#090714 88%),#090714!important;background-attachment:fixed!important;color:#f4f6ff!important}
+body::before{background:radial-gradient(ellipse 58% 42% at 85% 30%,#361d55 0%,#2e1949 16%,#25153d 32%,#1d1131 50%,#140d24 68%,#090714 88%)!important}
+button:not(.ghost):not(.danger),.btn.primary,.lease-btn:not(.running),.seg button:not(.ghost){background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 24px rgba(80,90,255,.32)!important}
+.hero-master{background:linear-gradient(145deg,rgba(0,163,255,.14),#0c0f20 48%,rgba(124,92,255,.14))!important}
+.card,section,.cust,.mini,.dash-box,.gpu{background:rgba(15,19,40,.78)!important;border-color:rgba(148,163,255,.16)!important}
+header{background:rgba(7,9,24,.86)!important;border-color:rgba(148,163,255,.16)!important}
+input,select{background:#12172e!important;border-color:rgba(148,163,255,.28)!important;color:#f4f6ff!important}
+.tab.active{background:linear-gradient(90deg,rgba(0,157,255,.30),rgba(124,92,255,.30))!important;border-color:rgba(124,140,255,.45)!important}
+.hero h1 em{color:#38c6ff!important}
+
+/* 官网客户端预览同步海报配色，保留苹果风格：红黄绿窗控+大圆角+毛玻璃+内高光，无方格 */
+.client-win{border-radius:20px!important;border:1px solid rgba(148,163,255,.24)!important;
+background:radial-gradient(ellipse 58% 42% at 85% 30%,#361d55 0%,#2e1949 16%,#25153d 32%,#1d1131 50%,#140d24 68%,#090714 88%)!important;
+box-shadow:0 28px 70px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.05)!important;
+backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif!important}
+.cw-bar{background:rgba(255,255,255,.055)!important;border-bottom:1px solid rgba(148,163,255,.15)!important;backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important}
+.cw-dot{width:12px!important;height:12px!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.35)!important}
+.cw-dot.r{background:#ff5f57!important}.cw-dot.y{background:#febc2e!important}.cw-dot.g{background:#28c840!important}
+.cw-title{color:#a8b3cf!important;letter-spacing:.01em!important}
+.cw-main h4{color:#f4f6ff!important}
+.cw-main .note{color:rgba(205,215,245,.68)!important}
+.cw-pill{background:rgba(0,163,255,.16)!important;color:#38c6ff!important;border:1px solid rgba(56,198,255,.28)!important;border-radius:999px!important}
+.cw-m,.cw-side{background:rgba(255,255,255,.055)!important;border:1px solid rgba(148,163,255,.16)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(16px) saturate(150%)!important;-webkit-backdrop-filter:blur(16px) saturate(150%)!important}
+.cw-m span,.cw-side span{color:#a8b3cf!important}
+.cw-m b{color:#f4f6ff!important}
+.cw-side .cw-tok{background:linear-gradient(90deg,#38c6ff,#7c5cff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.cw-btn{background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(80,90,255,.34),inset 0 1px 0 rgba(255,255,255,.22)!important}
 </style>
 <script id="sg-glass-js">
 (function(){try{
