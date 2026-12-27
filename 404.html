@@ -3151,6 +3151,70 @@ input,select,textarea{background:rgba(9,7,24,.72)!important;border-color:rgba(14
 input::placeholder,textarea::placeholder{color:rgba(180,196,255,.55)!important}
 :focus-visible{outline:2px solid #38c6ff!important;outline-offset:2px}
 .alert{background:rgba(46,32,8,.55)!important;border-color:rgba(251,191,36,.4)!important;color:#fde9c0!important}
+/* sg-poster-ui-v3 补漏：auth 页签/关闭/挑选等 plain 按钮同样深玻璃 */
+button.auth-tab,button.pick-btn,button.sg-support-close,button.auth-close,button.preset-btn{
+background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;
+color:#eef2ff!important;border:1px solid rgba(148,163,255,.28)!important;box-shadow:none!important}
+button.auth-tab:hover,button.pick-btn:hover{border-color:rgba(124,180,255,.55)!important}
+button.auth-tab.active,button.auth-tab[aria-selected="true"],button.pick-btn.active{
+background:linear-gradient(160deg,rgba(56,198,255,.18),rgba(124,92,255,.16))!important;
+border-color:rgba(56,198,255,.6)!important;color:#fff!important}
+button.danger{background:rgba(255,69,58,.14)!important;color:#ffb4ae!important;border:1px solid rgba(255,105,97,.4)!important;box-shadow:none!important}
+</style>
+
+
+<style id="sg-button-clean-v4">
+
+/* sg-button-clean-v4：单层实边，去毛刺 */
+html body button[class][class],html body .btn.btn,html body a.btn.btn{
+-webkit-appearance:none!important;appearance:none!important;
+outline:none!important;box-shadow:none!important;filter:none!important;
+transform:none!important;background-clip:padding-box!important}
+html body button[class][class]:hover,html body .btn.btn:hover{
+filter:none!important;transform:none!important;box-shadow:none!important}
+html body button[class][class]:focus-visible,html body .btn.btn:focus-visible{
+outline:2px solid #38c6ff!important;outline-offset:2px!important}
+html body button[class][class]:disabled,html body .btn.btn:disabled{
+opacity:.55!important;filter:none!important;box-shadow:none!important}
+
+/* 次按钮/页签/方块：实色底实边（高特异性压旧亮渐变规则） */
+html body button[class][class]:not(.primary):not(.danger):not(.sg-support-btn),
+html body .btn.btn:not(.primary){background:#171431!important;color:#eef2ff!important;
+border:1px solid #322d5c!important;box-shadow:none!important}
+html body button[class][class]:not(.primary):not(.danger):not(.sg-support-btn):hover,
+html body .btn.btn:not(.primary):hover{background:#1f1b45!important;border-color:#45407e!important}
+html body button[class][class].danger,html body .btn.btn.danger{background:#2a1420!important;color:#ffb4ae!important;
+border:1px solid #7a2e35!important;box-shadow:none!important}
+/* 主CTA：零边框渐变，无内高光无彩色发光 */
+html body .btn.btn.primary,html body button[class][class].primary,
+html body .download-btn.download-btn,html body .main-cta.main-cta,
+html body .sg-support-btn.sg-support-btn,html body .cw-btn.cw-btn{background:linear-gradient(92deg,#0aa6e6 0%,#2f6bf0 52%,#6a5df0 100%)!important;
+color:#fff!important;border:0!important;box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+background-clip:border-box!important}
+html body .btn.btn.primary:hover,html body .download-btn.download-btn:hover,
+html body .main-cta.main-cta:hover{background:linear-gradient(92deg,#14b2f2 0%,#3a76f5 52%,#7668f5 100%)!important;box-shadow:0 8px 20px rgba(0,0,0,.35)!important}
+/* 选中态：实色底实边，去 outline 双边/inset 环 */
+html body button[class][class][aria-pressed="true"][aria-pressed="true"][aria-pressed="true"],
+html body button[class][class][aria-selected="true"][aria-selected="true"][aria-selected="true"],
+html body button[class][class].active.active.active,
+html body .preset-btn.preset-btn.fixed.fixed{background:#1a2a52!important;color:#fff!important;
+border:1px solid #2f6fb8!important;box-shadow:none!important;outline:none!important}
+html body .toggle-row.toggle-row[aria-pressed="true"] .box{
+background:#2f6bf0!important;border:1px solid #2f6bf0!important;box-shadow:none!important}
+html body .toggle-row.toggle-row .box{
+background:#100d26!important;border:1px solid #45407e!important;box-shadow:none!important}
+/* 流程方块/步骤块（截图里的青边块）：实色底实边 */
+html body .flow.flow span{background:#171431!important;color:#c3cdea!important;
+border:1px solid #322d5c!important;box-shadow:none!important;background-clip:padding-box!important}
+html body .flow.flow span.done{background:#12283d!important;color:#5fd0ff!important;
+border:1px solid #1f6f8f!important}
+html body .flow.flow span.current{background:linear-gradient(92deg,#0aa6e6 0%,#2f6bf0 52%,#6a5df0 100%)!important;
+color:#fff!important;border:0!important;box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+background-clip:border-box!important}
+html body .ob-step.ob-step{border:1px solid #322d5c!important;box-shadow:none!important}
+html body .ob-step.ob-step.done{background:#12283d!important;border:1px solid #1f6f8f!important}
+html body .user-chip.user-chip{background:#12102a!important;border:1px solid #322d5c!important;
+box-shadow:none!important;background-clip:padding-box!important}
 </style>
 </body>
 </html>
