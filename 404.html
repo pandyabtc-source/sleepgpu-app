@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><!-- sg-download-direct-v2 -->
 <meta charset="utf-8">
@@ -689,6 +689,7 @@ section.block{padding-top:68px}
 #hero24Est{font-size:1.05rem;margin:2px 0 4px}
 #tokenPriceLine{margin-top:10px}
 </style>
+<script>/* sg-dark-only：只保留深色夜间 */try{localStorage.removeItem("sg_theme")}catch(e){}document.documentElement.setAttribute("data-theme","dark");</script>
 </head>
 <body>
 
@@ -826,6 +827,7 @@ section.block{padding-top:68px}
         </div>
         <div class="acct-rows" id="earnPanel" style="margin-top:14px">
           <div class="acct-row"><span>今日 Token</span><b id="earnToday">—</b></div>
+          <div class="acct-row"><span id="earnTodayConvLabel">今日人民币换算（预估）</span><b id="earnTodayConv">—</b></div><!-- sg-payout-cny -->
           <div class="acct-row"><span>本周 Token</span><b id="earnWeek">—</b></div>
           <div class="acct-row"><span>累计 Token</span><b id="earnTotal">—</b></div>
           <div class="acct-row"><span>待结算 Token</span><b id="earnPending">—</b></div>
@@ -1740,6 +1742,13 @@ function loadEarnings(){
     var e=j.earnings;
     adoptTokenPrices(e);adoptTokenPrices(j);
     $("#earnToday").innerHTML=fmtEarnTok(e,"today",e.today);
+    /* sg-payout-cny: 今日换算，中文人民币/英文 USDT，Gate 卖出价下浮 2% 口径 */
+    (function(){var en=window.__sgLang==="en";var lbl=document.getElementById("earnTodayConvLabel"),val=document.getElementById("earnTodayConv");if(!val)return;
+      var row=(e.daily_tokens||[]).filter(function(r){return r&&!r.confirmed})[0];
+      var v=row?(en?row.usdt_est:row.cny_est):null;
+      if(v==null&&e.today_tokens!=null){var p=en?e.token_price_usdt:e.token_price_cny_est;if(p)v=e.today_tokens*p;}
+      if(lbl)lbl.textContent=en?"Today USDT equiv. (est.)":"今日人民币换算（预估）";
+      val.textContent=(v==null||!isFinite(v))?"—":("≈"+(en?"":"¥")+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}));})();
     $("#earnWeek").innerHTML=fmtEarnTok(e,"week",e.week);
     $("#earnTotal").innerHTML=fmtEarnTok(e,"total",e.total);
     $("#earnPending").innerHTML=fmtEarnTok(e,"pending",e.pending);
