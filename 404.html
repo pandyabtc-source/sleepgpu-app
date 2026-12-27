@@ -743,6 +743,7 @@ section.block{padding-top:68px}
       <h2>显卡 Token 测算</h2>
       <p>选择显卡型号，直接查看这张显卡<b>运行 24 小时</b>预计获得的 Token 与预估换算。</p>
     </div>
+      <p id="critical-power-price" class="critical-power-price">临界电价约 0.55/度：高于选性价比，低于选性能（随当日收益浮动）</p>
     <article class="card calc">
       <div class="calc-left">
         <h3>测算条件</h3>
@@ -1660,8 +1661,8 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
-var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v36.9/SleepGPU-client-v36.9.zip";
-var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v36.9/SleepGPU-client-v36.9.zip";
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v36.12/SleepGPU-client-v36.12.zip";
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v36.12/SleepGPU-client-v36.12.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，下载后请在客户端内绑定收款方式。");return false;}
   var boxes=$$("[data-consent]");
@@ -2135,6 +2136,7 @@ function loadRates(){
     if(!(v>0.001&&v<0.1))return;done=true;
     RATE_PER_SCORE_DAY=v;
     if(r.cny_per_usdt>0)SETTLE_CNY_PER_USDT=parseFloat(r.cny_per_usdt);
+    var _cpp=parseFloat(r.critical_power_price_cny_per_kwh);if(_cpp>=0.05&&_cpp<=3){var _el=document.getElementById("critical-power-price");if(_el)_el.textContent="临界电价约 "+_cpp.toFixed(2)+"/度：高于选性价比，低于选性能（随当日收益浮动）";}
     adoptTokenPrices(r);
     RATE_HISTORY=(r.history||[]).filter(function(h){return h.net_rate>0.001&&h.net_rate<0.1});
     try{localStorage.setItem("sgRatesCacheShare2Share2Share2",JSON.stringify(
