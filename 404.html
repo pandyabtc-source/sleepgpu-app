@@ -2105,7 +2105,7 @@ function drawChart(){
   function line(arr,dashed){
     /* Catmull-Rom 转贝塞尔平滑曲线 */
     x.beginPath();x.setLineDash(dashed?[6,5]:[]);
-    x.strokeStyle=dashed?"#f5b84c":"#25e2c0";x.lineWidth=2.2;x.lineJoin="round";
+    x.strokeStyle=dashed?"#f5b84c":"#38c6ff";x.lineWidth=2.2;x.lineJoin="round";
     var q=arr.map(function(p){return{x:X(p.ts),y:Y(p.v)}});
     x.moveTo(q[0].x,q[0].y);
     for(var i=0;i<q.length-1;i++){
@@ -2114,7 +2114,7 @@ function drawChart(){
                       p2.x-(p3.x-p1.x)/6,p2.y-(p3.y-p1.y)/6,p2.x,p2.y);}
     x.stroke();x.setLineDash([]);}
   line(pts,false);line([lastS].concat(fc),true);
-  x.fillStyle="#25e2c0";x.fillText((window.__sgLang==="en"?"Actual ":"实际 ")+last.v.toFixed(2)+(window.__sgLang==="en"?" USDT/24h":" CNY/24h"),Math.max(padL,X(last.ts)-108),padT);
+  x.fillStyle="#38c6ff";x.fillText((window.__sgLang==="en"?"Actual ":"实际 ")+last.v.toFixed(2)+(window.__sgLang==="en"?" USDT/24h":" CNY/24h"),Math.max(padL,X(last.ts)-108),padT);
   x.fillStyle="#f5b84c";
   x.fillText((window.__sgLang==="en"?"1-mo forecast ":"一个月后预测 ")+fc[fc.length-1].v.toFixed(2),W-padR-108,padT);
 }
@@ -3086,5 +3086,31 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Mic
  setTimeout(function(){document.querySelectorAll('.sg-reveal:not(.sg-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('sg-in')})},2500);
 }catch(e){}})();
 </script>
+
+<style id="sg-poster-fix-middle">
+/* 2026-12-27 修中间色系残留：section 不再刷深蓝实底，海报渐变透到中间列；旧青绿 --grad 换海报青蓝→紫 */
+:root{--grad:linear-gradient(92deg,#38c6ff 0%,#7c5cff 100%)!important;--accent2:#7c5cff!important}
+main.wrap,.wrap,section.block,section.hero,.hero{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.card,.cust,.mini,.dash-box,.gpu{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.028))!important;border-color:rgba(148,163,255,.18)!important}
+section.card.final-cta{background:linear-gradient(165deg,rgba(56,198,255,.12),rgba(124,92,255,.14) 55%,rgba(255,255,255,.03))!important;border-color:rgba(148,163,255,.35)!important}
+.hero h1 em,.example .ex-money,.money-row.big b,.tier .rate{background:linear-gradient(92deg,#38c6ff,#8b7cff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.example,.withdraw-card{border-color:rgba(148,163,255,.35)!important}
+.hero .kicker{background:rgba(124,92,255,.16)!important;color:#c4b5fd!important;border-color:rgba(167,139,250,.4)!important}
+nav a:hover{background:rgba(124,92,255,.16)!important}
+.btn:hover{border-color:rgba(124,140,255,.6)!important}
+.flow span.done{border-color:rgba(56,198,255,.55)!important;color:#38c6ff!important}
+.flow span.current{background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important}
+.calc-right{background:rgba(124,92,255,.07)!important}
+.auth-card,.sg-support-card{background:rgba(16,14,36,.9)!important;border-color:rgba(148,163,255,.3)!important}
+.auth-note{background:rgba(56,198,255,.1)!important;border-color:rgba(56,198,255,.3)!important}
+.ticker-tag{background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important}
+.ticker-item .amt,.gpu .day-earn,.safety-item h3,.withdraw-grid b,.reassure span::before{color:#38c6ff!important}
+.sg-support-btn{background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 30px rgba(80,90,255,.4)!important}
+.sg-qr-slot{border-color:rgba(148,163,255,.5)!important;background:rgba(124,92,255,.06)!important;color:#a8b3cf!important}
+.sg-lang-btn{border-color:rgba(148,163,255,.45)!important}
+.sg-lang-btn:hover{background:rgba(124,92,255,.16)!important}
+@media(max-width:640px){.sg-mobile-cta{background:rgba(9,7,20,.9)!important;border-top-color:rgba(148,163,255,.3)!important}.sg-mobile-cta button{background:linear-gradient(90deg,#009dff,#7c5cff)!important;color:#fff!important}.hero-cta .btn.primary.main-cta{box-shadow:0 12px 32px rgba(80,90,255,.4)!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card{background:rgba(20,18,44,.94)!important}.auth-card,.sg-support-card{background:#100e24!important}}
+</style>
 </body>
 </html>
