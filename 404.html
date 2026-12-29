@@ -1966,7 +1966,7 @@ function renderPayoutCollapse(){
   var guest=$("#payGuestCard"),sum=$("#payBoundSummary"),wd=$("#withdrawCard"),form=$("#payoutFormCard");
   if(guest)guest.hidden=false;
   if(sum)sum.hidden=true;
-  if(wd)wd.hidden=true;
+  if(wd)wd.hidden=false;
   if(form)form.hidden=true;
   return;
   if(bound){
@@ -3866,9 +3866,15 @@ html body .sg-pick-clean{margin-top:2px!important;padding:8px 12px!important;bor
   background:#14122b!important;border:1px solid rgba(148,163,255,.22)!important;color:#cbd5e1!important;box-shadow:none!important;text-align:center}
 html body .sg-pick-clean:hover{border-color:#38c6ff!important;color:#fff!important;background:#1a183b!important}
 
-/* 未登录时隐藏冗余占位区块 #account 与 #payout（登录后自动恢复显示） */
-html body:not(.sg-logged-in) #account,
-html body:not(.sg-logged-in) #payout{display:none!important}
+/* 仅未登录隐藏冗余游客注册大框 #account；#payout 保留供顶栏「提现规则」正常跳转 */
+html body:not(.sg-logged-in) #account{display:none!important}
+html body #how,html body #start,html body #models,html body #payout,html body #download,html body #agent,html body #terms,html body #safety{scroll-margin-top:86px!important}
+html body #payout .pay-logos-card{padding:20px 24px!important;margin-bottom:14px!important}
+html body #payout .withdraw-card{padding:22px 24px!important}
+html body #payout .withdraw-card h3{margin:0 0 12px!important;font-size:1rem!important}
+html body #payout .withdraw-grid{gap:16px!important}
+html body main.wrap{padding-bottom:92px!important}
+html body section.card.final-cta{margin:72px auto 28px!important;padding:48px 28px!important}
 
 /* 下载区：清爽一步直达，去掉重复客户端窗口 */
 html body .sg-dl-meta{gap:14px!important;margin:0 0 18px!important}
