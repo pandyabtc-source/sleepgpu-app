@@ -689,6 +689,40 @@ section.block{padding-top:68px}
 #hero24Est{font-size:1.05rem;margin:2px 0 4px}
 #tokenPriceLine{margin-top:10px}
 </style>
+<style id="sg-v13-upgrade">
+/* sg-v13-upgrade: 安全亮点卡 / 真实界面预览 / 净产出测算 / 下载透明条 */
+.sg-feat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 18px}
+.sg-feat4 .f-item{background:linear-gradient(160deg,rgba(24,20,52,.78),rgba(13,11,34,.72));border:1px solid rgba(148,163,255,.22);border-radius:14px;padding:14px 15px;text-align:left}
+.sg-feat4 .f-tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,198,255,.14);color:#67e8f9;border:1px solid rgba(56,198,255,.32);margin-bottom:7px}
+.sg-feat4 b{display:block;font-size:.95rem;color:#f8fafc;margin-bottom:4px}
+.sg-feat4 small{display:block;font-size:.81rem;color:var(--muted);line-height:1.5}
+.sg-app-showcase{margin:14px 0 18px;padding:18px;border-radius:18px;background:linear-gradient(160deg,rgba(24,20,52,.86),rgba(10,12,28,.88));border:1px solid rgba(148,163,255,.26);text-align:left}
+.sg-sc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(148,163,255,.16);flex-wrap:wrap}
+.sg-sc-dots{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);font-weight:600}
+.sg-sc-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.sg-sc-badge{font-size:.76rem;font-weight:700;color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.32);padding:3px 10px;border-radius:999px}
+.sg-sc-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:stretch}
+.sg-sc-card{background:rgba(12,15,34,.72);border:1px solid rgba(148,163,255,.18);border-radius:13px;padding:14px}
+.sg-sc-gpu-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sg-sc-gpu-head b{color:#f8fafc;font-size:.96rem}
+.sg-sc-bar-track{height:7px;border-radius:999px;background:rgba(148,163,255,.18);overflow:hidden;margin:6px 0 10px}
+.sg-sc-bar-fill{height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#34d399)}
+.sg-sc-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sg-sc-kv div{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,255,.14);border-radius:10px;padding:8px 10px}
+.sg-sc-kv span{display:block;font-size:.72rem;color:var(--muted)}
+.sg-sc-kv strong{display:block;font-size:.9rem;color:#f1f5f9;margin-top:2px;font-variant-numeric:tabular-nums}
+.sg-calc-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.sg-calc-pills button{padding:8px 6px;border-radius:10px;border:1px solid rgba(148,163,255,.26);background:rgba(15,18,38,.75);color:#cbd5e1;font-size:.82rem;font-weight:600;cursor:pointer;transition:.15s}
+.sg-calc-pills button.active{background:rgba(56,189,248,.18);border-color:#38bdf8;color:#fff}
+.sg-calc-price-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sg-calc-price-row input{width:110px;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,255,.3);background:rgba(10,12,28,.8);color:#fff;font-weight:600;font-size:.92rem}
+.sg-dl-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.sg-dl-meta div{background:rgba(16,20,42,.72);border:1px solid rgba(148,163,255,.2);border-radius:12px;padding:10px 12px;text-align:left}
+.sg-dl-meta b{display:block;font-size:.84rem;color:#e2e8f0;margin-bottom:2px}
+.sg-dl-meta small{display:block;font-size:.76rem;color:var(--muted);line-height:1.4}
+@media(max-width:860px){.sg-feat4,.sg-dl-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-sc-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.sg-feat4,.sg-dl-meta,.sg-sc-kv{grid-template-columns:1fr}}
+</style>
 <script>/* sg-dark-only：只保留深色夜间 */try{localStorage.removeItem("sg_theme")}catch(e){}document.documentElement.setAttribute("data-theme","dark");</script>
 </head>
 <body>
@@ -715,73 +749,171 @@ section.block{padding-top:68px}
 </header>
 
 <main class="wrap">
-  <!-- 服务介绍 -->
-  <section class="hero" id="how">
-    <h1>闲置显卡，<em>持续创造收益</em></h1>
-    <p class="lead"><span class="phrase">忙时自用，闲时产出。你睡觉，显卡上班；不用等派单，在线即按有效份额累计 Token。</span><span class="phrase">Token 每周一结算，兑换为 CNY 或 USDT 打到你的收款方式。</span></p>
+  <!-- 服务介绍 · 清爽左右分栏首屏 -->
+  <section class="hero sg-hero-clean" id="how">
+    <div class="sg-hero-split">
+      <div class="sg-hero-left">
+        <span class="sg-eyebrow"><i class="sg-live-dot"></i> SleepGPU Desktop v1.3 · Windows 10 / 11</span>
+        <h1>闲置显卡，<br><em>安全创造净收益</em></h1>
+        <p class="sg-hero-sub">忙时自用，闲时自动运行。三档温控红线与游戏剪辑无感秒停，实时扣除电费核算净产出，每周一自动结算。</p>
+        <div class="sg-hero-btns">
+          <button class="btn primary main-cta" id="heroDownloadBtn">免费下载客户端</button>
+          <a class="btn sg-btn-ghost" href="#start" style="text-decoration:none;display:inline-flex;align-items:center">测算我的显卡净产出</a>
+          <button class="btn" id="heroRegisterBtn" style="display:none">免费注册账号</button>
+        </div>
+        <div class="sg-hero-trust">
+          <span>✓ 随时一键暂停</span>
+          <span>✓ 睡眠 / 谷电定时</span>
+          <span>✓ 不访问个人文件</span>
+          <span>✓ 每周一自动打款</span>
+        </div>
+      </div>
 
-    <div class="card example" aria-label="收益示例">
-      <div class="ex-label">Token 示例：<span id="exModel">GeForce RTX 5090</span> 运行 24 小时预计获得</div>
-      <div class="ex-money"><span id="hero24">—</span></div><div class="tok-est" id="hero24Est"></div>
-      <div class="ex-sub">Token 为内部记账单位，不可交易转让；CNY 为按当日定价的预估，实际浮动不保底 · 每日定价锁定，每周一打款</div>
+      <div class="sg-hero-right">
+        <div class="sg-win-mock" aria-label="SleepGPU 桌面客户端实时安全监控界面">
+          <div class="sg-win-bar">
+            <span class="sg-win-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
+            <span class="sg-win-title">SleepGPU Desktop v1.3</span>
+            <span class="sg-win-pill"><i class="sg-live-dot"></i> 安全护航中</span>
+          </div>
+          <div class="sg-win-gpu">
+            <div class="sg-win-gpu-top">
+              <div>
+                <b id="exModel">GeForce RTX 5090</b>
+                <small>安全功耗帽已生效 · 退出即恢复出厂参数</small>
+              </div>
+              <span class="sg-win-ok">✓ 温控正常</span>
+            </div>
+            <div class="sg-win-temp-row">
+              <span>核心温度 / 温控红线</span>
+              <b style="color:#34d399">59°C <small>/ 78°C</small></b>
+            </div>
+            <div class="sg-win-track"><div class="sg-win-fill"></div></div>
+            <div class="sg-win-metrics">
+              <div><span>功耗 / 安全上限</span><strong>310W / 420W</strong></div>
+              <div><span>风扇状态</span><strong>48% · 安静</strong></div>
+              <div><span>无感避让</span><strong>游戏 / 创作</strong></div>
+            </div>
+          </div>
+          <div class="sg-win-out">
+            <div class="sg-win-out-l">
+              <span>24 小时预计产出（示例）</span>
+              <strong id="hero24">—</strong>
+              <small id="hero24Est" class="tok-est"></small>
+            </div>
+            <div class="sg-win-out-r">
+              <span>支持结算渠道</span>
+              <b>支付宝 · 微信 · 银行卡 · USDT</b>
+              <small>每日定价锁定 · 不作保底承诺</small>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="hero-cta">
-      <button class="btn primary main-cta" id="heroDownloadBtn">免费下载客户端</button>
-      <a class="btn" href="#start" style="text-decoration:none;display:inline-flex;align-items:center">测算我的显卡 Token</a>
-      <button class="btn" id="heroRegisterBtn">免费注册账号</button>
-    </div>
-    <div class="reassure"><span>可随时暂停</span><span>夜间时段运行</span><span>不访问个人文件</span><span>不用等派单 · 在线即累计</span></div>
-    <div class="card ticker" aria-label="预计收益">
-      <span class="ticker-tag">Token 示例</span>
-      <div class="ticker-view"><div class="ticker-track"><span class="ticker-item"><b>RTX 3070 + RTX 3080 双卡</b>运行 100 小时，预计获得 <span class="amt" data-net-cny="184.8:100">—</span>。</span><span class="ticker-item"><b>RTX 4070</b>运行 36 小时，预计获得 <span class="amt" data-net-cny="122:36">—</span>。</span><span class="ticker-item"><b>RTX 5070</b>运行 86 小时，预计获得 <span class="amt" data-net-cny="129:86">—</span>。</span><span class="ticker-item" aria-hidden="true"><b>RTX 3070 + RTX 3080 双卡</b>运行 100 小时，预计获得 <span class="amt" data-net-cny="184.8:100">—</span>。</span><span class="ticker-item" aria-hidden="true"><b>RTX 4070</b>运行 36 小时，预计获得 <span class="amt" data-net-cny="122:36">—</span>。</span><span class="ticker-item" aria-hidden="true"><b>RTX 5070</b>运行 86 小时，预计获得 <span class="amt" data-net-cny="129:86">—</span>。</span></div></div>
+    <!-- 唯一一处：硬件安全与无感护航 4 格精简条（已与底部安全区合并，消除重复） -->
+    <div class="sg-feat4-clean" id="safety" aria-label="硬件安全与无感护航">
+      <div class="f4-item">
+        <span class="f4-k">01 · 温控护卡</span>
+        <b>三档红线 72 / 78 / 83°C</b>
+        <p>核心与显存结温双监控，触线自动降功耗，过热自动停机保护。</p>
+      </div>
+      <div class="f4-item">
+        <span class="f4-k">02 · 无感避让</span>
+        <b>游戏 / 剪辑自动秒停</b>
+        <p>识别全屏游戏、PR、剪映、Blender 或笔记本拔电即让出显卡。</p>
+      </div>
+      <div class="f4-item">
+        <span class="f4-k">03 · 定时计划</span>
+        <b>睡眠 / 谷电自动启停</b>
+        <p>支持 23:00–07:30 跨午夜定时开关，手动操作永远最高优先。</p>
+      </div>
+      <div class="f4-item">
+        <span class="f4-k">04 · 隐私隔离</span>
+        <b>不读文件 · 退出即复原</b>
+        <p>功耗帽只降不升，停止后自动还原出厂设置并读回校验，可完整卸载。</p>
+      </div>
     </div>
   </section>
 
-  <!-- 收益测算 -->
-  <section class="block" id="start">
-    <div class="block-head">
-      <h2>显卡 Token 测算</h2>
-      <p>选择显卡型号，直接查看这张显卡<b>运行 24 小时</b>预计获得的 Token 与预估换算。</p>
+  <!-- 收益测算 · 去框清爽版 -->
+  <section class="block sg-block-clean" id="start">
+    <div class="block-head sg-head-clean">
+      <h2>算一算你的显卡净产出</h2>
+      <p>选型号、每日闲置时长与本地电价，直接看到<b>扣除电费后的真实日净 / 月净估算</b>。</p>
     </div>
-      <p id="critical-power-price" class="critical-power-price">临界电价约 0.55/度：高于选性价比，低于选性能（随当日收益浮动）</p>
-    <article class="card calc">
+    <p id="critical-power-price" class="critical-power-price sg-cpp-clean">临界电价约 0.55/度：高于选性价比，低于选性能（随当日收益浮动）</p>
+    <article class="card calc sg-calc-clean">
       <div class="calc-left">
-        <h3>测算条件</h3>
-        <div class="field" style="margin-bottom:0">
-          <label for="myModel">显卡型号</label>
+        <div class="field" style="margin-bottom:18px">
+          <label for="myModel">显卡型号（支持 44 款主流 NVIDIA 显卡）</label>
           <select id="myModel"></select>
-          <small>当前仅支持所列 44 款型号，测算按运行 24 小时估算。</small>
         </div>
-        <ul class="calc-points">
-          <li><b>连续运行 24 小时</b><span>所有型号统一按 24 小时估算，便于横向比较。</span></li>
-          <li><b>不用等派单</b><span>在线即按有效份额累计 Token，暂停、停止或掉线立即冻结。</span></li>
-          <li><b>每周一统一结算</b><span>每日定价锁定当日收益，周一打款，未达门槛顺延累计。</span></li>
+        <div class="field" style="margin-bottom:18px">
+          <label>每日闲置运行时长</label>
+          <div class="sg-calc-pills" id="calcHoursSeg" role="group" aria-label="每日运行时长">
+            <button type="button" data-hours="8">睡觉 8 小时</button>
+            <button type="button" data-hours="16">闲时 16 小时</button>
+            <button type="button" data-hours="24" class="active">全天 24 小时</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:22px">
+          <label for="calcPowerPrice">本地电价（元 / 度）</label>
+          <div class="sg-calc-price-row">
+            <div class="sg-calc-stepper">
+              <button type="button" id="calcPriceDec" aria-label="降低电价">−</button>
+              <input id="calcPowerPrice" type="number" min="0" max="3" step="0.05" value="0.55" inputmode="decimal">
+              <button type="button" id="calcPriceInc" aria-label="提高电价">+</button>
+            </div>
+            <small style="margin:0;color:var(--muted)">填 0 按免费电测算</small>
+          </div>
+        </div>
+        <ul class="sg-clean-notes">
+          <li><b>扣电费更透明</b> — 按型号典型功耗扣除电费，不报虚高毛收益</li>
+          <li><b>在线即累计</b> — 不用等派单，暂停或掉线立即冻结</li>
+          <li><b>每周一打款</b> — 每日定价锁定，首结满 20 元即付</li>
         </ul>
       </div>
+
       <div class="calc-right" aria-live="polite">
-        <h3>预计获得 Token</h3>
-        <div class="money-row"><span>显卡型号</span><b id="cModelName">—</b></div>
-        <div class="money-row"><span>连续运行 7 天预计 Token</span><b><span id="cWeek">—</span><small class="tok-est" id="cWeekEst"></small></b></div>
-        <div class="money-row"><span>连续运行 30 天预计 Token</span><b><span id="cMonth">—</span><small class="tok-est" id="cMonthEst"></small></b></div>
-        <div class="money-row"><span>结算日</span><b>每周一</b></div>
-        <div class="money-row big"><span>运行 24 小时预计 Token</span><b><span id="c24">—</span><small class="tok-est" id="c24Est"></small></b></div>
-        <div style="margin-top:16px">
-          <b>换算曲线</b> <small>所选显卡运行 24 小时 Token 换算预估（CNY）</small>
-          <canvas id="earnChart" width="640" height="220" style="width:100%;height:auto;display:block;margin-top:8px"></canvas>
-          <p class="note">实线为近两个月 Token 换算价历史（按实际任务产出折算，7 日移动平均平滑显示），虚线为未来一个月预测（行情上涨与算力难度调整情景测算）；<b>预测不保底</b>，实际收益随市场浮动。</p>
+        <div class="sg-net-hero">
+          <div class="sg-net-hero-top">
+            <span id="cModelName">—</span>
+            <span class="sg-net-chip">扣除电费后预估净产出</span>
+          </div>
+          <div class="sg-net-big" id="cNetOut">—</div>
+          <div class="sg-net-sub">预计日耗电与电费：<b id="cPowerCost">—</b></div>
+        </div>
+
+        <div class="sg-calc-rows">
+          <div class="money-row"><span id="c24Label">每日运行 24 小时预计 Token</span><b><span id="c24">—</span><small class="tok-est" id="c24Est"></small></b></div>
+          <div class="money-row"><span>连续运行 7 天</span><b><span id="cWeek">—</span><small class="tok-est" id="cWeekEst"></small></b></div>
+          <div class="money-row"><span>连续运行 30 天</span><b><span id="cMonth">—</span><small class="tok-est" id="cMonthEst"></small></b></div>
+        </div>
+
+        <div class="sg-chart-wrap">
+          <div class="sg-chart-head"><b>换算趋势</b><small>近 60 天参考价（实线）与情景推演（虚线，不保底）</small></div>
+          <canvas id="earnChart" width="640" height="175" style="width:100%;height:auto;display:block;margin-top:6px"></canvas>
         </div>
       </div>
     </article>
   </section>
 
-  <!-- 各型号收益 -->
-  <section class="block" id="models">
-    <div class="block-head">
-      <h2>各型号运行 24 小时预计 Token</h2>
-      <p>以下六款主流游戏显卡均按<b>连续运行 24 小时</b>估算，主显 Token、副显 CNY 预估，便于横向比较。选择「按此型号测算」可查看详细结果；过夜运行 8 小时约为表中数值的三分之一。Token 换算价浮动，不作保底承诺。</p>
+  <!-- 各型号收益 · 分代筛选 + 可视化对比条 -->
+  <section class="block sg-block-clean" id="models">
+    <div class="block-head sg-head-clean sg-models-head">
+      <div>
+        <h2>热门显卡 24 小时参考产出</h2>
+        <p>按典型功耗与 24 小时估算横向对比，点击任意型号直接带入上方扣电费测算。</p>
+      </div>
+      <div class="sg-gen-pills" id="modelGenFilter" role="group" aria-label="按显卡系列筛选">
+        <button type="button" data-gen="featured" class="active">主流推荐</button>
+        <button type="button" data-gen="50">RTX 50 系</button>
+        <button type="button" data-gen="40">RTX 40 系</button>
+        <button type="button" data-gen="30">RTX 30 系</button>
+      </div>
     </div>
-    <div class="grid" id="gpuGrid"></div>
+    <div class="grid sg-gpu-grid-clean" id="gpuGrid"></div>
     <div class="more-wrap"><button class="btn" id="moreBtn">展开全部 44 款</button></div>
   </section>
 
@@ -998,32 +1130,26 @@ section.block{padding-top:68px}
       <h2 id="downloadTitle">下载并安装桌面客户端</h2>
       <p id="downloadSub">登录账号并绑定收款方式后，即可解锁客户端下载与启动指引。</p>
     </div>
-    <article class="card client-ui-card" id="downloadPreviewCard">
-      <div class="client-win" aria-label="SleepGPU 桌面客户端界面预览">
-        <div class="cw-bar">
-          <span class="cw-dot r"></span><span class="cw-dot y"></span><span class="cw-dot g"></span>
-          <span class="cw-title">SleepGPU Desktop · 客户端界面预览</span>
+    <div class="sg-dl-meta" aria-label="客户端安装包与安全说明">
+      <div><b>系统支持</b><small>Windows 10 / 11 64 位 · NVIDIA GTX / RTX 显卡</small></div>
+      <div><b>双通道高速下载</b><small>主站 + 国内高速镜像自动备选，断流可一键切换</small></div>
+      <div><b>SHA-256 完整性校验</b><small>自动更新包下载后经哈希校验通过再重启升级</small></div>
+      <div><b>退出即复原硬件</b><small>停止租赁自动解除功耗帽与锁频并读回验证</small></div>
+    </div>
+    <article class="card sg-dl-card-clean" id="downloadPreviewCard">
+      <div class="sg-dl-main">
+        <div class="sg-dl-steps">
+          <div class="sg-step"><span>01</span><div><b>登录账号</b><small>记录设备与周结账本</small></div></div>
+          <div class="sg-step"><span>02</span><div><b>一键安装启动</b><small>自动识别显卡与温控护航</small></div></div>
+          <div class="sg-step"><span>03</span><div><b>每周一自动打款</b><small>首次满 20 CNY / 3 USDT 即结</small></div></div>
         </div>
-        <div class="cw-body">
-          <div class="cw-main">
-            <h4>GeForce RTX 5090 <span class="cw-pill">● 待机就绪</span></h4>
-            <p class="note" style="margin:0;text-align:left">登录账号后自动识别显卡，无需任何复杂设置，忙时随时暂停。</p>
-            <div class="cw-metrics">
-              <div class="cw-m"><span>显卡温度</span><b>61 ℃</b></div>
-              <div class="cw-m"><span>当前功耗</span><b>298 W</b></div>
-              <div class="cw-m"><span>运行模式</span><b>静音 / 节能</b></div>
-            </div>
-          </div>
-          <div class="cw-side">
-            <span>今日已累计 Token（示例）</span>
-            <div class="cw-tok">128,450</div>
-            <div class="cw-btn">开始租赁</div>
+        <div class="sg-dl-cta-box">
+          <button class="btn primary main-cta" type="button" id="dlPreviewCtaBtn">登录后免费下载客户端</button>
+          <div class="sg-pay-inline">
+            <span>支持收款：</span>
+            <b>支付宝</b><i>·</i><b>微信</b><i>·</i><b>银行卡</b><i>·</i><b>USDT</b>
           </div>
         </div>
-      </div>
-      <div style="text-align:center">
-        <button class="btn primary" type="button" id="dlPreviewCtaBtn">登录后下载客户端</button>
-        <p class="note" style="margin:10px 0 0">安装后登录同一账号，在客户端内绑定收款方式即可一键开始或暂停，不访问个人文件。</p>
       </div>
     </article>
     <article class="card consent" id="downloadActionCard" hidden>
@@ -1181,20 +1307,7 @@ section.block{padding-top:68px}
     </article>
   </section>
 
-  <!-- 安全保障 -->
-  <section class="block" id="safety">
-    <div class="block-head">
-      <h2>安全保障</h2>
-      <p>SleepGPU 仅在用户确认启动、且处于设定开放时段内使用显卡算力。</p>
-    </div>
-    <div class="safety-grid">
-      <article class="card safety-item"><h3>任务隔离运行</h3><p>算力任务在受限环境中运行，与用户文档、照片及浏览器记录隔离，不读取个人文件。</p></article>
-      <article class="card safety-item"><h3>不访问个人文件</h3><p>客户端仅识别显卡型号、运行时长与温度功耗。平台不会索取支付密码、助记词或私钥。</p></article>
-      <article class="card safety-item"><h3>可随时停止</h3><p>用户可随时停止任务，停止后立即结束运行；已获得 Token 照常计入当周结算，不收取罚金。</p></article>
-      <article class="card safety-item"><h3>完整卸载</h3><p>删除客户端即可移除运行组件，不保留后台常驻进程。停止或卸载后，显卡不再被使用。</p></article>
-    </div>
-    <div class="alert"><b>显卡损耗说明：</b>算力任务为显卡的正常工作负载，在散热正常、温度受控的情况下，不会造成额外损坏或性能降低。但这不构成对任何硬件状态或使用寿命的绝对保证：运行期间显卡仍将持续高负载、明显发热并耗电；请确保机箱散热通风，温度过高时任务将自动降速或暂停。</div>
-  </section>
+  <!-- 安全保障已合并至首屏下方唯一护航条，消除重复 -->
 
   <section class="card final-cta" aria-label="开始使用 SleepGPU">
     <img loading="lazy" decoding="async" class="final-logo" src="assets/9cd1663c0947.webp" alt="SleepGPU" width="1200" height="460">
@@ -1492,57 +1605,121 @@ models.forEach(function(m){
   sel.appendChild(o);
 });
 function currentModel(){return models[parseInt(sel.value,10)]}
+var calcHours=CALC_HOURS;
 function renderCalc(){
-  var e=estimate(currentModel(),CALC_HOURS); /* e.day 即运行 24 小时预计收益 */
-  $("#cModelName").textContent=currentModel().name;
+  var m=currentModel();
+  var e=estimate(m,calcHours);
+  var e24=estimate(m,CALC_HOURS);
+  var en=window.__sgLang==="en";
+  $("#cModelName").textContent=m.name+(m.power?(" · 典型功耗 "+m.power+"W"):"");
+  var c24Lbl=document.getElementById("c24Label");
+  if(c24Lbl)c24Lbl.textContent=en?("Est. Token ("+calcHours+"h/day)"):("每日运行 "+calcHours+" 小时预计 Token");
   $("#c24").textContent=tokMain(e.tokensDay);
   $("#c24Est").textContent=tokEst(e.tokensDay);
   $("#cWeek").textContent=tokMain(e.tokensDay*7);
   $("#cWeekEst").textContent=tokEst(e.tokensDay*7);
   $("#cMonth").textContent=tokMain(e.tokensDay*30);
   $("#cMonthEst").textContent=tokEst(e.tokensDay*30);
-  $("#hero24").textContent=tokMain(e.tokensDay);
-  var he=document.getElementById("hero24Est");if(he)he.textContent=tokEst(e.tokensDay);
+  var pInp=document.getElementById("calcPowerPrice");
+  var pPrice=pInp?parseFloat(pInp.value):0.55;
+  if(!isFinite(pPrice)||pPrice<0)pPrice=0.55;
+  var kwh=((m.power||0)*calcHours)/1000;
+  var dayCost=kwh*pPrice;
+  var dayGrossCny=e.tokensDay*tokenPriceCny();
+  var dayNetCny=dayGrossCny-dayCost;
+  var pcEl=document.getElementById("cPowerCost");
+  if(pcEl)pcEl.textContent=en?(kwh.toFixed(2)+" kWh/day"):("约 "+kwh.toFixed(2)+" 度/天 · ¥"+dayCost.toFixed(2)+"/天");
+  var netEl=document.getElementById("cNetOut");
+  if(netEl){
+    var sign=dayNetCny>=0?"":"-";
+    netEl.style.color=dayNetCny>=0?"#34d399":"#f87171";
+    netEl.textContent=en?("After power: "+sign+"¥"+Math.abs(dayNetCny).toFixed(2)+"/day"):("日净 ≈"+sign+"¥"+Math.abs(dayNetCny).toFixed(2)+" · 月净 ≈"+sign+"¥"+Math.abs(dayNetCny*30).toFixed(2));
+  }
+  $("#hero24").textContent=tokMain(e24.tokensDay);
+  var he=document.getElementById("hero24Est");if(he)he.textContent=tokEst(e24.tokensDay);
   renderTokenPrice();
-  var exm=document.getElementById("exModel");if(exm)exm.textContent=currentModel().name;
+  var exm=document.getElementById("exModel");if(exm)exm.textContent=m.name;
   var am=document.getElementById("acctModel");
-  if(am)am.textContent=currentModel().name;
+  if(am)am.textContent=m.name;
 }
 $("#myModel").addEventListener("input",renderCalc);
 $("#myModel").addEventListener("change",renderCalc);
+(function(){
+  var seg=document.getElementById("calcHoursSeg");
+  if(seg){
+    seg.querySelectorAll("button[data-hours]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var h=parseInt(btn.getAttribute("data-hours"),10);
+        if(h>0){calcHours=h;seg.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b===btn)});renderCalc();}
+      });
+    });
+  }
+  var pInp=document.getElementById("calcPowerPrice");
+  if(pInp){
+    pInp.addEventListener("input",renderCalc);pInp.addEventListener("change",renderCalc);
+    var stepCalc=function(delta){
+      var cur=parseFloat(pInp.value);if(!isFinite(cur))cur=0.55;
+      var nxt=Math.min(3,Math.max(0,Math.round((cur+delta)*100)/100));
+      pInp.value=nxt.toFixed(2);renderCalc();
+    };
+    var bDec=document.getElementById("calcPriceDec"),bInc=document.getElementById("calcPriceInc");
+    if(bDec)bDec.addEventListener("click",function(){stepCalc(-0.05)});
+    if(bInc)bInc.addEventListener("click",function(){stepCalc(0.05)});
+  }
+})();
 
 /* ---------- 各型号收益卡：默认六款主流游戏显卡，展开全部时按 24 小时预计收益从高到低排列 ---------- */
 var showAll=false;
 var FEATURED_MODELS=["GeForce RTX 5090","GeForce RTX 4080","GeForce RTX 5070",
   "GeForce RTX 4070","GeForce RTX 4060 Ti 16 GB","GeForce RTX 4060"];
+var modelGen="featured";
 function renderCards(){
   var grid=$("#gpuGrid");grid.innerHTML="";
-  var list=showAll
-    ? models.slice().sort(function(a,b){return estimate(b,CARD_HOURS).day-estimate(a,CARD_HOURS).day})
-    : FEATURED_MODELS.map(function(name){
-        return models.filter(function(m){return m.name===name})[0];
-      }).filter(Boolean);
+  var maxScore=421;
+  var list;
+  if(showAll){
+    list=models.slice().sort(function(a,b){return estimate(b,CARD_HOURS).day-estimate(a,CARD_HOURS).day});
+  }else if(modelGen==="50"||modelGen==="40"||modelGen==="30"){
+    list=models.filter(function(m){return m.name.indexOf("RTX "+modelGen)!==-1})
+      .sort(function(a,b){return b.score-a.score}).slice(0,6);
+  }else{
+    list=FEATURED_MODELS.map(function(name){
+      return models.filter(function(m){return m.name===name})[0];
+    }).filter(Boolean);
+  }
   list.forEach(function(m,idx){
     var e=estimate(m,CARD_HOURS);
+    var pct=Math.max(12,Math.min(100,Math.round((m.score/maxScore)*100)));
     var el=document.createElement("article");
-    el.className="card gpu";
-    el.innerHTML="<h3>"+m.name.replace("GeForce ","")+"</h3>"+
-      '<div class="per">'+(showAll?"第 "+(idx+1)+" 名 · ":"")+'运行 '+CARD_HOURS+' 小时估算</div>'+
-      '<div class="earn">'+tokMain(e.tokensDay)+'<small>每 24 小时预计 Token</small></div>'+
-      '<div class="tok-est">'+tokEst(e.tokensDay)+'</div>'+
-      '<button class="pick-btn" data-pick="'+models.indexOf(m)+'">按此型号测算</button>';
+    el.className="card gpu sg-gpu-clean";
+    el.innerHTML=
+      '<div class="sg-gpu-top"><h3>'+m.name.replace("GeForce ","")+'</h3><span class="sg-watt-tag">'+m.power+'W</span></div>'+
+      '<div class="sg-gpu-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="sg-gpu-vals"><b>'+tokMain(e.tokensDay)+'</b><span class="tok-est">'+tokEst(e.tokensDay)+'</span></div>'+
+      '<button class="pick-btn sg-pick-clean" data-pick="'+models.indexOf(m)+'">按此型号测算净产出 →</button>';
     grid.appendChild(el);
   });
   $$("[data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
       sel.value=b.dataset.pick;renderCalc();
       document.getElementById("start").scrollIntoView({behavior:"smooth"});
-      toast("已切换至 "+currentModel().name+"，按运行 24 小时测算");
+      toast("已切换至 "+currentModel().name);
     });
   });
-  $("#moreBtn").textContent=showAll?"收起（只显示六款主流型号）":"展开全部 44 款";
+  $("#moreBtn").textContent=showAll?"收起（只显示热门型号）":"展开全部 44 款型号";
 }
 $("#moreBtn").addEventListener("click",function(){showAll=!showAll;renderCards()});
+(function(){
+  var f=document.getElementById("modelGenFilter");
+  if(!f)return;
+  f.querySelectorAll("button[data-gen]").forEach(function(b){
+    b.addEventListener("click",function(){
+      modelGen=b.getAttribute("data-gen");showAll=false;
+      f.querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b)});
+      renderCards();
+    });
+  });
+})();
 
 /* ---------- 收款方式绑定 ---------- */
 var payMethod="alipay";
@@ -1664,8 +1841,8 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
-var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.2/SleepGPU-client-v1.2.zip";
-var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.2/SleepGPU-client-v1.2.zip";
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.3/SleepGPU-client-v1.3.zip";
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.3/SleepGPU-client-v1.3.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，下载后请在客户端内绑定收款方式。");return false;}
   var boxes=$$("[data-consent]");
@@ -1845,7 +2022,7 @@ function renderAccountState(){
   $("#downloadTitle").textContent=logged
     ?(dlDone?T("下载并安装桌面客户端 · 已触发下载 ✓","Download the desktop client · Started ✓")
             :T("下载并安装桌面客户端","Download and install the desktop client"))
-    :T("桌面客户端预览","Desktop client preview");
+    :T("下载桌面客户端","Download Desktop Client");
   if(logged){
     var s2=$("#obStep2"),s3=$("#obStep3"),s2a=$("#obStep2Act"),s3a=$("#obStep3Act");
     if(s2&&s3){
@@ -3549,6 +3726,201 @@ html[data-theme="light"] body .lease-btn.running{background:linear-gradient(135d
 html[data-theme="light"] body .menu-pop button{color:#1d1d1f!important}
 html[data-theme="light"] body .menu-pop button:hover{background:#efeff4!important}
 html[data-theme="light"] body .sg-poster-preview figcaption{color:#6e6e73!important}
+/* sg-v13-calc-controls: 覆盖通用按钮样式，保证选中态高亮、未选中态深玻璃 + 丝滑电价步进器 */
+html body #calcHoursSeg.sg-calc-pills button[data-hours]{
+  background:#14122b!important;border:1px solid rgba(148,163,255,.26)!important;
+  color:#cbd5e1!important;box-shadow:none!important;font-weight:600!important;
+  border-radius:10px!important;padding:9px 8px!important;font-size:.83rem!important
+}
+html body #calcHoursSeg.sg-calc-pills button[data-hours]:hover{
+  background:#1c193c!important;border-color:rgba(124,180,255,.5)!important;color:#fff!important
+}
+html body #calcHoursSeg.sg-calc-pills button[data-hours].active{
+  background:linear-gradient(92deg,#0aa6e6 0%,#2f6bf0 55%,#6a5df0 100%)!important;
+  border:1px solid rgba(125,211,252,.65)!important;color:#fff!important;
+  box-shadow:0 6px 18px rgba(47,107,240,.35)!important
+}
+html body .sg-calc-stepper{
+  display:inline-flex;align-items:center;height:38px;border-radius:10px;overflow:hidden;
+  background:#110f26;border:1px solid rgba(148,163,255,.32);flex-shrink:0
+}
+html body .sg-calc-stepper button#calcPriceDec,
+html body .sg-calc-stepper button#calcPriceInc{
+  width:34px!important;height:36px!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:#161330!important;color:#cbd5e1!important;
+  font-size:17px!important;font-weight:600!important;cursor:pointer;box-shadow:none!important
+}
+html body .sg-calc-stepper button#calcPriceDec:hover,
+html body .sg-calc-stepper button#calcPriceInc:hover{background:#231e4d!important;color:#fff!important}
+html body .sg-calc-stepper input#calcPowerPrice{
+  width:62px!important;height:36px!important;padding:0!important;border:0!important;
+  border-left:1px solid rgba(148,163,255,.18)!important;border-right:1px solid rgba(148,163,255,.18)!important;
+  border-radius:0!important;background:transparent!important;color:#fff!important;
+  text-align:center!important;font-weight:700!important;font-size:.94rem!important;
+  -moz-appearance:textfield!important;appearance:textfield!important
+}
+html body .sg-calc-stepper input#calcPowerPrice::-webkit-outer-spin-button,
+html body .sg-calc-stepper input#calcPowerPrice::-webkit-inner-spin-button{-webkit-appearance:none!important;margin:0!important}
 </style>
+
+<style id="sg-declutter-v2">
+/* sg-declutter-v2: 减法留白 · 左右分栏首屏 · 收敛色彩 · 去重复占屏 */
+html body .wrap{max-width:1120px!important;padding:0 24px!important}
+html body section.block{margin:88px 0!important;padding:0!important}
+html body .sg-head-clean{margin-bottom:28px!important;text-align:left!important}
+html body .sg-head-clean h2{font-size:1.85rem!important;letter-spacing:-.02em!important;margin:0 0 8px!important}
+html body .sg-head-clean p{max-width:640px!important;margin:0!important;color:var(--muted)!important;font-size:.98rem!important}
+
+/* 首屏 Split Hero：一屏完整落定，大方留白 */
+html body .sg-hero-clean{padding:52px 0 24px!important;text-align:left!important;margin:0!important}
+html body .sg-hero-split{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center}
+html body .sg-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:#93c5fd;
+  background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.26);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+html body .sg-live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+html body .sg-hero-left h1{font-size:clamp(2.25rem,3.8vw,3.15rem)!important;line-height:1.15!important;margin:0 0 18px!important;text-align:left!important}
+html body .sg-hero-sub{font-size:1.02rem;line-height:1.72;color:var(--muted);margin:0 0 26px;max-width:480px}
+html body .sg-hero-btns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+html body .sg-hero-btns .btn{height:46px!important;padding:0 22px!important;border-radius:12px!important;font-size:.95rem!important}
+html body .sg-hero-btns .sg-btn-ghost{background:#14122b!important;border:1px solid rgba(148,163,255,.28)!important;color:#e2e8f0!important;box-shadow:none!important}
+html body .sg-hero-btns .sg-btn-ghost:hover{background:#1d1a3d!important;border-color:rgba(124,180,255,.5)!important}
+html body .sg-hero-trust{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#94a3b8}
+
+/* 右侧唯一真机监控窗 */
+html body .sg-win-mock{background:linear-gradient(160deg,rgba(24,20,52,.9),rgba(11,12,30,.92));
+  border:1px solid rgba(148,163,255,.26);border-radius:18px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.42)}
+html body .sg-win-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;margin-bottom:15px;border-bottom:1px solid rgba(148,163,255,.14)}
+html body .sg-win-dots{display:inline-flex;gap:6px}
+html body .sg-win-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
+html body .sg-win-title{font-size:.82rem;font-weight:600;color:#cbd5e1}
+html body .sg-win-pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;color:#34d399;
+  background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.28);padding:3px 10px;border-radius:999px}
+html body .sg-win-gpu{background:rgba(9,11,26,.68);border:1px solid rgba(148,163,255,.16);border-radius:13px;padding:14px 15px;margin-bottom:12px}
+html body .sg-win-gpu-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:11px}
+html body .sg-win-gpu-top b{display:block;font-size:.98rem;color:#fff}
+html body .sg-win-gpu-top small{display:block;font-size:.76rem;color:#94a3b8;margin-top:2px}
+html body .sg-win-ok{font-size:.74rem;font-weight:700;color:#34d399;background:rgba(52,211,153,.12);padding:3px 8px;border-radius:8px;white-space:nowrap}
+html body .sg-win-temp-row{display:flex;justify-content:space-between;font-size:.78rem;color:#94a3b8}
+html body .sg-win-temp-row small{color:#64748b;font-weight:500}
+html body .sg-win-track{height:6px;border-radius:999px;background:rgba(148,163,255,.16);overflow:hidden;margin:6px 0 12px}
+html body .sg-win-fill{height:100%;width:74%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#34d399)}
+html body .sg-win-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body .sg-win-metrics div{background:rgba(255,255,255,.03);border:1px solid rgba(148,163,255,.12);border-radius:9px;padding:8px 10px}
+html body .sg-win-metrics span{display:block;font-size:.7rem;color:#94a3b8}
+html body .sg-win-metrics strong{display:block;font-size:.86rem;color:#f1f5f9;margin-top:2px;font-variant-numeric:tabular-nums}
+html body .sg-win-out{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;background:rgba(9,11,26,.68);
+  border:1px solid rgba(148,163,255,.16);border-radius:13px;padding:13px 15px;align-items:center}
+html body .sg-win-out-l span,html body .sg-win-out-r span{display:block;font-size:.72rem;color:#94a3b8}
+html body .sg-win-out-l strong{display:block;font-size:1.35rem;font-weight:800;color:#60a5fa;margin-top:2px;font-variant-numeric:tabular-nums}
+html body .sg-win-out-l small{display:block;font-size:.78rem;margin-top:1px}
+html body .sg-win-out-r{border-left:1px solid rgba(148,163,255,.14);padding-left:12px}
+html body .sg-win-out-r b{display:block;font-size:.84rem;color:#e2e8f0;margin-top:3px}
+html body .sg-win-out-r small{display:block;font-size:.72rem;color:#64748b;margin-top:4px}
+
+/* 首屏下方唯一 4 格硬件护航横栏：轻量线条，不厚重 */
+html body .sg-feat4-clean{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px;padding-top:34px;border-top:1px solid rgba(148,163,255,.15)}
+html body .sg-feat4-clean .f4-item{padding:4px 2px;background:transparent!important;border:0!important}
+html body .sg-feat4-clean .f4-k{display:inline-block;font-size:.73rem;font-weight:700;color:#38bdf8;letter-spacing:.03em;margin-bottom:6px}
+html body .sg-feat4-clean b{display:block;font-size:.98rem;color:#f8fafc;margin-bottom:6px}
+html body .sg-feat4-clean p{margin:0;font-size:.83rem;line-height:1.62;color:#94a3b8}
+
+/* 测算器：去嵌套框 + 净产出翡翠绿主焦点 + 克制玻璃高亮选中态 */
+html body .sg-cpp-clean{text-align:left!important;margin:-14px 0 20px!important;font-size:.86rem!important;color:#94a3b8!important}
+html body .sg-calc-clean{display:grid!important;grid-template-columns:1fr 1.18fr!important;gap:34px!important;padding:30px 32px!important;align-items:start!important}
+html body .sg-clean-notes{list-style:none;padding:18px 0 0;margin:0;border-top:1px solid rgba(148,163,255,.14);display:grid;gap:10px}
+html body .sg-clean-notes li{font-size:.84rem;color:#94a3b8;line-height:1.5}
+html body .sg-clean-notes b{color:#e2e8f0}
+html body #calcHoursSeg.sg-calc-pills button[data-hours].active{
+  background:rgba(56,198,255,.16)!important;border:1px solid #38c6ff!important;
+  color:#fff!important;box-shadow:none!important
+}
+html body .sg-net-hero{background:linear-gradient(135deg,rgba(52,211,153,.11),rgba(56,189,248,.07));
+  border:1px solid rgba(52,211,153,.32);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+html body .sg-net-hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:.82rem;color:#cbd5e1}
+html body .sg-net-chip{font-size:.73rem;font-weight:700;color:#34d399;background:rgba(52,211,153,.14);padding:2px 9px;border-radius:999px}
+html body .sg-net-big{font-size:1.52rem;font-weight:800;color:#34d399!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+html body .sg-net-sub{font-size:.82rem;color:#94a3b8}
+html body .sg-net-sub b{color:#e2e8f0;font-weight:600}
+html body .sg-calc-rows .money-row{padding:9px 0!important}
+html body .sg-chart-wrap{margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,255,.14)}
+html body .sg-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+html body .sg-chart-head b{font-size:.88rem;color:#e2e8f0}
+html body .sg-chart-head small{font-size:.76rem;color:#64748b}
+
+/* 热门显卡区：分代筛选 + 横向对比条 */
+html body .sg-models-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+html body .sg-gen-pills{display:inline-flex;gap:4px;padding:4px;border-radius:11px;background:#0f0d24;border:1px solid rgba(148,163,255,.2)}
+html body #modelGenFilter.sg-gen-pills button[data-gen]{height:32px!important;padding:0 14px!important;border-radius:8px!important;border:1px solid transparent!important;
+  background:transparent!important;color:#94a3b8!important;font-size:.82rem!important;font-weight:600!important;box-shadow:none!important}
+html body #modelGenFilter.sg-gen-pills button[data-gen]:hover{background:rgba(255,255,255,.06)!important;color:#fff!important}
+html body #modelGenFilter.sg-gen-pills button[data-gen].active{background:rgba(56,198,255,.16)!important;border-color:#38c6ff!important;color:#fff!important;box-shadow:none!important}
+html body .sg-gpu-grid-clean{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+html body .sg-gpu-clean{padding:18px 20px!important;text-align:left!important;display:flex;flex-direction:column;gap:11px}
+html body .sg-gpu-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+html body .sg-gpu-top h3{margin:0!important;font-size:1rem!important;color:#fff!important}
+html body .sg-watt-tag{font-size:.74rem;font-weight:700;color:#94a3b8;background:rgba(148,163,255,.12);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+html body .sg-gpu-bar{height:5px;border-radius:999px;background:rgba(148,163,255,.14);overflow:hidden}
+html body .sg-gpu-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#6366f1)}
+html body .sg-gpu-vals{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+html body .sg-gpu-vals b{font-size:1.12rem;color:#f8fafc;font-variant-numeric:tabular-nums}
+html body .sg-pick-clean{margin-top:2px!important;padding:8px 12px!important;border-radius:9px!important;font-size:.82rem!important;
+  background:#14122b!important;border:1px solid rgba(148,163,255,.22)!important;color:#cbd5e1!important;box-shadow:none!important;text-align:center}
+html body .sg-pick-clean:hover{border-color:#38c6ff!important;color:#fff!important;background:#1a183b!important}
+
+/* 未登录时隐藏冗余占位区块 #account 与 #payout（登录后自动恢复显示） */
+html body:not(.sg-logged-in) #account,
+html body:not(.sg-logged-in) #payout{display:none!important}
+
+/* 下载区：清爽一步直达，去掉重复客户端窗口 */
+html body .sg-dl-meta{gap:14px!important;margin:0 0 18px!important}
+html body .sg-dl-meta div{padding:14px 16px!important;background:rgba(16,18,38,.58)!important;border:1px solid rgba(148,163,255,.18)!important}
+html body .sg-dl-card-clean{padding:28px 30px!important}
+html body .sg-dl-main{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+html body .sg-dl-steps{display:grid;gap:14px}
+html body .sg-step{display:flex;align-items:center;gap:14px;text-align:left}
+html body .sg-step span{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;color:#38bdf8;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.26);flex-shrink:0}
+html body .sg-step b{display:block;font-size:.94rem;color:#f8fafc}
+html body .sg-step small{display:block;font-size:.8rem;color:#94a3b8;margin-top:2px}
+html body .sg-dl-cta-box{text-align:center;padding-left:24px;border-left:1px solid rgba(148,163,255,.16)}
+html body .sg-dl-cta-box .btn{width:100%;height:48px!important;font-size:.98rem!important;border-radius:12px!important}
+html body .sg-pay-inline{margin-top:14px;font-size:.82rem;color:#94a3b8;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+html body .sg-pay-inline b{color:#e2e8f0;font-weight:600}
+html body .sg-pay-inline i{font-style:normal;color:#475569}
+
+/* 右下角悬浮客服胶囊：收敛素雅深玻璃风，不再和主 CTA 抢色 */
+html body #sgSupportBtn#sgSupportBtn{
+  background:rgba(17,15,36,.92)!important;border:1px solid rgba(148,163,255,.32)!important;
+  color:#e2e8f0!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important;font-size:.83rem!important;
+  padding:9px 16px!important;backdrop-filter:blur(10px);display:inline-flex!important;align-items:center;gap:8px
+}
+html body #sgSupportBtn#sgSupportBtn::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;
+  box-shadow:0 0 0 3px rgba(52,211,153,.22)
+}
+html body #sgSupportBtn#sgSupportBtn:hover{background:#1d1a3d!important;border-color:rgba(124,180,255,.55)!important;color:#fff!important}
+
+@media(max-width:920px){
+  html body .sg-hero-split,html body .sg-calc-clean,html body .sg-dl-main{grid-template-columns:1fr!important}
+  html body .sg-feat4-clean,html body .sg-gpu-grid-clean{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .sg-dl-cta-box{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid rgba(148,163,255,.16)}
+}
+@media(max-width:560px){
+  html body .sg-feat4-clean,html body .sg-gpu-grid-clean{grid-template-columns:1fr!important}
+}
+</style>
+<script>
+/* 登录后自动挂载 sg-logged-in，展开个人中心与收款管理 */
+(function(){
+  var sync=function(){
+    var u=document.getElementById("accountUser");
+    document.body.classList.toggle("sg-logged-in",!!(u&&!u.hidden));
+  };
+  document.addEventListener("DOMContentLoaded",function(){
+    sync();
+    var u=document.getElementById("accountUser");
+    if(u)new MutationObserver(sync).observe(u,{attributes:true,attributeFilter:["hidden"]});
+  });
+})();
+</script>
 </body>
 </html>
