@@ -753,7 +753,7 @@ section.block{padding-top:68px}
   <section class="hero sg-hero-clean" id="how">
     <div class="sg-hero-split">
       <div class="sg-hero-left">
-        <span class="sg-eyebrow"><i class="sg-live-dot"></i> SleepGPU Desktop v1.4 · Windows 10 / 11</span>
+        <span class="sg-eyebrow"><i class="sg-live-dot"></i> SleepGPU Desktop v1.5 · Windows 10 / 11</span>
         <h1>闲置显卡，<br><em>安全创造净收益</em></h1>
         <p class="sg-hero-sub">忙时自用，闲时自动运行。三档温控红线与游戏剪辑无感秒停，实时扣除电费核算净产出，每周一自动结算。</p>
         <div class="sg-hero-btns">
@@ -773,7 +773,7 @@ section.block{padding-top:68px}
         <div class="sg-win-mock" aria-label="SleepGPU 桌面客户端实时安全监控界面">
           <div class="sg-win-bar">
             <span class="sg-win-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
-            <span class="sg-win-title">SleepGPU Desktop v1.4</span>
+            <span class="sg-win-title">SleepGPU Desktop v1.5</span>
             <span class="sg-win-pill"><i class="sg-live-dot"></i> 安全护航中</span>
           </div>
           <div class="sg-win-gpu">
@@ -1701,7 +1701,10 @@ function renderCards(){
   });
   $$("[data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
-      sel.value=b.dataset.pick;renderCalc();
+      sel.value=b.dataset.pick;
+      sel.dispatchEvent(new Event("input",{bubbles:true}));
+      sel.dispatchEvent(new Event("change",{bubbles:true}));
+      renderCalc();
       document.getElementById("start").scrollIntoView({behavior:"smooth"});
       toast("已切换至 "+currentModel().name);
     });
@@ -1841,8 +1844,8 @@ $$("[data-consent]").forEach(function(b){
   });
 });
 /* sg-mirror-v1: 国内镜像兜底 */
-var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.4/SleepGPU-client-v1.4.zip";
-var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.4/SleepGPU-client-v1.4.zip";
+var SG_GITHUB_MAIN="https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.5/SleepGPU-client-v1.5.zip";
+var SG_MIRROR_MAIN="https://gh-proxy.com/https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.5/SleepGPU-client-v1.5.zip";
 function sgMirrorGate(){
   if(!currentUser){openAuth("register");toast("请先注册或登录账号，下载后请在客户端内绑定收款方式。");return false;}
   var boxes=$$("[data-consent]");
@@ -3867,8 +3870,39 @@ html body .sg-pick-clean{margin-top:2px!important;padding:8px 12px!important;bor
 html body .sg-pick-clean:hover{border-color:#38c6ff!important;color:#fff!important;background:#1a183b!important}
 
 /* 仅未登录隐藏冗余游客注册大框 #account；#payout 保留供顶栏「提现规则」正常跳转 */
+html body [hidden]{display:none!important}
+html body .auth-actions .btn[hidden]{display:none!important}
 html body:not(.sg-logged-in) #account{display:none!important}
 html body #how,html body #start,html body #models,html body #payout,html body #download,html body #agent,html body #terms,html body #safety{scroll-margin-top:86px!important}
+/* 登录弹窗文字链接按钮去蓝块底色 + 精致关闭按钮 */
+html body .auth-alt button,html body #forgotBtn,html body #goRegisterBtn,html body #goLoginBtn,html body #forgotBackBtn{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:#7dd3fc!important;padding:6px 4px!important;min-height:0!important;
+  font-size:.86rem!important;font-weight:600!important;border-radius:6px!important
+}
+html body .auth-alt button:hover,html body #forgotBtn:hover,html body #goRegisterBtn:hover,html body #goLoginBtn:hover,html body #forgotBackBtn:hover{
+  background:rgba(56,198,255,.10)!important;color:#fff!important
+}
+html body .auth-close{background:rgba(255,255,255,.06)!important;border:1px solid rgba(148,163,255,.22)!important;color:#cbd5e1!important;box-shadow:none!important}
+html body .auth-close:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+/* 登录后个人中心清爽网格化：去掉重复旧 .flow 条，#earnPanel 改 3 列精致卡片 */
+html body #account .flow{display:none!important}
+html body #account .account-card{padding:26px 28px!important}
+html body #account .acct-head{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid rgba(148,163,255,.14)}
+html body #account .onboard-guide{gap:12px!important;margin-bottom:20px!important}
+html body #account .acct-rows{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:14px!important}
+html body #account .acct-row{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;
+  padding:12px 14px!important;border-radius:12px!important;
+  background:rgba(12,14,32,.62)!important;border:1px solid rgba(148,163,255,.15)!important
+}
+html body #account .acct-row[hidden]{display:none!important}
+html body #account .acct-row span{font-size:.76rem!important;color:#94a3b8!important}
+html body #account .acct-row b{font-size:.98rem!important;color:#f8fafc!important;text-align:left!important;font-variant-numeric:tabular-nums}
+html body #account .acct-row b .tok-est{text-align:left!important;font-size:.78rem!important;color:#34d399!important}
+html body #account .acct-actions{margin-top:18px!important;padding-top:16px;border-top:1px solid rgba(148,163,255,.14)}
+@media(max-width:760px){html body #account .acct-rows{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){html body #account .acct-rows{grid-template-columns:1fr!important}}
 html body #payout .pay-logos-card{padding:20px 24px!important;margin-bottom:14px!important}
 html body #payout .withdraw-card{padding:22px 24px!important}
 html body #payout .withdraw-card h3{margin:0 0 12px!important;font-size:1rem!important}
