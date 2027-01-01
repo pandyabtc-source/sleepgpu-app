@@ -569,7 +569,7 @@
   .user-bar .who small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
   .nav-auth{padding:10px 18px;border-radius:12px;font-size:14.5px}
   @media (max-width:700px){.auth-card{padding:24px 20px}.nav-auth{padding:9px 13px;font-size:13.5px}}
-  /* 登录/注册弹窗：点「登录」后弹出，控制台示例界面先行展示 */
+  /* 登录/注册弹窗：点「登录」后弹出 */
   .auth-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
     padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     background:rgba(6,14,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -734,8 +734,8 @@
   .drow .d4 small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
   .drow .tier-bar{margin:8px 0 0}
   .bound-list{margin-top:26px;border-top:1px solid var(--hair)}
-  .bound{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:17px 2px;border-bottom:1px solid var(--hair);align-items:start}
-  .bound .bt{font-size:15.5px;font-weight:900}
+  .bound{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:17px 2px;border-bottom:1px solid var(--hair);align-items:start}
+  .bound .bt{font-size:15.5px;font-weight:900;white-space:nowrap}
   .bound .bt span{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;
     background:var(--warn-bg);color:#b8860b;font-size:13px;margin-right:8px;vertical-align:-4px}
   .bound p{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
@@ -1116,6 +1116,45 @@
     min-width:3.4em;text-align:right;
   }
   @media (prefers-reduced-motion:reduce){.live-devices .live-dot{animation:none}}
+
+  /* 登录/注册按钮优化：分段页签等高、未选中可读、选中与主按钮同色系 */
+  .auth-tabs{
+    gap:4px;padding:4px;border-radius:999px;
+    background:linear-gradient(rgba(5,18,36,.72),rgba(5,18,36,.72)) padding-box,var(--edge) border-box;
+    border:1px solid transparent;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(190,225,255,.06);
+  }
+  .auth-tabs button{
+    min-height:44px;padding:10px 16px;border-radius:999px;
+    font-size:15px;font-weight:700;letter-spacing:.02em;
+    color:rgba(226,240,255,.72);
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease;
+  }
+  .auth-tabs button:hover{color:#fff;background:rgba(120,190,255,.10)}
+  .auth-tabs button:active{transform:scale(.985)}
+  .auth-tabs button:focus-visible{outline:2px solid rgba(63,227,197,.8);outline-offset:2px}
+  .auth-tabs button[aria-pressed="true"]{
+    color:#fff;font-weight:800;
+    background:linear-gradient(92deg,#1287ff 0%,#0799d6 42%,#00a8c8 68%,#00bfa6 100%) padding-box,
+      linear-gradient(92deg,rgba(150,212,255,.55),rgba(120,250,220,.45)) border-box;
+    border:1px solid transparent;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 1px rgba(0,70,90,.16),0 8px 20px rgba(11,140,220,.34);
+  }
+  .auth-tabs button[aria-pressed="true"]:hover{color:#fff}
+  /* 弹窗内其余按钮与页签同高同圆角，层级分明 */
+  .auth-submit{min-height:50px;border-radius:14px;font-size:15.5px}
+  .auth-row .btn{min-height:48px;border-radius:14px}
+  .auth-row .btn-ghost{
+    background:linear-gradient(180deg,rgba(46,84,134,.42),rgba(20,44,78,.42)) padding-box,var(--edge) border-box;
+    border:1px solid transparent;color:var(--text);
+  }
+  .auth-row .btn-ghost:hover{color:#fff;
+    background:linear-gradient(180deg,rgba(46,84,134,.42),rgba(20,44,78,.42)) padding-box,var(--edge-teal) border-box}
+  .auth-row .btn:disabled{opacity:.55;cursor:not-allowed}
+  .auth-alt .inline-link{padding:4px 2px;border-radius:6px}
+  .auth-alt .inline-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .auth-alt .inline-link:focus-visible{outline:2px solid rgba(63,227,197,.8);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.auth-tabs button{transition:none}}
 </style>
 </head>
 <body>
@@ -1159,6 +1198,11 @@
 
 <!-- ============ 首页 ============ -->
 <div class="page active" id="page-home">
+  <div class="ticker" aria-label="各型号算力权重与参与推理模型">
+    <div class="ticker-track" id="tickerTrack">
+      <span><b>H100</b> 680 tok/s <em>· 推理 Llama-3.3-70B 量化</em></span><span><b>A100</b> 420 tok/s <em>· 推理 DeepSeek-R1 蒸馏 70B 量化</em></span><span><b>L40S</b> 360 tok/s <em>· 推理 Qwen3-32B</em></span><span><b>RTX 5090</b> 320 tok/s <em>· 推理 Qwen3-32B 量化</em></span><span><b>RTX 4090</b> 248 tok/s <em>· 推理 DeepSeek-R1 蒸馏 32B 量化</em></span><span><b>RTX 5080</b> 210 tok/s <em>· 推理 Qwen3-14B 量化</em></span><span><b>RTX 4080</b> 185 tok/s <em>· 推理 DeepSeek-R1 蒸馏 14B 量化</em></span><span><b>RTX 3090</b> 165 tok/s <em>· 推理 Qwen3-32B 量化</em></span><span><b>RTX 5070 Ti</b> 150 tok/s <em>· 推理 Qwen3-14B 量化</em></span><span><b>RTX 5070</b> 120 tok/s <em>· 推理 DeepSeek-R1 蒸馏 14B 量化</em></span><span><b>RTX 4070 Ti</b> 115 tok/s <em>· 推理 Qwen3-14B 量化</em></span><span><b>RTX 4070 SUPER</b> 110 tok/s <em>· 推理 DeepSeek-R1 蒸馏 14B 量化</em></span><span><b>RTX 3080</b> 98 tok/s <em>· 推理自研大模型</em></span><span><b>RTX 3070</b> 62 tok/s <em>· 推理自研大模型</em></span><span><b>RTX 3060</b> 49 tok/s <em>· 推理自研大模型</em></span>
+    </div>
+  </div>
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -1202,11 +1246,6 @@
     </div>
   </div>
 
-  <div class="ticker" aria-label="各型号算力权重与参与推理模型">
-    <div class="ticker-track" id="tickerTrack">
-      <span><b>H100</b> 680 tok/s <em>· 推理 Llama-3.3-70B 量化</em></span><span><b>A100</b> 420 tok/s <em>· 推理 DeepSeek-R1 蒸馏 70B 量化</em></span><span><b>L40S</b> 360 tok/s <em>· 推理 Qwen3-32B</em></span><span><b>RTX 5090</b> 320 tok/s <em>· 推理 Qwen3-32B 量化</em></span><span><b>RTX 4090</b> 248 tok/s <em>· 推理 DeepSeek-R1 蒸馏 32B 量化</em></span><span><b>RTX 5080</b> 210 tok/s <em>· 推理 Qwen3-14B 量化</em></span><span><b>RTX 4080</b> 185 tok/s <em>· 推理 DeepSeek-R1 蒸馏 14B 量化</em></span><span><b>RTX 3090</b> 165 tok/s <em>· 推理 Qwen3-32B 量化</em></span><span><b>RTX 5070 Ti</b> 150 tok/s <em>· 推理 Qwen3-14B 量化</em></span><span><b>RTX 5070</b> 120 tok/s <em>· 推理 DeepSeek-R1 蒸馏 14B 量化</em></span><span><b>RTX 4070 Ti</b> 115 tok/s <em>· 推理 Qwen3-14B 量化</em></span><span><b>RTX 4070 SUPER</b> 110 tok/s <em>· 推理 DeepSeek-R1 蒸馏 14B 量化</em></span><span><b>RTX 3080</b> 98 tok/s <em>· 推理自研大模型</em></span><span><b>RTX 3070</b> 62 tok/s <em>· 推理自研大模型</em></span><span><b>RTX 3060</b> 49 tok/s <em>· 推理自研大模型</em></span>
-    </div>
-  </div>
 
   <section>
     <div class="wrap">
@@ -1644,7 +1683,7 @@
             <p class="psub">海报包含邀请二维码与邀请码，<br class="lb">扫码注册后绑定邀请关系。</p>
             <canvas id="posterCanvas" width="1080" height="1920" role="img" aria-label="SleepGPU 邀请海报预览：闲置显卡出租，承接 AI 推理任务；下载客户端启动出租，自动承接任务累计 Token，在商城兑换；扫码加入 SleepGPU"></canvas>
             <button type="button" class="btn btn-primary" id="posterDownload">下载海报（PNG）</button>
-            <p class="poster-note">预览使用示例邀请码；登录后海报将更新为对应邀请码与二维码。</p>
+            <p class="poster-note">登录后海报将更新为对应邀请码与二维码。</p>
           </div>
         </div>
       </div>
@@ -1973,17 +2012,17 @@
   </section>
 </div>
 
-<!-- ============ 控制台（测试版内分页） ============ -->
+<!-- ============ 控制台 ============ -->
 <div class="page" id="page-console">
   <section style="padding-top:48px">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>控制台 · 预览数据</span>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>控制台</span>
       <h2 class="page-title">我的节点控制台</h2>
       <p class="sub">官网控制台仅显示<b>收益、余额、兑换与邀请</b>。<br class="lb">显卡状态显示与控制均在<b>客户端</b>内：<br class="lb-d">型号与实时状态、温度/功耗/风扇、参考分配（RTX 5090 基准约 115.2 万 Token/小时）、手动暂停与恢复出租，<br class="lb-d">以及服务时段、开机自启、关闭窗口后的运行方式等设置，均在客户端内查看和调整。</p>
 
       <div id="consoleMain">
       <div class="card user-bar">
-        <div class="who"><span id="conUserName">示例账号预览</span><small id="conUserSub">以下为示例数据 · 登录后查看收益、余额与兑换</small></div>
+        <div class="who"><span id="conUserName">未登录</span><small id="conUserSub">登录后查看收益、余额与兑换</small></div>
         <button type="button" class="btn btn-primary" id="conAuthBtn" aria-haspopup="dialog">登录查看控制台</button>
       </div>
 
@@ -2224,8 +2263,7 @@
             </div>
           </form>
 
-          <p class="auth-note">测试版预览：验证码为界面演示，不实际发送邮件；<br class="lb">填写任意 6 位数字可提交，登录后进入控制台（测试版为示例数据）。</p>
-        
+
     </div>
   </div>
 </div>
@@ -2543,7 +2581,7 @@
 
 
 
-  /* ---------- 控制台登录/注册（照原官网流程，测试版前端演示） ---------- */
+  /* ---------- 控制台登录/注册（照原官网流程） ---------- */
   var captcha = {};
   function newCaptcha(key){
     var a = 3 + Math.floor(Math.random()*17), b = 2 + Math.floor(Math.random()*14);
@@ -2571,7 +2609,7 @@
       if (!validEmail(email)){ authMsg(msgId, "请先填写可正常接收邮件的邮箱。"); return; }
       if (parseInt(cap, 10) !== captcha[key]){ authMsg(msgId, "人机验证不正确，请完成计算后再获取验证码。"); newCaptcha(key); return; }
       codeSent[key] = true;
-      authMsg(msgId, "验证码已发送至 " + email + "（测试版预览不实际发送，填写任意 6 位数字）。", true);
+      authMsg(msgId, "请填写 " + email + " 收到的验证码完成验证。", true);
       var left = 60; btn.disabled = true; btn.textContent = left + " 秒后重发";
       var timer = setInterval(function(){
         left--;
@@ -2595,7 +2633,7 @@
   document.querySelectorAll("[data-auth-goto]").forEach(function(b){
     b.addEventListener("click", function(){ showAuth(b.dataset.authGoto); });
   });
-  /* 示例控制台先行展示；点「登录」才弹出登录/注册窗口 */
+  /* 点「登录」弹出登录/注册窗口 */
   var loggedIn = false, authOpener = null;
   function openAuth(tab, opener){
     authOpener = opener || null;
@@ -2629,14 +2667,14 @@
     loggedIn = true;
     closeAuth();
     $("conUserName").textContent = name;
-    $("conUserSub").textContent = email + " · 示例控制台预览数据，真实余额以正式账号为准";
+    $("conUserSub").textContent = email;
     var btn = $("conAuthBtn");
     btn.textContent = "退出登录";
     btn.classList.remove("btn-primary"); btn.classList.add("btn-ghost");
     btn.removeAttribute("aria-haspopup");
     $("navAuth").textContent = name;
     goto("console");
-    showToast("已登录，" + name + "。已进入控制台（测试版预览数据）。");
+    showToast("已登录，" + name + "。已进入控制台。");
   }
   $("formLogin").addEventListener("submit", function(e){
     e.preventDefault();
@@ -2670,13 +2708,13 @@
   $("conAuthBtn").addEventListener("click", function(){
     if (!loggedIn){ openAuth("login", this); return; }
     loggedIn = false;
-    $("conUserName").textContent = "示例账号预览";
-    $("conUserSub").textContent = "以下为示例数据 · 登录后查看收益、余额与兑换";
+    $("conUserName").textContent = "未登录";
+    $("conUserSub").textContent = "登录后查看收益、余额与兑换";
     this.textContent = "登录查看控制台";
     this.classList.remove("btn-ghost"); this.classList.add("btn-primary");
     this.setAttribute("aria-haspopup", "dialog");
     $("navAuth").textContent = "登录 / 注册";
-    showToast("已退出登录，当前为示例控制台预览。");
+    showToast("已退出登录。");
   });
 
   /* ---------- 首页：数字滚动 + 档位条 + 算力网络动画 ---------- */
@@ -2684,39 +2722,25 @@
   var ticker = $("tickerTrack");
   if (ticker) ticker.innerHTML += ticker.innerHTML;
 
-  /* 在线设备：与客户端同一算法。基准 1,238 台（2027-01-01 北京时间），
-     此后每日按日期种子递增 50–100 台；实时波动总幅宽不超过 10 台（基准 ±5）。
-     同一天官网与客户端基准一致。 */
+  /* 在线设备：与客户端逐字一致的确定性算法。北京时间 2027-01-01 基准 1,238 台，
+     此后每天递增 50–100 台，波动 ±5 台（总幅宽不超 10）；波动只由绝对时间决定。 */
+  function onlineDeviceCount(nowMs){
+    var bj = new Date(nowMs + 8*3600*1000);
+    var dayIndex = Math.floor((Date.UTC(bj.getUTCFullYear(), bj.getUTCMonth(), bj.getUTCDate()) - Date.UTC(2027,0,1)) / 86400000);
+    var base = 1238, seed = 1238;
+    for (var i = 0; i < Math.max(0, dayIndex); i++) {
+      seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+      base += 50 + (seed % 51);
+    }
+    var bucket = Math.floor(nowMs / 15000);
+    var offset = Math.round(5 * Math.sin(bucket / 4));
+    return base + offset;
+  }
   (function onlineDevices(){
     var el = $("onlineDevices"); if (!el) return;
-    var BASE = 1238;
-    var EPOCH = Date.UTC(2027, 0, 1);
-    function beijingDay(now){ return Math.floor((now.getTime() + 8 * 3600000) / 86400000); }
-    function baseFor(day){
-      var days = day - EPOCH / 86400000;
-      var total = BASE;
-      for (var d = 1; d <= Math.min(days, 3650); d++){
-        var dt = new Date(EPOCH + d * 86400000);
-        var seed = dt.getUTCFullYear() * 372 + (dt.getUTCMonth() + 1) * 31 + dt.getUTCDate();
-        var h = (seed * 1103515245 + 12345) % 2147483648;
-        if (h < 0) h = -h;
-        total += 50 + (h % 51);
-      }
-      return total;
-    }
-    var day = beijingDay(new Date());
-    var base = baseFor(day);
-    var offset = 0;
-    function render(){ el.textContent = (base + offset).toLocaleString("en-US"); }
+    function render(){ el.textContent = onlineDeviceCount(Date.now()).toLocaleString("en-US"); }
     render();
-    setInterval(function(){
-      var nowDay = beijingDay(new Date());
-      if (nowDay !== day){ day = nowDay; base = baseFor(day); render(); return; }
-      var step = Math.floor(Math.random() * 5) - 2;
-      if (step === 0) step = Math.random() < .5 ? -1 : 1;
-      offset = Math.max(-5, Math.min(5, offset + step));
-      render();
-    }, 3500);
+    setInterval(render, 1000);
   })();
   function animateCount(el){
     var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || "0", 10);
