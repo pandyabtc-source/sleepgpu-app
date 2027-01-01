@@ -233,7 +233,8 @@
   .chart-stats .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
   .chart-stats .v small{font-size:12.5px;color:var(--muted);font-weight:600}
 
-  /* 场景卡 */
+  /* 场景卡（运行方案，位于算力权重排名上方） */
+  .runtime-block{margin-top:64px}
   .scene{padding:26px;text-align:left;color:var(--text);font-family:inherit;cursor:pointer;width:100%;
     transition:border-color .18s ease,transform .18s ease}
   .scene:hover{transform:translateY(-2px)}
@@ -280,7 +281,7 @@
   .mbar{height:9px;border-radius:99px;background:var(--hair);overflow:hidden;margin-top:18px}
   .mbar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .24s ease}
   .bar-cap{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.7}
-  .rank{margin-top:16px;padding:24px 26px}
+  .rank{margin-top:48px;padding:24px 26px}
   .rank h3{margin:0 0 5px;font-size:16.5px;font-weight:800}
   .rank .rsub{color:var(--muted);font-size:12.5px;margin:0 0 14px;line-height:1.7}
   .rrow{display:grid;grid-template-columns:236px 1fr 120px;gap:14px;align-items:center;
@@ -489,6 +490,7 @@
     .rrow{grid-template-columns:122px 1fr 88px;gap:9px;font-size:12.5px}
     .rname small{display:block}
     .calc{padding:24px 18px}
+    .runtime-block{margin-top:48px}
     .chart-card{padding:22px 18px}
     .bars{gap:7px;height:150px}
     .foot-grid{grid-template-columns:1fr;gap:24px}
@@ -1618,34 +1620,31 @@
           </div>
         </div>
       </div>
+      <div class="runtime-block">
+        <h2>三种运行时长方案</h2>
+        <p class="sub">以推荐型号 RTX 5090（算力权重约 320 tok/s）、<b>基准任务量</b>测算，<br class="lb-d">50 元京东卡兑换价为 4,500 万 Token；<br class="lb">实际分配随平台每日分发的任务量变化，兑换价不变。<br class="lb">选择方案后，测算器将按对应时长计算。</p>
+        <div class="grid3">
+          <button type="button" class="card scene" data-hours="8" aria-pressed="false">
+            <div class="st"><span class="nb">夜间运行</span> · <span class="nb">约 8 小时/天</span></div>
+            <div class="sv">921.6 万 <small>Token/天</small></div>
+            <p><b>第 5 天</b>累计达到一张 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）。</p>
+          </button>
+          <button type="button" class="card scene" data-hours="16" aria-pressed="false">
+            <div class="st"><span class="nb">日间及夜间运行</span> · <span class="nb">晚间本地使用，约 16 小时/天</span></div>
+            <div class="sv">1,843.2 万 <small>Token/天</small></div>
+            <p><b>第 3 天</b>累计达到一张 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）。</p>
+          </button>
+          <button type="button" class="card scene" data-hours="24" aria-pressed="true">
+            <div class="st"><span class="nb">闲置专用机</span> · <span class="nb">全天候 24 小时/天</span></div>
+            <div class="sv">2,764.8 万 <small>Token/天</small></div>
+            <p><b>第 2 天</b>累计达到一张 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）。</p>
+          </button>
+        </div>
+      </div>
       <div class="card rank">
         <h3>各型号算力权重排名</h3>
         <p class="rsub">按算力权重<b>由高到低</b>排列：RTX 50 / 40 / 30 系每系 4 款，并列入算力专用卡（H100 / A100 / L40S 权重高于 5090，RTX A6000 配备 48GB 显存）。<br class="lb">在上方选择型号后，此处同步标示对应位置。<br class="lb">权重为匹配模型下<b>批处理多路并发合计有效吞吐</b>（仅统计校验通过部分）的约数，<br class="lb-d">不是单路速度，随上下文与并发变化；<br class="lb">权重决定每日任务总量中的分配占比，不直接等同于产出。</p>
         <div id="rankRows"></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>三种运行时长方案</h2>
-      <p class="sub">以推荐型号 RTX 5090（算力权重约 320 tok/s）、<b>基准任务量</b>测算，<br class="lb-d">50 元京东卡兑换价为 4,500 万 Token；<br class="lb">实际分配随平台每日分发的任务量变化，兑换价不变。<br class="lb">选择方案后，测算器将按对应时长计算。</p>
-      <div class="grid3">
-        <button type="button" class="card scene" data-hours="8" aria-pressed="false">
-          <div class="st"><span class="nb">夜间运行</span> · <span class="nb">约 8 小时/天</span></div>
-          <div class="sv">921.6 万 <small>Token/天</small></div>
-          <p><b>第 5 天</b>累计达到一张 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）。</p>
-        </button>
-        <button type="button" class="card scene" data-hours="16" aria-pressed="false">
-          <div class="st"><span class="nb">日间及夜间运行</span> · <span class="nb">晚间本地使用，约 16 小时/天</span></div>
-          <div class="sv">1,843.2 万 <small>Token/天</small></div>
-          <p><b>第 3 天</b>累计达到一张 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）。</p>
-        </button>
-        <button type="button" class="card scene" data-hours="24" aria-pressed="true">
-          <div class="st"><span class="nb">闲置专用机</span> · <span class="nb">全天候 24 小时/天</span></div>
-          <div class="sv">2,764.8 万 <small>Token/天</small></div>
-          <p><b>第 2 天</b>累计达到一张 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）。</p>
-        </button>
       </div>
     </div>
   </section>
