@@ -1099,7 +1099,9 @@
   .gpu-rec .pill{
     display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;
     padding:8px 16px;border-radius:999px;font-size:14px;font-weight:800;
-    color:var(--teal-text);background:var(--mint);border:1px solid rgba(0,191,166,.45);
+    color:var(--teal-text);border:1px solid transparent;
+    background:linear-gradient(180deg,rgba(0,191,166,.16),rgba(0,140,190,.12)) padding-box,
+      linear-gradient(92deg,rgba(63,227,197,.65),rgba(80,180,255,.45)) border-box;
   }
   .gpu-rec .pill svg{flex:none}
   .gpu-rec .note-txt{color:var(--muted);font-size:14px;line-height:1.6}
@@ -1216,8 +1218,14 @@
   .invite-grid{grid-template-columns:1.28fr .72fr}
   .poster-box canvas{width:min(248px,100%)}
   .poster-box .btn{width:min(248px,100%)}
-  .grid2>.feat{display:flex;flex-direction:column}
-  .grid2>.feat>p:last-child{margin-top:auto;padding-top:14px}
+  .grid2>.feat{display:flex;flex-direction:column;height:100%}
+  .grid2>.feat>p:last-child:has(>button){margin-top:auto;padding-top:14px}
+  .captcha-btn{display:inline-flex;align-items:center;gap:8px}
+  .captcha-btn img{height:34px;width:auto;min-width:86px;object-fit:contain;border-radius:6px;background:#f8fafc}
+  .auth-terms{display:flex;align-items:flex-start;gap:9px;margin:2px 0 15px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .auth-terms input{margin-top:4px;flex:none}
+  .item .redeem-btn{margin-top:auto;padding-top:12px}
+  .item .redeem-btn .btn{width:100%}
   @media (max-width:960px){.invite-grid{grid-template-columns:1fr}.earn-top{grid-template-columns:1fr}}
   @media (max-width:700px){.chart-stats .k{white-space:normal}}
 
@@ -1800,7 +1808,7 @@
         <button type="button" class="btn btn-ghost" data-goto-anchor="biz-pricing">查看计价</button>
       </div>
       <div class="hero-stats">
-        <div class="card hstat"><div class="v">1.05 <small>元/卡时起</small></div><div class="k">批量任务弹性档，<br class="lb">按秒计费</div></div>
+        <div class="card hstat"><div class="v">1.05 <small>元/卡时起</small></div><div class="k">批量任务弹性档，按秒计费</div></div>
         <div class="card hstat"><div class="v">4090 级 <small>2.30 元/卡时</small></div><div class="k">质量分筛选节点，<br class="lb">中断后从检查点恢复执行</div></div>
         <div class="card hstat"><div class="v">5090 级 <small>4.35 元/卡时</small></div><div class="k">消费级最高档位，<br class="lb">批处理合计吞吐口径</div></div>
         <div class="card hstat"><div class="v">内测 <small>预约中</small></div><div class="k">计价为内测建议口径，<br class="lb">签约前逐项确认</div></div>
@@ -2037,7 +2045,7 @@
 
         <details class="card faq">
           <summary>Token 兑换项目与兑换价<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-          <div class="ans">兑换价固定，统一在<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页兑换规则</button>公示，不随每日任务总量浮动，不另行扣减。<br class="lb">商城四档：<br class="lb"><b>50 元京东卡 / 天猫卡 / 话费</b>，各 4,500 万 Token；<br class="lb"><b>10 USDT</b>（PLASMA 网络），6,300 万 Token，兑换时需填写收款地址。<br class="lb">提交后人工审核，<b>1–3 个工作日内</b>发放；<br class="lb">审核未通过时说明原因并退回额度，可通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>申诉。<br class="lb">Token 额度仅可在兑换商城使用，已累计额度不清零。</div>
+          <div class="ans">兑换价固定，统一在<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页兑换规则</button>公示，不随每日任务总量浮动，不另行扣减。商城四档：<br class="lb"><b>50 元京东卡 / 天猫卡 / 话费</b>，各 4,500 万 Token；<br class="lb"><b>10 USDT</b>（PLASMA 网络），6,300 万 Token，兑换时需填写收款地址。<br class="lb">提交后人工审核，<b>1–3 个工作日内</b>发放；<br class="lb">审核未通过时说明原因并退回额度，可通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>申诉。<br class="lb">Token 额度仅可在兑换商城使用，已累计额度不清零。</div>
         </details>
 
         <details class="card faq">
@@ -2139,29 +2147,29 @@
       <div class="con-panel active" id="cpanel-overview">
         <div class="con-grid">
           <div class="card balance">
-            <div class="bk">可兑换余额（示例）</div>
-            <div class="bv">3,286 万 <small>Token</small></div>
+            <div class="bk">可兑换余额</div>
+            <div class="bv" id="conBalance">— <small>Token</small></div>
             <div class="brow">
-              <span>今日分发任务量 <b>115.2 亿 Token</b></span>
-              <span>我的算力占比 <b>约 0.08%</b></span>
-              <span>今日预计分配 <b>+921.6 万</b></span>
+              <span>今日分配 <b id="conToday">—</b></span>
+              <span>本周分配 <b id="conWeek">—</b></span>
+              <span>累计分配 <b id="conTotal">—</b></span>
             </div>
-            <div class="mbar" aria-hidden="true"><i style="width:73%"></i></div>
-            <div class="bar-cap">距 <span class="nb">50 元京东卡</span>（<span class="nb">4,500 万 Token</span>）尚需 <span class="nb">1,214 万</span>，<br class="lb">按夜间运行 8 小时/天计算，约需再运行 2 天。</div>
+            <div class="mbar" aria-hidden="true"><i id="conBalanceBar" style="width:0%"></i></div>
+            <div class="bar-cap" id="conBalanceCap">登录后显示真实余额与兑换进度。</div>
           </div>
           <div class="card con-chart">
             <h3>近 7 天每日分配量</h3>
-            <p class="csub">按每日任务总量 × 算力占比分配，基准任务量示例；<br class="lb">一周合计 <b>8,064 万 Token</b>，日均约 1,152 万 Token。</p>
+            <p class="csub" id="conChartSub">登录后显示近 7 天真实分配量。</p>
             <div class="bars" style="height:150px;margin-top:14px" aria-hidden="true">
-              <div class="bar-col"><i style="height:50%;background:#c3ddf7"></i><span>一</span></div>
-              <div class="bar-col"><i style="height:56%;background:#9cc8f5"></i><span>二</span></div>
-              <div class="bar-col"><i style="height:44%;background:#c3ddf7"></i><span>三</span></div>
-              <div class="bar-col"><i style="height:63%;background:#6db0f2"></i><span>四</span></div>
-              <div class="bar-col"><i style="height:50%;background:#2fd4b8"></i><span>五</span></div>
-              <div class="bar-col"><i style="height:100%;background:#f5c400"></i><span>六</span></div>
-              <div class="bar-col"><i style="height:75%;background:#ffd83d"></i><span>日</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
+              <div class="bar-col"><i data-day-bar style="height:0%"></i><span data-day-label>—</span></div>
             </div>
-            <div class="bar-cap">周一至周日分别约 921.6 / 1,036.8 / 806.4 / 1,152.0 / 921.6 / 1,843.2 / 1,382.4 万 Token，<br class="lb">随有效运行时长与当日任务总量变化。</div>
+            <div class="bar-cap" id="conChartCap">每日分配量随有效运行时长与当日任务总量变化。</div>
           </div>
         </div>
         <div class="card support-strip">
@@ -2175,20 +2183,20 @@
           </div>
         </div>
         <div class="con-stats">
-          <div class="card hstat"><div class="v">921.6 万 <small>Token</small></div><div class="k">今日预计分配（示例）<br class="lb">（当日任务总量 115.2 亿 × 算力占比约 0.08%，<br class="lb">与在线约 1,300 台量级一致）</div></div>
-          <div class="card hstat"><div class="v">8,064 万 <small>Token</small></div><div class="k">本周分配量（基准任务量示例），<br class="lb">日均约 1,152 万 Token</div></div>
-          <div class="card hstat"><div class="v">8 <small>小时</small></div><div class="k">今日有效运行时长（夜间运行），<br class="lb">暂停与本地使用不计入</div></div>
-          <div class="card hstat"><div class="v">1,214 万 <small>Token</small></div><div class="k">距 50 元京东卡（4,500 万 Token）尚需额度，<br class="lb">已累计 73%</div></div>
+          <div class="card hstat"><div class="v" id="conStatToday">— <small>Token</small></div><div class="k">今日分配量</div></div>
+          <div class="card hstat"><div class="v" id="conStatWeek">— <small>Token</small></div><div class="k">本周分配量</div></div>
+          <div class="card hstat"><div class="v" id="conStatRuntime">— <small>小时</small></div><div class="k">今日有效运行时长，<br class="lb">暂停与本地使用不计入</div></div>
+          <div class="card hstat"><div class="v" id="conStatNeed">— <small>Token</small></div><div class="k" id="conStatNeedCap">距 50 元京东卡（4,500 万 Token）尚需额度</div></div>
         </div>
       </div>
 
       <div class="con-panel" id="cpanel-mall">
-        <p class="sub" style="margin-bottom:22px">兑换价固定，统一见<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页兑换规则</button>并提前公示；<br class="lb">价格调整提前公告，已累计额度按原价格兑换。<br class="lb">当前可兑换余额 <b>3,286 万 Token</b>，<br class="lb-d">人工审核 1–3 个工作日内发放。</p>
+        <p class="sub" style="margin-bottom:22px">兑换价固定，统一见<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页兑换规则</button>并提前公示；<br class="lb">价格调整提前公告，已累计额度按原价格兑换。<br class="lb">当前可兑换余额 <b id="mallBalance">登录后显示</b>，<br class="lb-d">人工审核 1–3 个工作日内发放。</p>
         <div class="grid4">
-          <div class="card item"><div class="face">50 <small>元</small></div><div class="nm">京东卡</div><div class="price">4,500 万 Token</div><div class="how">尚需 1,214 万 · 已累计 73%</div></div>
-          <div class="card item"><div class="face">50 <small>元</small></div><div class="nm">天猫卡</div><div class="price">4,500 万 Token</div><div class="how">尚需 1,214 万 · 已累计 73%</div></div>
-          <div class="card item"><div class="face">50 <small>元</small></div><div class="nm">话费充值</div><div class="price">4,500 万 Token</div><div class="how">尚需 1,214 万 · 已累计 73%</div></div>
-          <div class="card item"><div class="face">10 <small>USDT</small></div><div class="nm">USDT · PLASMA 网络</div><div class="price">6,300 万 Token</div><div class="how">尚需 3,014 万 · 兑换时填写收款地址</div></div>
+          <div class="card item"><div class="face">50 <small>元</small></div><div class="nm">京东卡</div><div class="price">4,500 万 Token</div><div class="how" data-mall-how="45000000">登录后显示兑换进度</div><div class="redeem-btn"><button type="button" class="btn btn-primary" data-redeem="京东卡">立即兑换</button></div></div>
+          <div class="card item"><div class="face">50 <small>元</small></div><div class="nm">天猫卡</div><div class="price">4,500 万 Token</div><div class="how" data-mall-how="45000000">登录后显示兑换进度</div><div class="redeem-btn"><button type="button" class="btn btn-primary" data-redeem="天猫卡">立即兑换</button></div></div>
+          <div class="card item"><div class="face">50 <small>元</small></div><div class="nm">话费充值</div><div class="price">4,500 万 Token</div><div class="how" data-mall-how="45000000">登录后显示兑换进度</div><div class="redeem-btn"><button type="button" class="btn btn-primary" data-redeem="话费充值">立即兑换</button></div></div>
+          <div class="card item"><div class="face">10 <small>USDT</small></div><div class="nm">USDT · PLASMA 网络</div><div class="price">6,300 万 Token</div><div class="how" data-mall-how="63000000">兑换时填写收款地址 · 登录后显示兑换进度</div><div class="redeem-btn"><button type="button" class="btn btn-primary" data-redeem="USDT · PLASMA 网络">立即兑换</button></div></div>
         </div>
       </div>
 
@@ -2196,7 +2204,7 @@
         <div class="card invite-code">
           <div style="flex:1;min-width:220px">
             <div class="bk" style="color:var(--muted);font-size:13.5px;font-weight:700;margin-bottom:6px">邀请码</div>
-            <div class="code" id="inviteCode">SLEEP-8K2P</div>
+            <div class="code" id="inviteCode">登录后显示</div>
           </div>
           <button type="button" class="btn btn-primary" id="copyInvite">复制邀请码</button>
           <button type="button" class="btn btn-ghost" id="copyInviteLink">复制邀请链接</button>
@@ -2204,7 +2212,7 @@
         </div>
         <div class="con-stats con-stats-2">
           <div class="card hstat"><div class="v">1%–5%</div><div class="k">推荐奖励比例：<span class="nb">所有用户 1%</span>，累计有效邀请 <span class="nb">10 / 30 / 100 位</span>后<br class="lb">分别提升至 <span class="nb">2% / 3% / 5%</span>，每月评估、次月生效</div></div>
-          <div class="card hstat"><div class="v">3 <small>位 · 当前 1%</small></div><div class="k">已有 3 位有效邀请，距 2% 还差 7 位；累计推荐奖励 342 万 Token，<br class="lb">由平台发放，好友的收益不受影响</div></div>
+          <div class="card hstat"><div class="v" id="conInviteStat">— <small>位</small></div><div class="k" id="conInviteCap">登录后显示有效邀请与累计推荐奖励；奖励由平台发放，好友的收益不受影响</div></div>
         </div>
       </div>
 
@@ -2228,9 +2236,9 @@
           <dl class="dl-rows">
             <div><dt>版本号</dt><dd>v1.12-test（测试版）</dd></div>
             <div><dt>文件名</dt><dd class="mono">SleepGPU-v1.12-test-rebuild-full.zip</dd></div>
-            <div><dt>文件大小</dt><dd>151,571,701 字节（约 144.55 MiB，含计算内核完整包）</dd></div>
+            <div><dt>文件大小</dt><dd>152,172,972 字节（约 145.12 MiB，含计算内核完整包）</dd></div>
             <div><dt>系统要求</dt><dd>Windows 64 位</dd></div>
-            <div><dt>SHA-256</dt><dd class="mono" id="dlHash">125554453d6d0d01fbdccf943aa13d1b7ae2669e4c6fe87d48e448b2b894364e</dd></div>
+            <div><dt>SHA-256</dt><dd class="mono" id="dlHash">a826a2207070e5439d49b7960087a9733ce4caa6b326862cec0e94411c316906</dd></div>
           </dl>
           <div class="dl-actions">
             <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">从 GitHub 下载客户端</a>
@@ -2391,29 +2399,31 @@
 
           <form class="auth-form" id="formRegister" novalidate>
             <div class="fld"><label for="regName">用户名</label>
-              <input id="regName" type="text" autocomplete="username" placeholder="请填写用户名" /></div>
+              <input id="regName" type="text" autocomplete="username" maxlength="20" placeholder="请填写用户名（至少 2 个字）" /></div>
             <div class="fld"><label for="regEmail">邮箱</label>
               <input id="regEmail" type="email" autocomplete="email" placeholder="请填写可正常接收邮件的邮箱" /></div>
             <div class="fld"><label for="regPass">密码</label>
-              <input id="regPass" type="password" autocomplete="new-password" placeholder="为 SleepGPU 账号设置独立密码，至少 6 位" /></div>
+              <input id="regPass" type="password" autocomplete="new-password" placeholder="为 SleepGPU 账号设置独立密码，至少 8 位" /></div>
+            <div class="fld"><label for="regPass2">确认密码</label>
+              <input id="regPass2" type="password" autocomplete="new-password" placeholder="再次输入密码" /></div>
             <div class="fld"><label for="regRegion">所在地区</label>
               <select id="regRegion"><option>中国大陆</option><option>中国香港</option><option>中国台湾</option><option>其他国家或地区</option></select></div>
             <div class="fld"><label for="regInvite">邀请码（选填）</label>
               <input id="regInvite" type="text" placeholder="好友邀请码（选填）" /></div>
             <div class="fld"><label for="regCaptcha">人机验证</label>
               <div class="auth-row">
-                <input id="regCaptcha" type="text" inputmode="numeric" placeholder="完成计算后获取验证码" />
-                <button type="button" class="btn btn-ghost" data-captcha-q="reg" aria-label="换一题"></button>
+                <input id="regCaptcha" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="算出图片里的结果" />
+                <button type="button" class="btn btn-ghost captcha-btn" data-captcha-q="reg" aria-label="换一题"><img id="regCaptchaImg" alt="算术人机验证图片" /><span>换一题</span></button>
               </div></div>
             <div class="fld"><label for="regCode">邮箱验证码</label>
               <div class="auth-row">
-                <input id="regCode" type="text" inputmode="numeric" placeholder="请输入邮箱收到的验证码" />
+                <input id="regCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="请输入邮箱收到的 6 位验证码" />
                 <button type="button" class="btn btn-ghost" data-send-code="reg">获取验证码</button>
               </div></div>
+            <label class="auth-terms"><input id="regTerms" type="checkbox" /><span>我已阅读并同意<button type="button" class="inline-link" data-goto="agreement">《用户协议与隐私政策》</button></span></label>
             <div class="auth-msg" id="regMsg" role="status"></div>
             <button type="submit" class="btn btn-primary auth-submit">注册并进入控制台</button>
             <div class="auth-alt">
-              <span>注册即同意<button type="button" class="inline-link" data-goto="agreement">《用户协议与隐私政策》</button></span>
               <span>已有账号？<button type="button" class="inline-link" data-auth-goto="login">直接登录</button></span>
             </div>
           </form>
@@ -2423,16 +2433,18 @@
               <input id="fgEmail" type="email" autocomplete="email" placeholder="请填写注册邮箱" /></div>
             <div class="fld"><label for="fgCaptcha">人机验证</label>
               <div class="auth-row">
-                <input id="fgCaptcha" type="text" inputmode="numeric" placeholder="完成计算后获取验证码" />
-                <button type="button" class="btn btn-ghost" data-captcha-q="fg" aria-label="换一题"></button>
+                <input id="fgCaptcha" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="算出图片里的结果" />
+                <button type="button" class="btn btn-ghost captcha-btn" data-captcha-q="fg" aria-label="换一题"><img id="fgCaptchaImg" alt="算术人机验证图片" /><span>换一题</span></button>
               </div></div>
             <div class="fld"><label for="fgCode">邮箱验证码</label>
               <div class="auth-row">
-                <input id="fgCode" type="text" inputmode="numeric" placeholder="请输入邮箱收到的验证码" />
+                <input id="fgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="请输入邮箱收到的 6 位验证码" />
                 <button type="button" class="btn btn-ghost" data-send-code="fg">获取验证码</button>
               </div></div>
             <div class="fld"><label for="fgPass">新密码</label>
-              <input id="fgPass" type="password" autocomplete="new-password" placeholder="设置新密码，至少 6 位" /></div>
+              <input id="fgPass" type="password" autocomplete="new-password" placeholder="设置新密码，至少 8 位" /></div>
+            <div class="fld"><label for="fgPass2">确认新密码</label>
+              <input id="fgPass2" type="password" autocomplete="new-password" placeholder="再次输入新密码" /></div>
             <div class="auth-msg" id="fgMsg" role="status"></div>
             <button type="submit" class="btn btn-primary auth-submit">重置密码</button>
             <div class="auth-alt">
@@ -2752,7 +2764,8 @@
     });
   });
   $("copyInvite").addEventListener("click", function(){
-    var code = $("inviteCode").textContent.trim();
+    var code = window.__sgInviteCode || "";
+    if (!code){ showToast("请先登录，登录后显示您的专属邀请码。"); return; }
     function done(){ showToast("邀请码 " + code + " 已复制。"); }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(code).then(done, function(){ showToast("邀请码：" + code); });
@@ -2761,25 +2774,91 @@
 
 
 
-  /* ---------- 控制台登录/注册（照原官网流程） ---------- */
-  var captcha = {};
-  function newCaptcha(key){
-    var a = 3 + Math.floor(Math.random()*17), b = 2 + Math.floor(Math.random()*14);
-    captcha[key] = a + b;
-    document.querySelectorAll('[data-captcha-q="' + key + '"]').forEach(function(el){
-      el.textContent = a + " + " + b + " = ? 换一题";
+  /* ---------- 控制台登录/注册：真实接口 https://gpu-api.x-mining.ru/gpuapi ----------
+     路由/字段按后端 server.py 契约：
+     GET /captcha -> {captcha_id,image,expires_in}；POST /send-code|/forgot-password
+     {email,captcha_id,captcha_answer}；POST /register {nick,email,region,password,code,invite}
+     -> {token,user}；POST /login {email,password} -> {token,user}；
+     POST /reset-password {email,code,password}；POST /logout；
+     GET /me -> {user,...}；GET /earnings -> {earnings}；GET /invite -> {invite}。
+     鉴权 Authorization: Bearer <token>；错误 {error}。 */
+  var API_BASE = "https://gpu-api.x-mining.ru/gpuapi";
+  var authToken = null;
+  try { authToken = localStorage.getItem("idleGpuToken") || null; } catch (e) {}
+  var loggedIn = false, currentUser = null, authOpener = null;
+  var captchaState = { reg: { id: "" }, fg: { id: "" } };
+  var codeSent = {};
+  var consoleBalanceDisp = null; /* 当前可兑换余额（展示 Token），未登录/未同步为 null */
+
+  function api(path, body){
+    var opt = { method: body ? "POST" : "GET", headers: {} };
+    if (authToken) opt.headers["Authorization"] = "Bearer " + authToken;
+    if (body){ opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+    return fetch(API_BASE + path, opt).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if (!r.ok){
+          var err = new Error((j && j.error) || ("请求失败（" + r.status + "），请稍后再试。"));
+          err.status = r.status; err.data = j;
+          throw err;
+        }
+        return j;
+      });
+    }, function(){
+      throw new Error("网络连接失败，请检查网络后重试。");
     });
   }
-  ["reg","fg"].forEach(newCaptcha);
-  document.querySelectorAll("[data-captcha-q]").forEach(function(el){
-    el.addEventListener("click", function(){ newCaptcha(el.dataset.captchaQ); });
-  });
+  function saveToken(tok){
+    authToken = tok || null;
+    try {
+      if (tok) localStorage.setItem("idleGpuToken", tok);
+      else localStorage.removeItem("idleGpuToken");
+    } catch (e) {}
+  }
   function authMsg(id, text, ok){
     var m = $(id); m.textContent = text;
     m.classList.add("show"); m.classList.toggle("ok", !!ok);
   }
   function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  var codeSent = {};
+  function numOrNull(v){ var n = parseFloat(v); return isFinite(n) ? n : null; }
+
+  /* 展示 Token：优先后端 display_* 权威字段（1 元 = 900,000 展示 Token，
+     50 元 = 45,000,000）；旧后端无该字段时用其 CNY 定价同口径换算，
+     绝不再对账本 Token 除 100（那是 6,848 倍断裂的来源）。 */
+  function dispTok(obj, field){
+    if (!obj) return null;
+    var d = numOrNull(obj["display_" + field]);
+    if (d != null) return d;
+    var v = numOrNull(obj[field]);
+    var price = numOrNull(obj.token_price_cny_est);
+    if (price == null) price = numOrNull(obj.token_price_cny_day);
+    if (v == null || price == null) return null;
+    return v * price * 900000;
+  }
+  function fmtTok(disp){
+    if (disp == null) return "—";
+    if (disp >= 1e8) return (disp / 1e8).toFixed(2) + " 亿";
+    if (disp >= 1e4) return (disp / 1e4).toFixed(1).replace(/\.0$/, "") + " 万";
+    return disp.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtTokUnit(disp){ return disp == null ? "—" : fmtTok(disp) + " Token"; }
+
+  /* 算术人机验证：图片由后端生成，答案随发码请求提交，单次使用 */
+  function loadCaptcha(key){
+    var img = $(key === "reg" ? "regCaptchaImg" : "fgCaptchaImg");
+    var input = $(key === "reg" ? "regCaptcha" : "fgCaptcha");
+    captchaState[key].id = "";
+    if (input) input.value = "";
+    return api("/captcha").then(function(j){
+      captchaState[key].id = j.captcha_id || "";
+      if (img && j.image) img.src = j.image;
+    }).catch(function(err){
+      authMsg(key === "reg" ? "regMsg" : "fgMsg", "人机验证加载失败：" + err.message);
+    });
+  }
+  document.querySelectorAll("[data-captcha-q]").forEach(function(el){
+    el.addEventListener("click", function(){ loadCaptcha(el.dataset.captchaQ); });
+  });
+
   document.querySelectorAll("[data-send-code]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var key = btn.dataset.sendCode;
@@ -2787,17 +2866,30 @@
       var cap = $(key === "reg" ? "regCaptcha" : "fgCaptcha").value.trim();
       var msgId = key === "reg" ? "regMsg" : "fgMsg";
       if (!validEmail(email)){ authMsg(msgId, "请先填写可正常接收邮件的邮箱。"); return; }
-      if (parseInt(cap, 10) !== captcha[key]){ authMsg(msgId, "人机验证不正确，请完成计算后再获取验证码。"); newCaptcha(key); return; }
-      codeSent[key] = true;
-      authMsg(msgId, "请填写 " + email + " 收到的验证码完成验证。", true);
-      var left = 60; btn.disabled = true; btn.textContent = left + " 秒后重发";
-      var timer = setInterval(function(){
-        left--;
-        if (left <= 0){ clearInterval(timer); btn.disabled = false; btn.textContent = "获取验证码"; }
-        else btn.textContent = left + " 秒后重发";
-      }, 1000);
+      if (!captchaState[key].id){ authMsg(msgId, "人机验证尚未加载，请点「换一题」重试。"); loadCaptcha(key); return; }
+      if (!/^\d{1,3}$/.test(cap)){ authMsg(msgId, "请先算出图片里的结果，再获取验证码。"); return; }
+      btn.disabled = true; btn.textContent = "发送中…";
+      api(key === "reg" ? "/send-code" : "/forgot-password",
+          { email: email, captcha_id: captchaState[key].id, captcha_answer: cap })
+      .then(function(j){
+        codeSent[key] = true;
+        authMsg(msgId, j.message || ("验证码已发送至 " + email + "，10 分钟内有效，请查收。"), true);
+        loadCaptcha(key); /* 人机题已单次消耗，预载下一题供重发 */
+        var left = 60; btn.textContent = left + " 秒后重发";
+        var timer = setInterval(function(){
+          left--;
+          if (left <= 0){ clearInterval(timer); btn.disabled = false; btn.textContent = "获取验证码"; }
+          else btn.textContent = left + " 秒后重发";
+        }, 1000);
+      })
+      .catch(function(err){
+        btn.disabled = false; btn.textContent = "获取验证码";
+        authMsg(msgId, err.message);
+        loadCaptcha(key);
+      });
     });
   });
+
   function showAuth(name){
     document.querySelectorAll("[data-auth-tab]").forEach(function(b){
       b.setAttribute("aria-pressed", (b.dataset.authTab === name || (name === "forgot" && b.dataset.authTab === "login")) ? "true" : "false");
@@ -2806,6 +2898,8 @@
     $("formRegister").classList.toggle("active", name === "register");
     $("formForgot").classList.toggle("active", name === "forgot");
     $("authTitle").textContent = name === "register" ? "注册 SleepGPU 账号" : name === "forgot" ? "重置密码" : "登录 SleepGPU";
+    if (name === "register" && !captchaState.reg.id) loadCaptcha("reg");
+    if (name === "forgot" && !captchaState.fg.id) loadCaptcha("fg");
   }
   document.querySelectorAll("[data-auth-tab]").forEach(function(b){
     b.addEventListener("click", function(){ showAuth(b.dataset.authTab); });
@@ -2813,8 +2907,6 @@
   document.querySelectorAll("[data-auth-goto]").forEach(function(b){
     b.addEventListener("click", function(){ showAuth(b.dataset.authGoto); });
   });
-  /* 点「登录」弹出登录/注册窗口 */
-  var loggedIn = false, authOpener = null;
   function openAuth(tab, opener){
     authOpener = opener || null;
     showAuth(tab || "login");
@@ -2835,7 +2927,6 @@
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !$("authOverlay").hidden) closeAuth();
   });
-  /* 弹窗内的协议链接：先关弹窗再跳页 */
   document.querySelectorAll("#authOverlay [data-goto]").forEach(function(el){
     el.addEventListener("click", closeAuth);
   });
@@ -2843,59 +2934,219 @@
     if (loggedIn) goto("console");
     else openAuth("login", this);
   });
-  function enterConsole(name, email){
-    loggedIn = true;
-    closeAuth();
+
+  function setLoggedOutUI(){
+    loggedIn = false; currentUser = null; consoleBalanceDisp = null;
+    window.__sgInviteCode = "";
+    $("conUserName").textContent = "未登录";
+    $("conUserSub").textContent = "登录后查看收益、余额与兑换";
+    var btn = $("conAuthBtn");
+    btn.textContent = "登录查看控制台";
+    btn.classList.remove("btn-ghost"); btn.classList.add("btn-primary");
+    btn.setAttribute("aria-haspopup", "dialog");
+    $("navAuth").textContent = "登录 / 注册";
+    $("inviteCode").textContent = "登录后显示";
+    $("conBalance").innerHTML = "— <small>Token</small>";
+    $("conToday").textContent = "—"; $("conWeek").textContent = "—"; $("conTotal").textContent = "—";
+    $("conBalanceBar").style.width = "0%";
+    $("conBalanceCap").textContent = "登录后显示真实余额与兑换进度。";
+    $("conChartSub").textContent = "登录后显示近 7 天真实分配量。";
+    $("conChartCap").textContent = "每日分配量随有效运行时长与当日任务总量变化。";
+    document.querySelectorAll("[data-day-bar]").forEach(function(b){ b.style.height = "0%"; });
+    document.querySelectorAll("[data-day-label]").forEach(function(b){ b.textContent = "—"; });
+    $("conStatToday").innerHTML = "— <small>Token</small>";
+    $("conStatWeek").innerHTML = "— <small>Token</small>";
+    $("conStatRuntime").innerHTML = "— <small>小时</small>";
+    $("conStatNeed").innerHTML = "— <small>Token</small>";
+    $("mallBalance").textContent = "登录后显示";
+    document.querySelectorAll("[data-mall-how]").forEach(function(el){
+      el.textContent = (el.dataset.mallHow === "63000000" ? "兑换时填写收款地址 · " : "") + "登录后显示兑换进度";
+    });
+    $("conInviteStat").innerHTML = "— <small>位</small>";
+    $("conInviteCap").textContent = "登录后显示有效邀请与累计推荐奖励；奖励由平台发放，好友的收益不受影响";
+  }
+  function setLoggedInUI(user){
+    loggedIn = true; currentUser = user || currentUser;
+    var name = (currentUser && currentUser.nick) || "已登录";
     $("conUserName").textContent = name;
-    $("conUserSub").textContent = email;
+    $("conUserSub").textContent = currentUser && currentUser.email ? currentUser.email : "";
     var btn = $("conAuthBtn");
     btn.textContent = "退出登录";
     btn.classList.remove("btn-primary"); btn.classList.add("btn-ghost");
     btn.removeAttribute("aria-haspopup");
     $("navAuth").textContent = name;
-    goto("console");
-    showToast("已登录，" + name + "。已进入控制台。");
+    if (currentUser && currentUser.invite_code){
+      window.__sgInviteCode = currentUser.invite_code;
+      $("inviteCode").textContent = currentUser.invite_code;
+    }
   }
+
+  function renderConsole(earn, invite){
+    var pending = dispTok(earn, "pending_tokens");
+    var today = dispTok(earn, "today_tokens");
+    var week = dispTok(earn, "week_tokens");
+    var total = dispTok(earn, "total_tokens");
+    consoleBalanceDisp = pending;
+    $("conBalance").innerHTML = fmtTok(pending) + " <small>Token</small>";
+    $("conToday").textContent = fmtTokUnit(today);
+    $("conWeek").textContent = fmtTokUnit(week);
+    $("conTotal").textContent = fmtTokUnit(total);
+    var CARD = 45000000;
+    var pct = pending == null ? 0 : Math.min(100, Math.max(0, pending / CARD * 100));
+    $("conBalanceBar").style.width = pct.toFixed(1) + "%";
+    $("conBalanceCap").textContent = pending == null ? "余额同步中…" :
+      pending >= CARD ? "已达到 50 元京东卡（4,500 万 Token）兑换额度，可在兑换商城提交。" :
+      "距 50 元京东卡（4,500 万 Token）尚需 " + fmtTokUnit(CARD - pending) + "，已累计 " + pct.toFixed(1).replace(/\.0$/, "") + "%。";
+    $("conStatToday").innerHTML = fmtTok(today) + " <small>Token</small>";
+    $("conStatWeek").innerHTML = fmtTok(week) + " <small>Token</small>";
+    var runtime = earn && earn.today ? numOrNull(earn.today.runtime_hours) : null;
+    $("conStatRuntime").innerHTML = (runtime == null ? "—" : runtime.toFixed(2).replace(/\.?0+$/, "")) + " <small>小时</small>";
+    $("conStatNeed").innerHTML = (pending == null ? "—" : fmtTok(Math.max(0, CARD - pending))) + " <small>Token</small>";
+    $("conStatNeedCap").textContent = pending != null && pending >= CARD ?
+      "已达到 50 元京东卡（4,500 万 Token）兑换额度" :
+      "距 50 元京东卡（4,500 万 Token）尚需额度" + (pending == null ? "" : "，已累计 " + pct.toFixed(1).replace(/\.0$/, "") + "%");
+    /* 近 7 天柱图：daily_tokens 按日真实入账（展示 Token） */
+    var rows = (earn && Array.isArray(earn.daily_tokens)) ? earn.daily_tokens.slice() : [];
+    var byDay = {};
+    rows.forEach(function(r){ if (r && r.day) byDay[r.day] = dispTok(r, "tokens"); });
+    var endDay = (earn && earn.today_day) || new Date().toISOString().slice(0, 10);
+    var days = [], vals = [];
+    for (var i = 6; i >= 0; i--){
+      var d = new Date(endDay + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - i);
+      var key = d.toISOString().slice(0, 10);
+      days.push(d); vals.push(byDay[key] != null ? byDay[key] : 0);
+    }
+    var max = Math.max.apply(null, vals.concat([0]));
+    var sum7 = vals.reduce(function(a, b){ return a + b; }, 0);
+    var bars = document.querySelectorAll("[data-day-bar]");
+    var labels = document.querySelectorAll("[data-day-label]");
+    var wk = ["日", "一", "二", "三", "四", "五", "六"];
+    days.forEach(function(d, idx){
+      if (bars[idx]) bars[idx].style.height = (max > 0 ? Math.max(2, vals[idx] / max * 100) : 0) + "%";
+      if (labels[idx]) labels[idx].textContent = wk[d.getUTCDay()];
+    });
+    $("conChartSub").innerHTML = "近 7 天合计 <b>" + fmtTokUnit(sum7) + "</b>，日均约 " + fmtTokUnit(sum7 / 7) + "。";
+    $("conChartCap").textContent = "近 7 天每日分配：" + vals.map(function(v){ return fmtTok(v); }).join(" / ") + " Token，随有效运行时长与当日任务总量变化。";
+    /* 商城余额与进度（兑换提交无真实接口，见下方拦截） */
+    $("mallBalance").textContent = fmtTokUnit(pending);
+    document.querySelectorAll("[data-mall-how]").forEach(function(el){
+      var price = parseFloat(el.dataset.mallHow);
+      var extra = price === 63000000 ? "兑换时填写收款地址 · " : "";
+      if (pending == null){ el.textContent = extra + "余额同步中…"; return; }
+      el.textContent = extra + (pending >= price ? "已达到兑换额度" :
+        "尚需 " + fmtTokUnit(price - pending) + " · 已累计 " + (pending / price * 100).toFixed(1).replace(/\.0$/, "") + "%");
+    });
+    /* 邀请真实数据 */
+    if (invite){
+      if (invite.invite_code){
+        window.__sgInviteCode = invite.invite_code;
+        $("inviteCode").textContent = invite.invite_code;
+      }
+      var rate = numOrNull(invite.rate);
+      var ratePct = rate == null ? "—" : (rate * 100).toFixed(0) + "%";
+      var eff = numOrNull(invite.effective_this_month);
+      var invited = numOrNull(invite.total_invited);
+      var commTotal = dispTok(invite, "commission_total_tokens");
+      $("conInviteStat").innerHTML = (invited == null ? "—" : invited) + " <small>位 · 当前 " + ratePct + "</small>";
+      $("conInviteCap").textContent = "本月有效邀请 " + (eff == null ? "—" : eff) + " 位" +
+        (invite.tier ? "（" + invite.tier + "）" : "") +
+        "；累计推荐奖励 " + fmtTokUnit(commTotal) + "，由平台发放，好友的收益不受影响";
+    }
+  }
+
+  function refreshConsole(){
+    if (!authToken) return Promise.resolve();
+    return Promise.all([api("/me"), api("/earnings"), api("/invite")]).then(function(res){
+      setLoggedInUI(res[0].user);
+      renderConsole(res[1].earnings, res[2].invite);
+    }).catch(function(err){
+      if (err.status === 401){ saveToken(null); setLoggedOutUI(); }
+      showToast("控制台数据同步失败：" + err.message);
+    });
+  }
+  function enterConsole(user){
+    setLoggedInUI(user);
+    closeAuth();
+    goto("console");
+    showToast("已登录，" + ((user && user.nick) || "") + "。已进入控制台。");
+    refreshConsole();
+  }
+  function submitBusy(form, busy){
+    var b = form.querySelector(".auth-submit");
+    if (b) b.disabled = busy;
+  }
+
   $("formLogin").addEventListener("submit", function(e){
     e.preventDefault();
     var email = $("loginEmail").value.trim(), pass = $("loginPass").value;
     if (!validEmail(email)){ authMsg("loginMsg", "请填写注册邮箱。"); return; }
-    if (pass.length < 6){ authMsg("loginMsg", "请输入密码（至少 6 位）。"); return; }
-    enterConsole(email.split("@")[0], email);
+    if (!pass){ authMsg("loginMsg", "请输入密码。"); return; }
+    submitBusy(this, true);
+    api("/login", { email: email, password: pass }).then(function(j){
+      saveToken(j.token); enterConsole(j.user);
+    }).catch(function(err){ authMsg("loginMsg", err.message); })
+    .then(function(){ submitBusy($("formLogin"), false); });
   });
   $("formRegister").addEventListener("submit", function(e){
     e.preventDefault();
     var name = $("regName").value.trim(), email = $("regEmail").value.trim(),
-        pass = $("regPass").value, code = $("regCode").value.trim();
-    if (!name){ authMsg("regMsg", "请填写用户名。"); return; }
+        pass = $("regPass").value, pass2 = $("regPass2").value,
+        code = $("regCode").value.trim(), invite = $("regInvite").value.trim();
+    if (name.length < 2){ authMsg("regMsg", "昵称至少填 2 个字。"); return; }
     if (!validEmail(email)){ authMsg("regMsg", "请填写可正常接收邮件的邮箱。"); return; }
-    if (pass.length < 6){ authMsg("regMsg", "请为 SleepGPU 账号设置独立密码，至少 6 位。"); return; }
-    if (!codeSent.reg){ authMsg("regMsg", "请先完成人机验证并获取邮箱验证码。"); return; }
-    if (!/^\d{4,6}$/.test(code)){ authMsg("regMsg", "请输入邮箱收到的验证码。"); return; }
-    enterConsole(name, email);
+    if (pass.length < 8){ authMsg("regMsg", "请为 SleepGPU 账号设置独立密码，至少 8 位。"); return; }
+    if (pass !== pass2){ authMsg("regMsg", "两次输入的密码不一致，请核对。"); return; }
+    if (!/^\d{6}$/.test(code)){ authMsg("regMsg", "请输入邮箱收到的 6 位验证码。"); return; }
+    if (!$("regTerms").checked){ authMsg("regMsg", "请先勾选同意《用户协议与隐私政策》。"); return; }
+    submitBusy(this, true);
+    api("/register", { nick: name, email: email, region: $("regRegion").value,
+                       password: pass, code: code, invite: invite })
+    .then(function(j){ saveToken(j.token); enterConsole(j.user); })
+    .catch(function(err){ authMsg("regMsg", err.message); })
+    .then(function(){ submitBusy($("formRegister"), false); });
   });
   $("formForgot").addEventListener("submit", function(e){
     e.preventDefault();
-    var email = $("fgEmail").value.trim(), code = $("fgCode").value.trim(), pass = $("fgPass").value;
+    var email = $("fgEmail").value.trim(), code = $("fgCode").value.trim(),
+        pass = $("fgPass").value, pass2 = $("fgPass2").value;
     if (!validEmail(email)){ authMsg("fgMsg", "请填写注册邮箱。"); return; }
-    if (!codeSent.fg){ authMsg("fgMsg", "请先完成人机验证并获取邮箱验证码。"); return; }
-    if (!/^\d{4,6}$/.test(code)){ authMsg("fgMsg", "请输入邮箱收到的验证码。"); return; }
-    if (pass.length < 6){ authMsg("fgMsg", "请设置新密码，至少 6 位。"); return; }
-    showAuth("login");
-    $("loginEmail").value = email;
-    authMsg("loginMsg", "密码已重置，请用新密码登录。", true);
+    if (!/^\d{6}$/.test(code)){ authMsg("fgMsg", "请输入邮箱收到的 6 位验证码。"); return; }
+    if (pass.length < 8){ authMsg("fgMsg", "请设置新密码，至少 8 位。"); return; }
+    if (pass !== pass2){ authMsg("fgMsg", "两次输入的新密码不一致，请核对。"); return; }
+    submitBusy(this, true);
+    api("/reset-password", { email: email, code: code, password: pass })
+    .then(function(j){
+      showAuth("login");
+      $("loginEmail").value = email;
+      authMsg("loginMsg", j.message || "密码已重置，请用新密码登录。", true);
+    }).catch(function(err){ authMsg("fgMsg", err.message); })
+    .then(function(){ submitBusy($("formForgot"), false); });
   });
   $("conAuthBtn").addEventListener("click", function(){
     if (!loggedIn){ openAuth("login", this); return; }
-    loggedIn = false;
-    $("conUserName").textContent = "未登录";
-    $("conUserSub").textContent = "登录后查看收益、余额与兑换";
-    this.textContent = "登录查看控制台";
-    this.classList.remove("btn-ghost"); this.classList.add("btn-primary");
-    this.setAttribute("aria-haspopup", "dialog");
-    $("navAuth").textContent = "登录 / 注册";
-    showToast("已退出登录。");
+    api("/logout", {}).catch(function(){}).then(function(){
+      saveToken(null); setLoggedOutUI(); showToast("已退出登录。");
+    });
   });
+
+  /* 商城兑换：后端暂无兑换提交接口，明确拦截，不伪造提交/扣减 */
+  document.querySelectorAll("[data-redeem]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (!loggedIn){ openAuth("login", btn); return; }
+      showToast("兑换提交接口暂未开放，本次未提交、未扣减余额；开放后将在站内公告。");
+    });
+  });
+
+  /* 邀请链接预填：app.x-mining.ru/?ref=邀请码 */
+  try {
+    var refParam = new URLSearchParams(location.search).get("ref") ||
+                   new URLSearchParams(location.search).get("invite");
+    if (refParam) $("regInvite").value = refParam.slice(0, 32);
+  } catch (e) {}
+
+  /* 已有登录态：恢复 /me + /earnings + /invite 真实数据 */
+  if (authToken) refreshConsole();
+
 
   /* ---------- 首页：数字滚动 + 档位条 + 算力网络动画 ---------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3294,16 +3545,22 @@
   /* 邀请海报（高级版选定版）：1080x1920 底图 + 左上原 logo + 底部白框合成邀请二维码与邀请码 */
   (function(){
     var cv = $("posterCanvas"); if (!cv) return;
-    var CODE = "SLEEP-8K2P", LINK = "https://app.x-mining.ru/?ref=" + CODE;
+    function inviteCode(){ return window.__sgInviteCode || ""; }
+    function inviteLink(){ return "https://app.x-mining.ru/?ref=" + encodeURIComponent(inviteCode()); }
     var bg = new Image(); bg.src = "assets/sleepgpu-poster-premium.jpg";
     var logo = new Image(); logo.src = "assets/sleepgpu-logo-dark.webp";
     function drawQR(x, px, py, size){
+      if (!inviteCode()){
+        x.fillStyle = "#0a1e3c"; x.textAlign = "center";
+        x.font = "700 30px 'Noto Sans SC',sans-serif";
+        x.fillText("登录后生成", px + size/2, py + size/2 + 10); return;
+      }
       if (typeof qrcode === "undefined"){
         x.fillStyle = "#0a1e3c"; x.textAlign = "center";
         x.font = "700 30px 'Noto Sans SC',sans-serif";
         x.fillText("扫码加入", px + size/2, py + size/2 + 10); return;
       }
-      var qr = qrcode(0, "M"); qr.addData(LINK); qr.make();
+      var qr = qrcode(0, "M"); qr.addData(inviteLink()); qr.make();
       var n = qr.getModuleCount(), cell = size / (n + 8), off = cell * 4;
       x.fillStyle = "#0a1e3c";
       for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
@@ -3344,15 +3601,16 @@
       x.font = "500 30px " + F; x.fillStyle = "rgba(185,212,238,.8)";
       x.fillText("邀请码", 312, 1688);
       x.font = "800 52px Inter," + F; x.fillStyle = "#ffffff";
-      x.fillText(CODE, 310, 1756);
+      x.fillText(inviteCode() || "登录后显示", 310, 1756);
     }
     function download(){
+      if (!inviteCode()){ showToast("请先登录，登录后生成带您专属邀请码的海报。"); return; }
       draw();
       cv.toBlob(function(b){
         if (!b) return;
         var a = document.createElement("a");
         a.href = URL.createObjectURL(b);
-        a.download = "SleepGPU-邀请海报-" + CODE + ".png";
+        a.download = "SleepGPU-邀请海报-" + inviteCode() + ".png";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
       }, "image/png");
@@ -3361,6 +3619,8 @@
     var cp = $("consolePoster"); if (cp) cp.addEventListener("click", download);
     var cl = $("copyInviteLink");
     if (cl) cl.addEventListener("click", function(){
+      if (!inviteCode()){ showToast("请先登录，登录后复制您的专属邀请链接。"); return; }
+      var LINK = inviteLink();
       function done(){ showToast("邀请链接已复制：" + LINK); }
       if (navigator.clipboard && navigator.clipboard.writeText)
         navigator.clipboard.writeText(LINK).then(done, function(){ showToast("邀请链接：" + LINK); });
