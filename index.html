@@ -1155,6 +1155,94 @@
   .auth-alt .inline-link:hover{text-decoration:underline;text-underline-offset:3px}
   .auth-alt .inline-link:focus-visible{outline:2px solid rgba(63,227,197,.8);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){.auth-tabs button{transition:none}}
+
+  /* 排布对称优化：测算器 / 分配规则 / 邀请三模块等宽等高对齐 */
+  /* 测算器：每系 4 款等宽一排，不再 3+1 孤行；时长预设三等分；右栏进度条贴底 */
+  .calc-grid{grid-template-columns:1.12fr .88fr;align-items:stretch}
+  .calc-grid>div:first-child{display:flex;flex-direction:column}
+  .gpu-group{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center}
+  .gpu-group .glab{width:auto;padding-top:0}
+  .gpu-group .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .gpu-chip{width:100%;padding:11px 4px;text-align:center;font-size:13.5px}
+  .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .presets .chip{width:100%;text-align:center;padding:10px 6px}
+  .calc-out{display:flex;flex-direction:column}
+  .calc-out .orow{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+  .calc-foot{margin-top:auto;padding-top:24px}
+  .calc-foot .mbar{margin-top:0}
+  /* 分配规则：标题通栏，左三卡等高、右图卡拉满同高，柱图弹性填充 */
+  .earn-head .sub{max-width:54em;margin-bottom:30px}
+  .earn-top{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .earn-top .rule-list{height:100%;grid-template-rows:repeat(3,1fr)}
+  .earn-top .rule{align-items:center}
+  .chart-card{display:flex;flex-direction:column;height:100%}
+  .chart-card .bars{flex:1;height:auto;min-height:210px}
+  /* 邀请：档位卡文案贴底对齐；规则卡与海报卡等高，行距均匀分布、提示贴底 */
+  .invite-block>.sub{max-width:54em}
+  .invite-block .tier{display:flex;flex-direction:column}
+  .invite-block .tier p{margin-top:auto;padding-top:8px}
+  .invite-grid{align-items:stretch;grid-template-columns:1.18fr .82fr}
+  .rule-card{display:flex;flex-direction:column}
+  .rule-rows{display:flex;flex-direction:column;flex:1}
+  .rule-rows>div{flex:1;align-items:center}
+  .poster-box{display:flex;flex-direction:column;align-items:center}
+  .poster-box h3,.poster-box .psub{align-self:stretch}
+  .poster-box canvas{width:min(284px,100%)}
+  .poster-box .btn{width:min(284px,100%)}
+  @media (max-width:960px){
+    .calc-grid{grid-template-columns:1fr}
+    .earn-top{grid-template-columns:1fr}
+    .earn-top .rule-list{grid-template-rows:none}
+    .chart-card .bars{flex:none;height:170px;min-height:0}
+    .invite-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    .gpu-group{grid-template-columns:1fr;gap:7px}
+    .gpu-group .chips{grid-template-columns:1fr 1fr}
+    .presets{grid-template-columns:1fr}
+    .rule-rows>div{align-items:start}
+  }
+
+  /* 对称细化：右栏行距均分填满、引言与双栏同宽、海报收窄与规则卡等高 */
+  .calc-out .orow{flex:1;align-content:center}
+  .calc-foot{margin-top:0}
+  .gpu-group{grid-template-columns:80px 1fr}
+  .gpu-chip,.presets .chip{min-height:44px;white-space:nowrap}
+  .earn-head .sub,.invite-block>.sub{max-width:940px;text-wrap:pretty}
+  .earn-top{grid-template-columns:1.06fr .94fr}
+  .chart-stats .k,.chart-stats .v{white-space:nowrap}
+  .invite-grid{grid-template-columns:1.28fr .72fr}
+  .poster-box canvas{width:min(248px,100%)}
+  .poster-box .btn{width:min(248px,100%)}
+  .grid2>.feat{display:flex;flex-direction:column}
+  .grid2>.feat>p:last-child{margin-top:auto;padding-top:14px}
+  @media (max-width:960px){.invite-grid{grid-template-columns:1fr}.earn-top{grid-template-columns:1fr}}
+  @media (max-width:700px){.chart-stats .k{white-space:normal}}
+
+  /* 原生下拉选项：深底亮字，避免白底白字看不见（含低位型号） */
+  select option,select optgroup{color:#e8f2ff;background:#0d2547}
+
+  /* 下载页 / 公告客服页 */
+  .dl-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+  .dl-card{padding:30px;display:flex;flex-direction:column}
+  .dl-rows{display:grid;gap:0;margin:6px 0 22px}
+  .dl-rows>div{display:grid;grid-template-columns:128px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+  .dl-rows>div:last-child{border-bottom:0}
+  .dl-rows dt{color:var(--muted);font-size:13.5px;font-weight:700}
+  .dl-rows dd{margin:0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+  .dl-rows dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;line-height:1.7}
+  .dl-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+  .notice-list{display:grid;gap:14px}
+  .notice-item{padding:24px 26px}
+  .notice-item h3{margin:0 0 8px;font-size:17px;font-weight:800}
+  .notice-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+  .notice-item p b{color:var(--text)}
+  .support-strip{margin-top:16px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .support-strip h3{margin:0 0 6px;font-size:17px;font-weight:800}
+  .support-strip p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+  .support-strip .acts{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+  @media (max-width:960px){.dl-grid{grid-template-columns:1fr}}
+  @media (max-width:700px){.dl-rows>div{grid-template-columns:1fr;gap:4px}.dl-card{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -1186,7 +1274,7 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         控制台
       </button>
-      <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
         下载客户端
       </a>
@@ -1210,7 +1298,7 @@
         <h1>闲置时段，<br />显卡<span class="hl">承接任务</span>。</h1>
         <p class="lede">SleepGPU 将分散的闲置显卡聚合为算力网络，<b>逐卡分配任务出租</b>：<br class="lb">客户任务进入<b>高优先级队列</b>优先执行；<b>无客户任务时由自研队列补充执行</b>，提高节点利用率。出租范围仅限闲置时段，<b>本地使用始终优先</b>。</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
             免费下载·检测设备
           </a>
@@ -1463,7 +1551,7 @@
           <h2>将闲置显卡接入任务分配网络</h2>
           <p><span class="nb">RTX 5090 夜间运行 8 小时</span>，基准任务量下参考分配约 <b class="nb">921.6 万 Token</b>。<br class="lb">需要本地使用时，可随时暂停出租。</p>
         </div>
-        <a class="btn" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
+        <a class="btn" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
       </div>
     </div>
   </section>
@@ -1477,7 +1565,7 @@
       <h1>每日任务总量，<br />按占比分配至<span class="hl">各节点</span>。</h1>
       <p class="lede">任务量由平台每日分发：<b>客户任务优先，无客户任务时由自研队列补充</b>。<br class="lb">入账额度 = 当日任务总量 × 算力占比（权重 × 有效时长 ÷ 全网同口径之和）。<br class="lb">可先选择显卡型号进行测算，再查看规则与兑换说明；<b>兑换价固定，已累计不变</b>。</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
           免费下载·检测设备
         </a>
@@ -1523,8 +1611,10 @@
             <div class="orow"><span>每天参考分配</span><b id="outDay"></b></div>
             <div class="orow"><span>累计达到 50 元京东卡兑换额度（4,500 万 Token）</span><b class="hl" id="outDays"></b></div>
             <div class="orow"><span>每月约可兑换</span><b id="outGross"></b></div>
-            <div class="mbar" aria-hidden="true"><i id="monthBar" style="width:10%"></i></div>
-            <div class="bar-cap" id="barCap"></div>
+            <div class="calc-foot">
+              <div class="mbar" aria-hidden="true"><i id="monthBar" style="width:10%"></i></div>
+              <div class="bar-cap" id="barCap"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1562,10 +1652,11 @@
 
   <section class="band" style="padding-top:56px">
     <div class="wrap">
+      <div class="earn-head">
+        <h2>分配规则：任务总量的分配方式</h2>
+        <p class="sub">聚合算力优先承接客户任务，无客户任务时由自研大模型推理训练队列补充执行。<b>Token 额度</b>按算力占比从当日任务总量中分配，每日计入可兑换余额；分配量随当日任务总量浮动，不承诺固定数值；<b>兑换价固定</b>，已到账额度不贬值。</p>
+      </div>
       <div class="earn-top">
-        <div>
-          <h2>分配规则：任务总量的分配方式</h2>
-          <p class="sub" style="margin-bottom:26px">聚合算力优先承接客户任务，无客户任务时由自研大模型推理训练队列补充执行。<br class="lb"><b>Token 额度</b>按算力占比从当日任务总量中分配，<br class="lb">每日计入可兑换余额；<br class="lb">分配量随当日任务总量浮动，不承诺固定数值；<b>兑换价固定</b>，已到账额度不贬值。</p>
           <div class="rule-list">
             <div class="card rule">
               <div class="ic amber"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.5 8.5 12l3.5 3L20.5 6.5"/><path d="M15 6.5h5.5V12"/></svg></div>
@@ -1589,7 +1680,6 @@
               </div>
             </div>
           </div>
-        </div>
         <div class="card chart-card" aria-label="一周分配示例">
           <div class="chart-head">
             <span class="ct"><span class="nb">一周分配示例</span> · <span class="nb">RTX 5090（约 320 tok/s）</span></span>
@@ -1645,7 +1735,7 @@
           <div class="how">兑换时填写收款地址</div>
         </div>
       </div>
-      <div class="note" style="margin-top:16px"><b>兑换规则：</b>提交后经人工审核，<b>1–3 个工作日内</b>发放；<br class="lb">审核未通过时说明原因并退回额度，可联系客服申诉。<br class="lb">兑换价固定，如需调整提前公告，<b>已累计额度按旧价兑换</b>、不清零、不过期。</div>
+      <div class="note" style="margin-top:16px"><b>兑换规则：</b>提交后经人工审核，<b>1–3 个工作日内</b>发放；<br class="lb">审核未通过时说明原因并退回额度，可通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>申诉。<br class="lb">兑换价固定，如需调整提前公告，<b>已累计额度按旧价兑换</b>、不清零、不过期。</div>
       <div class="grid2" style="margin-top:16px">
         <div class="card feat">
           <div class="ic teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
@@ -1661,7 +1751,7 @@
       </div>
       <div class="invite-block" id="invite">
         <h2>与朋友一起，<span class="hl">让闲置显卡工作</span></h2>
-        <p class="sub">通过您的专属邀请码或邀请海报，邀请朋友加入 SleepGPU。<br class="lb">好友开始运行后，您将持续获得相当于其所获 Token <b>1%–5%</b> 的推荐奖励；<br class="lb">奖励由平台另行发放，<b>不从好友的收益中扣除</b>，<br class="lb">并自动计入您的可兑换余额，可在商城按公示价格兑换。</p>
+        <p class="sub">通过您的专属邀请码或邀请海报，邀请朋友加入 SleepGPU。好友开始运行后，您将持续获得相当于其所获 Token <b>1%–5%</b> 的推荐奖励；奖励由平台另行发放，<b>不从好友的收益中扣除</b>，并自动计入您的可兑换余额，可在商城按公示价格兑换。</p>
         <div class="grid4" aria-label="推荐奖励比例">
           <div class="card tier"><span class="rate">1%</span><h3>所有用户</h3><p>注册即可参与，无需申请；<br class="lb">好友获得 Token 时按 1% 发放奖励。</p></div>
           <div class="card tier"><span class="rate">2%</span><h3>10 位有效邀请</h3><p>累计达到 10 位后，<br class="lb">奖励比例提升至 2%。</p></div>
@@ -1693,7 +1783,7 @@
           <h2>开始使用 SleepGPU</h2>
           <p>下载客户端、登录并启动出租；<br class="lb">基准任务量下夜间运行 8 小时，RTX 5090 参考分配约 <b class="nb">921.6 万 Token</b>。</p>
         </div>
-        <a class="btn" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
+        <a class="btn" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
       </div>
     </div>
   </section>
@@ -1763,7 +1853,7 @@
           <div class="limit"><b>限定：</b>完成时间随在线节点浮动，弹性档不承诺截止时限。</div></div>
         <div class="card term"><div class="tt"><h3>量化 + KV Cache<small>Quantization</small></h3><span class="use">实际应用</span></div>
           <p>7B / 14B / 32B 均为<b>量化版</b>，可部署于消费级显存；剩余显存用于 <b>KV Cache</b>，决定上下文与并发能力。</p>
-          <div class="limit"><b>限定：</b>量化精度与上下文上限以接入文档标注为准，质量与全精度不完全等同，上线前应以样本进行评估。</div></div>
+          <div class="limit"><b>限定：</b>量化精度与上下文上限以<button type="button" class="inline-link" data-goto-anchor="biz-access">接入说明</button>标注为准，质量与全精度不完全等同，上线前应以样本进行评估。</div></div>
         <div class="card term"><div class="tt"><h3>有效吞吐<small>Effective Throughput</small></h3><span class="use">结算口径</span></div>
           <p>仅统计<b>成功完成并校验通过</b>的输出；重试、被抢占产生的无效计算不计入吞吐与产出。</p>
           <div class="limit"><b>限定：</b>本站 tok/s 为批处理多路并发合计约数，<b>不是单路速度</b>，随上下文与并发变化。</div></div>
@@ -1779,7 +1869,7 @@
         <div class="biz-row main"><div class="b1">批量 / 离线 · 弹性档<span class="biz-tag">主要产品</span><small>离线推理 · 数据生成 · 可中断微调 / 蒸馏</small></div><div class="b2">1.05 元/卡时起<small>按秒计费</small></div><div class="b3"><span class="nb">3070 级 <b>1.05 元/卡时</b></span>、<span class="nb">4070 SUPER 级 <b>1.70 元/卡时</b></span>、<span class="nb">5080 级 <b>2.05 元/卡时</b></span>、<span class="nb">4090 级 <b>2.30 元/卡时</b></span>、<span class="nb">5090 级 <b>4.35 元/卡时</b></span>。<br class="lb">节点经质量评分筛选并剔除异常节点，中断后从检查点重新分配并恢复执行；<br class="lb">保障档预约预留池，在此基础上上浮，预约确认。</div></div>
         <div class="biz-row sub-row"><div class="b1">推理 API · 7B 档<span class="biz-tag plain">非主要产品</span></div><div class="b2">入 0.58 / 出 2.30 元</div><div class="b3">每<b>百万 token</b>，输入 / 输出分别计价，OpenAI 接口格式兼容，按实际用量结算。</div></div>
         <div class="biz-row sub-row"><div class="b1">推理 API · 14B 档</div><div class="b2">入 1.15 / 出 4.60 元</div><div class="b3">每<b>百万 token</b>，输入 / 输出分别计价。</div></div>
-        <div class="biz-row sub-row"><div class="b1">推理 API · 32B 档</div><div class="b2">入 1.15 / 出 4.60 元</div><div class="b3">每<b>百万 token</b>，输入 / 输出分别计价；<br class="lb">32B 量化版部署于 24–32GB 节点及 48GB 以上专用卡，与 14B 档同价。</div></div>
+        <div class="biz-row sub-row"><div class="b1">推理 API · 32B 档</div><div class="b2">入 2.30 / 出 9.20 元</div><div class="b3">每<b>百万 token</b>，输入 / 输出分别计价；<br class="lb">32B 量化版部署于 24–32GB 节点及 48GB 以上专用卡，单节点显存与算力占用约为 14B 档两倍，价格相应上浮。</div></div>
       </div>
       <div class="note">预付充值、按量扣费；<br class="lb">月结仅适用于签约客户。<br class="lb">发票与合同在签约环节确认。<br class="lb">定价依据节点质量与保障投入，包括质量评分筛选、异常节点剔除、任务中断自动重试；<br class="lb-d">保障档预留池与离线迁移均计入成本，具体以签约时报价为准。</div>
     </div>
@@ -1788,7 +1878,7 @@
   <section>
     <div class="wrap">
       <h2>显存档位与对应模型</h2>
-      <p class="sub">自研模型量化版三档，吞吐为<b>单节点批处理多路并发合计有效吞吐</b>约数（仅统计校验通过部分）；<br class="lb">显存构成 = 量化权重 + KV Cache + 运行时开销；上下文越长、并发越高，KV Cache 占用越大。<br class="lb">量化精度与上下文上限以接入文档标注为准，内测期间以实测值为准。</p>
+      <p class="sub">自研模型量化版三档，吞吐为<b>单节点批处理多路并发合计有效吞吐</b>约数（仅统计校验通过部分）；<br class="lb">显存构成 = 量化权重 + KV Cache + 运行时开销；上下文越长、并发越高，KV Cache 占用越大。<br class="lb">量化精度与上下文上限以<button type="button" class="inline-link" data-goto-anchor="biz-access">接入说明</button>标注为准，内测期间以实测值为准。</p>
       <div class="card biz-table">
         <div class="biz-row">
           <div class="b1">8GB 显存档<small>量化后约占 4.5GB</small></div>
@@ -1803,7 +1893,7 @@
         <div class="biz-row">
           <div class="b1">24–32GB 显存档<small>量化后约占 19.5GB · 5090 推荐型号</small></div>
           <div class="b2">32B 量化版</div>
-          <div class="b3"><span class="nb">RTX 5090 约 <b>320 tok/s</b></span>、<span class="nb">4090 约 <b>248 tok/s</b></span>、<span class="nb">3090 约 <b>165 tok/s</b></span>（批处理合计）；<br class="lb">5090 为消费级档位中批处理合计吞吐最高者，32GB 显存余量可支持更大批量或更长上下文（二者需权衡），上下文上限以接入文档为准。</div>
+          <div class="b3"><span class="nb">RTX 5090 约 <b>320 tok/s</b></span>、<span class="nb">4090 约 <b>248 tok/s</b></span>、<span class="nb">3090 约 <b>165 tok/s</b></span>（批处理合计）；<br class="lb">5090 为消费级档位中批处理合计吞吐最高者，32GB 显存余量可支持更大批量或更长上下文（二者需权衡），上下文上限以<button type="button" class="inline-link" data-goto-anchor="biz-access">接入说明</button>为准。</div>
         </div>
         <div class="biz-row">
           <div class="b1">48GB 及以上专用卡<small>量化后约占 19.5GB · 同档 32B</small></div>
@@ -1839,7 +1929,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="biz-access">
     <div class="wrap">
       <h2>接入方式</h2>
       <p class="sub">通过商务对接统一接入，无需逐台协商节点。</p>
@@ -1873,7 +1963,7 @@
       <div style="height:48px"></div>
       <div id="biz-contact" class="card calc" style="margin-bottom:64px">
         <h2 style="font-size:clamp(24px,3vw,32px)">商务对接</h2>
-        <p class="sub" style="margin-bottom:24px">填写后生成预约单文本，可复制发送至客服（客服邮箱待公布，内测期间以站内公告为准）。<br class="lb">工作日 1 天内响应。</p>
+        <p class="sub" style="margin-bottom:24px">填写后生成预约单文本，复制后通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>发送。<br class="lb">工作日 1 天内响应。</p>
         <form id="bizForm" class="form-grid">
           <div><label for="bfCompany">公司 / 团队</label><input id="bfCompany" required placeholder="例如：某某科技" /></div>
           <div><label for="bfContact">联系人及联系方式</label><input id="bfContact" required placeholder="姓名 + 手机 / 邮箱 / 微信" /></div>
@@ -1908,6 +1998,10 @@
 
   <section style="padding-top:40px">
     <div class="wrap">
+      <div class="grid2" style="margin-bottom:16px">
+        <div class="card feat"><h3>站内公告</h3><p>版本更新、兑换价与规则变更均在站内公告发布，公告前已累计额度按旧价兑换。</p><p><button type="button" class="inline-link" data-goto="notice">查看公告与客服入口 →</button></p></div>
+        <div class="card feat"><h3>客户端下载</h3><p>当前版本 v1.12-test（Windows 64 位），文件名、大小与 SHA-256 哈希在下载页标注。</p><p><button type="button" class="inline-link" data-goto="download">前往下载页核对哈希 →</button></p></div>
+      </div>
       <div class="card faq-search">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input type="search" id="faqSearch" placeholder="搜索问题，例如：兑换、暂停、显存、邀请" aria-label="搜索常见问题" />
@@ -1917,7 +2011,7 @@
 
         <details class="card faq" open>
           <summary>如何开始使用？是否需要手动设置？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-          <div class="ans">下载客户端（Windows 64 位，版本号与文件哈希在下载页标注，安装前可核对来源），使用注册邮箱登录账号。<br class="lb">客户端<b>自动识别显卡型号与显存</b>、按显存匹配自研模型档位并接入算力聚合网络，无需手动选档。<br class="lb">客户任务进入高优先级队列并抢占自研队列，无客户任务时由自研队列补充执行；被抢占任务的进度可从检查点恢复执行；<br class="lb">每日任务量由平台分发，<br class="lb">启动出租后按算力占比参与分配；<br class="lb">需要本地使用时可随时暂停出租。</div>
+          <div class="ans">从<button type="button" class="inline-link" data-goto="download">下载页</button>下载客户端（Windows 64 位，当前版本 v1.12-test，文件名、大小与 SHA-256 哈希均在下载页标注，安装前可核对来源），使用注册邮箱登录账号。<br class="lb">客户端<b>自动识别显卡型号与显存</b>、按显存匹配自研模型档位并接入算力聚合网络，无需手动选档。<br class="lb">客户任务进入高优先级队列并抢占自研队列，无客户任务时由自研队列补充执行；被抢占任务的进度可从检查点恢复执行；<br class="lb">每日任务量由平台分发，<br class="lb">启动出租后按算力占比参与分配；<br class="lb">需要本地使用时可随时暂停出租。</div>
         </details>
 
         <details class="card faq">
@@ -1944,7 +2038,7 @@
 
         <details class="card faq">
           <summary>Token 兑换项目与兑换价<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-          <div class="ans">兑换价固定，统一在<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页兑换规则</button>公示，不随每日任务总量浮动，不另行扣减。<br class="lb">商城四档：<br class="lb"><b>50 元京东卡 / 天猫卡 / 话费</b>，各 4,500 万 Token；<br class="lb"><b>10 USDT</b>（PLASMA 网络），6,300 万 Token，兑换时需填写收款地址。<br class="lb">提交后人工审核，<b>1–3 个工作日内</b>发放；<br class="lb">审核未通过时说明原因并退回额度，可联系客服申诉。<br class="lb">Token 额度仅可在兑换商城使用，已累计额度不清零。</div>
+          <div class="ans">兑换价固定，统一在<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页兑换规则</button>公示，不随每日任务总量浮动，不另行扣减。<br class="lb">商城四档：<br class="lb"><b>50 元京东卡 / 天猫卡 / 话费</b>，各 4,500 万 Token；<br class="lb"><b>10 USDT</b>（PLASMA 网络），6,300 万 Token，兑换时需填写收款地址。<br class="lb">提交后人工审核，<b>1–3 个工作日内</b>发放；<br class="lb">审核未通过时说明原因并退回额度，可通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>申诉。<br class="lb">Token 额度仅可在兑换商城使用，已累计额度不清零。</div>
         </details>
 
         <details class="card faq">
@@ -1980,7 +2074,7 @@
         </details>
         <details class="card faq">
           <summary>兑换价是否固定？任务量减少时已累计额度是否贬值？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-          <div class="ans">兑换价<b>固定</b>，不随每日任务总量浮动，统一详见<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页</button>。<br class="lb">如需调整，<b>提前在站内公告</b>；<br class="lb"><b>公告前已累计的额度按旧价兑换</b>，不追溯贬值。<br class="lb">已累计额度不清零、不设过期作废；<br class="lb">停止兑换或规则重大变更同样提前公告并提供兑换窗口。</div>
+          <div class="ans">兑换价<b>固定</b>，不随每日任务总量浮动，统一详见<button type="button" class="inline-link" data-goto="earn">「分配与兑换」页</button>。<br class="lb">如需调整，<b>提前在<button type="button" class="inline-link" data-goto="notice">站内公告</button>发布</b>；<br class="lb"><b>公告前已累计的额度按旧价兑换</b>，不追溯贬值。<br class="lb">已累计额度不清零、不设过期作废；<br class="lb">停止兑换或规则重大变更同样提前公告并提供兑换窗口。</div>
         </details>
 
         <details class="card faq">
@@ -1995,7 +2089,7 @@
 
         <details class="card faq">
           <summary>杀毒软件拦截与卸载残留<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-          <div class="ans">应仅从官网下载页获取客户端，并核对版本号与文件哈希；<br class="lb">被杀毒软件拦截时，应先核对来源与哈希再决定是否放行，<br class="lb">不得放行来源不明的安装包。<br class="lb">通过系统卸载入口卸载，任务加密缓存随卸载清除；<br class="lb">如存在残留目录，删除客户端安装目录，不影响本地数据。</div>
+          <div class="ans">应仅从官网<button type="button" class="inline-link" data-goto="download">下载页</button>获取客户端，并核对版本号与文件哈希；<br class="lb">被杀毒软件拦截时，应先核对来源与哈希再决定是否放行，<br class="lb">不得放行来源不明的安装包。<br class="lb">通过系统卸载入口卸载，任务加密缓存随卸载清除；<br class="lb">如存在残留目录，删除客户端安装目录，不影响本地数据。</div>
         </details>
       </div>
       <div class="card faq-empty" id="faqEmpty">未找到匹配问题。<br class="lb">请更换关键词搜索，或在客户端查看设备状态、在官网控制台查看余额与兑换。</div>
@@ -2006,7 +2100,7 @@
           <h2>开始使用 SleepGPU</h2>
           <p>下载客户端、登录并启动出租；<br class="lb">基准任务量下夜间运行 8 小时，RTX 5090 参考分配约 <b class="nb">921.6 万 Token</b>。<br class="lb">需要本地使用时，可随时暂停出租。</p>
         </div>
-        <a class="btn" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
+        <a class="btn" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
       </div>
     </div>
   </section>
@@ -2034,7 +2128,7 @@
             <p>手动暂停 / 恢复出租、服务时段（时段外自动暂停）、开机自启、关闭窗口后的运行方式，<br class="lb">以及温度/功耗/风扇与实时状态，均在客户端内查看和调整；<br class="lb">官网控制台不提供显卡控制开关。</p>
           </div>
         </div>
-        <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
+        <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">免费下载·检测设备</a>
       </div>
 
       <div class="con-tabs" role="group" aria-label="控制台分页">
@@ -2046,11 +2140,11 @@
       <div class="con-panel active" id="cpanel-overview">
         <div class="con-grid">
           <div class="card balance">
-            <div class="bk">可兑换余额</div>
+            <div class="bk">可兑换余额（示例）</div>
             <div class="bv">3,286 万 <small>Token</small></div>
             <div class="brow">
-              <span>今日分发任务量 <b>9.22 亿 Token</b></span>
-              <span>我的算力占比 <b>1.00%</b></span>
+              <span>今日分发任务量 <b>115.2 亿 Token</b></span>
+              <span>我的算力占比 <b>约 0.08%</b></span>
               <span>今日预计分配 <b>+921.6 万</b></span>
             </div>
             <div class="mbar" aria-hidden="true"><i style="width:73%"></i></div>
@@ -2071,8 +2165,18 @@
             <div class="bar-cap">周一至周日分别约 921.6 / 1,036.8 / 806.4 / 1,152.0 / 921.6 / 1,843.2 / 1,382.4 万 Token，<br class="lb">随有效运行时长与当日任务总量变化。</div>
           </div>
         </div>
+        <div class="card support-strip">
+          <div>
+            <h3>客服与公告</h3>
+            <p>账号、余额与兑换问题通过控制台客服入口联系；<br class="lb">版本更新与规则变更见站内公告。</p>
+          </div>
+          <div class="acts">
+            <button type="button" class="btn btn-primary" data-goto="notice">联系客服 / 查看公告</button>
+            <button type="button" class="btn btn-ghost" data-goto="download">下载页（版本与哈希）</button>
+          </div>
+        </div>
         <div class="con-stats">
-          <div class="card hstat"><div class="v">921.6 万 <small>Token</small></div><div class="k">今日预计分配<br class="lb">（当日任务总量 × 算力占比 1.00%）</div></div>
+          <div class="card hstat"><div class="v">921.6 万 <small>Token</small></div><div class="k">今日预计分配（示例）<br class="lb">（当日任务总量 115.2 亿 × 算力占比约 0.08%，<br class="lb">与在线约 1,300 台量级一致）</div></div>
           <div class="card hstat"><div class="v">8,064 万 <small>Token</small></div><div class="k">本周分配量（基准任务量示例），<br class="lb">日均约 1,152 万 Token</div></div>
           <div class="card hstat"><div class="v">8 <small>小时</small></div><div class="k">今日有效运行时长（夜间运行），<br class="lb">暂停与本地使用不计入</div></div>
           <div class="card hstat"><div class="v">1,214 万 <small>Token</small></div><div class="k">距 50 元京东卡（4,500 万 Token）尚需额度，<br class="lb">已累计 73%</div></div>
@@ -2106,6 +2210,80 @@
       </div>
 
       <div class="toast" id="conToast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============ 下载页 ============ -->
+<div class="page" id="page-download">
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>客户端下载 · Windows 64 位</span>
+      <h2 class="page-title">下载 SleepGPU 客户端</h2>
+      <p class="sub">当前为<b>测试版 v1.12-test</b>。下载后请先核对文件名、文件大小与 SHA-256 哈希，<br class="lb">与下方标注一致再运行；不一致时不要运行，重新从本页下载。</p>
+      <div class="dl-grid">
+        <div class="card dl-card">
+          <h3 style="margin:0 0 6px;font-size:18px;font-weight:900">当前版本</h3>
+          <dl class="dl-rows">
+            <div><dt>版本号</dt><dd>v1.12-test（测试版）</dd></div>
+            <div><dt>文件名</dt><dd class="mono">SleepGPU-v1.12-test-rebuild-full.zip</dd></div>
+            <div><dt>文件大小</dt><dd>3,754,384 字节（约 3.58 MiB）</dd></div>
+            <div><dt>系统要求</dt><dd>Windows 64 位</dd></div>
+            <div><dt>SHA-256</dt><dd class="mono" id="dlHash">a409e5c5e9d39592f3fb9a66f0fc19153ac9e7bb766cbcb411490545aee2a3aa</dd></div>
+          </dl>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-rebuild-full.zip" target="_blank" rel="noopener">从 GitHub 下载客户端</a>
+            <button type="button" class="btn btn-ghost" id="copyHash">复制 SHA-256</button>
+          </div>
+          <div class="toast" id="dlToast" role="status" aria-live="polite"></div>
+        </div>
+        <div class="card dl-card">
+          <h3 style="margin:0 0 6px;font-size:18px;font-weight:900">安装前核对哈希</h3>
+          <dl class="dl-rows">
+            <div><dt>第一步</dt><dd>下载完成后，在文件所在文件夹打开 PowerShell。</dd></div>
+            <div><dt>第二步</dt><dd class="mono">Get-FileHash .\SleepGPU-v1.12-test-rebuild-full.zip -Algorithm SHA256</dd></div>
+            <div><dt>第三步</dt><dd>输出的 Hash 与本页 SHA-256 逐字一致（不区分大小写）再解压运行；不一致时删除该文件，重新从本页下载。</dd></div>
+            <div><dt>杀毒拦截</dt><dd>被杀毒软件拦截时，先核对来源与哈希再决定是否放行，不要放行来源不明的安装包。</dd></div>
+          </dl>
+          <p style="margin:auto 0 0;color:var(--muted);font-size:13.5px;line-height:1.8">版本更新与规则变更在<button type="button" class="inline-link" data-goto="notice">站内公告</button>发布；遇到问题可通过公告页的客服入口联系。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 站内公告与客服 ============ -->
+<div class="page" id="page-notice">
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>站内公告 · 客服入口</span>
+      <h2 class="page-title">公告与客服</h2>
+      <p class="sub">版本更新、兑换价与规则变更均在本页公告；<br class="lb">客服联系统一走下方入口，不通过私人账号处理账号与兑换问题。</p>
+      <div class="notice-list">
+        <div class="card notice-item">
+          <h3>客户端测试版 v1.12-test 已发布</h3>
+          <p>当前下载版本为 <b>v1.12-test</b>（Windows 64 位），文件名、大小与 SHA-256 哈希见<button type="button" class="inline-link" data-goto="download">下载页</button>，安装前请核对哈希。</p>
+        </div>
+        <div class="card notice-item">
+          <h3>兑换价与规则变更的公告口径</h3>
+          <p>兑换价固定；如需调整，将<b>提前在本页公告</b>，公告前已累计的额度按旧价兑换，不清零、不过期。推荐奖励比例、任务分配与结算规则的变更同样提前公告后生效。</p>
+        </div>
+        <div class="card notice-item">
+          <h3>内测期间的联系渠道</h3>
+          <p>节点用户的账号、余额与兑换问题，登录后通过<b>控制台内客服入口</b>联系；业务方合作通过<b>商务对接预约单</b>提交，工作日 1 天内响应。</p>
+        </div>
+      </div>
+      <div class="card support-strip" id="support">
+        <div>
+          <h3>联系客服</h3>
+          <p>账号与兑换问题：进入控制台，使用控制台内客服入口。<br class="lb">业务合作：填写商务对接预约单后复制文本，经客服入口发送。</p>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn btn-primary" data-goto="console">进入控制台联系客服</button>
+          <button type="button" class="btn btn-ghost" data-goto-page-anchor="business:biz-contact">业务方预约对接</button>
+        </div>
       </div>
     </div>
   </section>
@@ -2146,7 +2324,7 @@
         <p><b>显卡仅在执行任务时满载运行，无任务时不执行推理负载、功耗回落至待机水平</b>（设备本身待机功耗由用户承担）。<br class="lb">出租由用户在客户端<b>手动暂停 / 恢复</b>；可设置<b>服务时段</b>（时段外自动暂停）、<b>开机自启</b>与<b>关闭窗口后的运行方式</b>（后台继续 / 暂停出租）。<br class="lb">客户端内可实时查看温度、功耗与风扇转速。<br class="lb">官网控制台仅显示收益、余额、兑换与邀请，不提供显卡控制开关。<br class="lb">高负载运行会产生热量与风扇噪音，并可能加速硬件损耗，<br class="lb">参与前应评估散热与用电条件，可随时暂停出租。</p>
 
         <h3>五、加密隔离与数据安全</h3>
-        <p>客户端采用加密隔离：<br class="lb"><b>任务加密存储、按需解密、隔离运行，完成后清除；<br class="lb">不读取、不留存本地数据</b>。<br class="lb">用户不得对客户端进行逆向、篡改、绕过隔离或提取任务资源；<br class="lb">发现安全问题应通过站内公告的联系方式告知平台，<br class="lb">不得自行利用或公开扩散。</p>
+        <p>客户端采用加密隔离：<br class="lb"><b>任务加密存储、按需解密、隔离运行，完成后清除；<br class="lb">不读取、不留存本地数据</b>。<br class="lb">用户不得对客户端进行逆向、篡改、绕过隔离或提取任务资源；<br class="lb">发现安全问题应通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>告知平台，<br class="lb">不得自行利用或公开扩散。</p>
 
         <h3>六、禁止行为</h3>
         <ul>
@@ -2172,7 +2350,7 @@
 
         <h3>十、隐私政策</h3>
         <p>为提供服务，平台仅收集必要信息：<br class="lb"><b>账号信息</b>（注册邮箱等）、<b>设备信息</b>（显卡型号、显存、温度、功耗与运行状态）、<b>运行记录</b>（有效运行时长、产出与兑换记录）、<b>网络日志</b>（IP 地址、登录与操作日志）及用户主动填写的兑换信息（如收款地址）。<br class="lb">这些信息仅用于任务分配与结算、兑换发放、账号安全、故障排查与规则执行，<b>不出售、不用于与本服务无关的营销</b>；<br class="lb">除法律法规要求或经用户同意外，不向第三方提供。</p>
-        <p>平台采取加密传输、访问控制等措施保护上述信息，<br class="lb">并在实现目的所必需的期限内保存；<br class="lb">账号注销后依法删除或匿名化。<br class="lb">用户有权查询、更正账号信息，申请注销账号或删除相关数据，可通过站内公告的联系方式提出，平台核实身份后处理。</p>
+        <p>平台采取加密传输、访问控制等措施保护上述信息，<br class="lb">并在实现目的所必需的期限内保存；<br class="lb">账号注销后依法删除或匿名化。<br class="lb">用户有权查询、更正账号信息，申请注销账号或删除相关数据，可通过<button type="button" class="inline-link" data-goto="notice">站内公告页的客服入口</button>提出，平台核实身份后处理。</p>
 
         <h3>十一、争议处理与其他</h3>
         <p>因本协议或本服务产生的争议，双方应先协商解决；<br class="lb">协商不成的，依法向有管辖权的人民法院提起诉讼。<br class="lb">本协议某一条款被认定无效的，不影响其他条款效力。<br class="lb">平台在官网、客户端与控制台公示的规则（收益、兑换、推荐奖励等）为本协议组成部分；与本协议不一致时，以更新日期较新者为准，并按第八条提前公告。</p>
@@ -2288,13 +2466,14 @@
           <button type="button" data-goto="earn">分配与兑换</button>
           <button type="button" data-goto="business">面向业务方</button>
           <button type="button" data-goto="help">帮助中心</button>
+          <button type="button" data-goto="notice">公告与客服</button>
           <button type="button" data-goto="agreement">用户协议与隐私政策</button>
         </div>
       </div>
       <div>
         <h4>开始使用</h4>
         <div class="flinks">
-          <a href="https://github.com/pandyabtc-source/sleepgpu-client/releases/download/v1.12-test/SleepGPU-v1.12-test-client-only.zip" target="_blank" rel="noopener">免费下载·检测设备（Windows 64 位）</a>
+          <button type="button" data-goto="download">下载客户端（版本与哈希）</button>
           <button type="button" data-goto="console">控制台</button>
         </div>
       </div>
@@ -2311,13 +2490,15 @@
   "use strict";
 
   /* ---------- 分页路由 ---------- */
-  var PAGES = ["home","earn","business","help","console","agreement"];
+  var PAGES = ["home","earn","business","help","console","download","notice","agreement"];
   var TITLES = {
     home: "SleepGPU — 闲置显卡算力聚合出租",
     earn: "分配与兑换 — SleepGPU",
     business: "面向业务方 — SleepGPU",
     help: "帮助中心 — SleepGPU",
     console: "控制台 — SleepGPU",
+    download: "下载客户端 — SleepGPU",
+    notice: "公告与客服 — SleepGPU",
     agreement: "用户协议与隐私政策 — SleepGPU"
   };
   var current = "home";
@@ -2429,7 +2610,7 @@
     .sort(function(a, b){ return b.m.tps - a.m.tps; })
     .forEach(function(x){
       var o = document.createElement("option");
-      o.value = x.i; o.textContent = x.m.full + " · 约 " + x.m.tps + " tok/s";
+      o.value = x.i; o.textContent = x.m.full + " · 约 " + x.m.tps + " tok/s"; o.label = o.textContent;
       gpuSelect.appendChild(o);
     });
   gpuSelect.addEventListener("change", function(){ cur = +gpuSelect.value; render(); });
@@ -3059,6 +3240,27 @@
       requestAnimationFrame(loop);
     })(0);
   })();
+  document.querySelectorAll("[data-goto-page-anchor]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var parts = el.dataset.gotoPageAnchor.split(":");
+      goto(parts[0]);
+      setTimeout(function(){
+        var t = document.getElementById(parts[1]);
+        if (t) t.scrollIntoView({behavior:"smooth", block:"start"});
+      }, 60);
+    });
+  });
+  var copyHashBtn = $("copyHash");
+  if (copyHashBtn){
+    copyHashBtn.addEventListener("click", function(){
+      var h = $("dlHash").textContent.trim(), toast = $("dlToast");
+      function done(msg){ toast.textContent = msg; toast.classList.add("show"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(h).then(function(){ done("SHA-256 已复制，可与本地计算结果比对。"); },
+          function(){ done("复制失败，请手动选中上方哈希文本复制。"); });
+      } else done("请手动选中上方哈希文本复制。");
+    });
+  }
   document.querySelectorAll("[data-goto-anchor]").forEach(function(el){
     el.addEventListener("click", function(){
       var t = document.getElementById(el.dataset.gotoAnchor);
@@ -3078,7 +3280,7 @@
         "期望上线时间：" + ($("bfWhen").value.trim() || "未填") + "\n" +
         "补充说明：" + ($("bfNote").value.trim() || "无");
       var out = $("bfOut");
-      out.textContent = txt + "\n\n可复制上方文本发送至客服，工作日 1 天内响应。";
+      out.textContent = txt + "\n\n复制上方文本后，通过站内公告页的客服入口发送，工作日 1 天内响应。";
       out.classList.add("show");
       var cp = $("bfCopy"); cp.hidden = false;
       cp.onclick = function(){
