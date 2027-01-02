@@ -1254,46 +1254,34 @@
   @media (max-width:960px){.dl-grid{grid-template-columns:1fr}}
   @media (max-width:700px){.dl-rows>div{grid-template-columns:1fr;gap:4px}.dl-card{padding:24px 20px}.support-strip .acts{flex:1 1 100%}.support-strip .acts .btn{flex:1 1 100%;justify-content:center}}
 
-  /* ============ 透明与安全中心（v1.14-2 移植，适配官网变量） ============ */
+  /* ============ 透明与安全中心（与下载/公告页对齐：eyebrow + page-title + sub + feat 卡片） ============ */
   .nav-links button{padding:10px 12px}
-  #page-trust .trust-head{display:flex;align-items:flex-end;gap:16px;margin:0 0 12px}
-  #page-trust .trust-head h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.25;font-weight:900}
-  #page-trust .trust-head p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
-  #page-trust .trust-lang{margin-left:auto;padding:8px 18px;border-radius:12px;font-size:13.5px;flex:none}
-  #page-trust .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  #page-trust .trust-card{padding:14px 18px;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-  #page-trust .trust-card h3{margin:0 0 5px;font-size:16px;font-weight:800;line-height:1.45}
-  #page-trust .trust-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}
+  #page-trust .trust-top{display:flex;align-items:flex-start;gap:16px}
+  #page-trust .trust-top .eyebrow{margin-bottom:24px}
+  #page-trust .trust-lang{margin-left:auto;padding:10px 20px;border-radius:12px;font-size:13.5px;flex:none}
+  #page-trust .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #page-trust .trust-card{padding:26px}
+  #page-trust .trust-card h3{margin:0 0 9px;font-size:17.5px;font-weight:800}
+  #page-trust .trust-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.85}
   #page-trust .trust-card li{margin:2px 0}
   #page-trust .trust-card li b{color:var(--text);font-weight:700}
   #page-trust .trust-card .warn-line{color:#e8930c;font-weight:700}
   @media (prefers-color-scheme:dark){#page-trust .trust-card .warn-line{color:#ffd83d}}
-  #page-trust .sha-card{margin-top:12px;padding:14px 18px}
-  #page-trust .sha-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-  #page-trust .sha-head h3{margin:0;font-size:16px;font-weight:800}
-  #page-trust .sha-head p{margin:0 0 0 auto;font-size:12px;color:var(--muted);text-align:right}
+  #page-trust .sha-card{margin-top:16px;padding:26px}
+  #page-trust .sha-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  #page-trust .sha-head h3{margin:0;font-size:17.5px;font-weight:800}
+  #page-trust .sha-head p{margin:0 0 0 auto;font-size:13px;color:var(--muted);text-align:right;line-height:1.8}
   #page-trust .sha-row{display:grid;grid-template-columns:minmax(300px,384px) 1fr auto;gap:14px;align-items:center;
-    padding:6px 0;border-top:1px solid var(--hair);font-size:12.5px}
+    padding:10px 0;border-top:1px solid var(--hair);font-size:13.5px}
   #page-trust .sha-row .fn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #page-trust .sha-row .fn small{display:inline;margin-left:8px;color:var(--muted);font-weight:500;font-size:11.5px}
-  #page-trust .sha-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
-    color:var(--accent-text);word-break:break-all;line-height:1.55}
-  #page-trust .sha-copy{padding:6px 16px;border-radius:10px;font-size:12.5px;min-height:2rem}
+  #page-trust .sha-row .fn small{display:inline;margin-left:8px;color:var(--muted);font-weight:500;font-size:12px}
+  #page-trust .sha-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+    color:var(--accent-text);word-break:break-all;line-height:1.7}
+  #page-trust .sha-copy{padding:8px 18px;border-radius:10px;font-size:13px;min-height:2.2rem}
   .trust-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(8px);z-index:9999;
     background:var(--mint);color:var(--teal-text);border:1px solid var(--border);border-radius:12px;
     padding:10px 20px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
   .trust-toast.show{opacity:1;transform:translateX(-50%)}
-  /* 桌面一屏：透明页与客户端一致，三档尺寸无滚动（页脚/公告条在该页隐藏，其余页不变） */
-  @media (min-width:821px){
-    body.trust-mode{overflow:hidden}
-    body.trust-mode .topbar,body.trust-mode footer{display:none}
-    #page-trust.active{display:flex;flex-direction:column;height:calc(100dvh - var(--trust-header,75px))}
-    #page-trust>section.trust-sec{flex:1;min-height:0;display:flex;padding:16px 0 74px!important}
-    #page-trust .wrap{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
-    #page-trust .trust-grid{flex:1;min-height:0}
-    #page-trust .trust-card ul{font-size:clamp(11.5px,1.55vh,13px);line-height:1.55}
-    #page-trust .sha-card{flex:none}
-  }
   @media (max-width:1100px){
     .nav{gap:12px}
     .logo img{height:38px}
@@ -1301,16 +1289,6 @@
     .nav-actions{gap:10px}
     .nav .btn{padding:10px 16px}
     .console-link{white-space:nowrap}
-  }
-  @media (min-width:821px) and (max-height:760px){
-    #page-trust>section.trust-sec{padding:12px 0 74px!important}
-    #page-trust .trust-head{margin-bottom:8px}
-    #page-trust .trust-head h2{font-size:26px}
-    #page-trust .trust-head p{font-size:13px;margin-top:2px}
-    #page-trust .trust-card{padding:10px 15px}
-    #page-trust .sha-card{margin-top:10px;padding:10px 16px}
-    #page-trust .sha-row{padding:4px 0}
-    #page-trust .sha-row code{font-size:11px}
   }
   @media (max-width:1000px){
     .nav{gap:8px}
@@ -1320,23 +1298,12 @@
     .nav .btn{padding:9px 12px;font-size:13.5px}
     .console-link{font-size:13.5px}
   }
-  @media (min-width:821px) and (max-height:960px){
-    #page-trust .wrap{zoom:.92}
-    body.trust-en #page-trust .wrap{zoom:.82}
-  }
-  @media (min-width:821px) and (max-height:700px){
-    /* 与客户端一致的等比缩放：小高窗口整页一屏不裁切；底部预留工单悬浮条高度 */
-    header .nav{padding:6px 0}
-    #page-trust>section.trust-sec{padding:10px 0 74px!important}
-    #page-trust .wrap{zoom:.76}
-    body.trust-en #page-trust .wrap{zoom:.71}
-  }
   @media (max-width:960px){
     #page-trust .sha-row{grid-template-columns:minmax(300px,360px) 1fr auto;gap:10px}
-    #page-trust .trust-card{padding:12px 15px}
   }
   @media (max-width:820px){
     #page-trust .trust-grid{grid-template-columns:1fr}
+    #page-trust .trust-card,#page-trust .sha-card{padding:24px 20px}
     #page-trust .sha-row{grid-template-columns:1fr auto}
     #page-trust .sha-row code{grid-column:1/-1;order:3}
     #page-trust .sha-head p{margin-left:0;text-align:left}
@@ -2388,9 +2355,11 @@
 
 <!-- ============ 透明与安全中心（v1.14-2 自 release-candidate-v7 移植） ============ -->
 <div class="page" id="page-trust">
-  <section class="trust-sec">
+  <section style="padding-top:56px">
     <div class="wrap">
-      <div class="trust-head"><div><h2>透明与安全中心</h2><p>保护机制、误报处理与文件校验都在这里公示</p></div><button type="button" class="btn btn-ghost trust-lang" id="trustLangBtn" aria-label="Switch language">EN</button></div>
+      <div class="trust-top"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>透明与安全</span><button type="button" class="btn btn-ghost trust-lang" id="trustLangBtn" aria-label="Switch language">EN</button></div>
+      <h2 class="page-title">透明与安全中心</h2>
+      <p class="sub">保护机制、误报处理与文件校验都在这里公示；<br class="lb">下载后请先核对 SHA256 哈希，与下方标注一致再运行。</p>
       <div class="trust-grid">
         <div class="card trust-card">
           <h3>温控与功耗保护</h3>
@@ -3793,7 +3762,8 @@
   "use strict";
   var DICT={
     "透明与安全":"Trust & Safety","透明与安全中心":"Trust & Safety Center",
-    "保护机制、误报处理与文件校验都在这里公示":"Protection, false-flag guidance and file checks, published here",
+    "保护机制、误报处理与文件校验都在这里公示；":"Protection, false-flag guidance and file checks, published here; ",
+    "下载后请先核对 SHA256 哈希，与下方标注一致再运行。":"verify the SHA256 hash after downloading and run only if it matches below.",
     "温控与功耗保护":"Thermal & power protection",
     "逐卡每 10 秒采样温度、功耗与利用率；温度越线先下调功耗上限与核心频率，持续偏高再阶梯降载，凉快后缓慢恢复。":"Each GPU is sampled every 10s; on thermal limits power cap and core clock step down live, sustained heat steps load down further, recovering slowly once cool.",
     "性能档 83°C 暂停该卡、70°C 恢复":"Performance profile pauses the card at 83°C, resumes at 70°C",
