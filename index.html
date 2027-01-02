@@ -1497,7 +1497,7 @@
       <div class="card dispatch">
         <div class="drow">
           <div class="d1">8GB<small>显存档</small></div>
-          <div class="d2">7B 模型</div>
+          <div class="d2">7B Q4 模型</div>
           <div class="dlist">
             <div class="ditem"><div class="d3"><b>RTX 5060 Ti</b> · 约 88 tok/s<div class="tier-bar"><i data-w="28"></i></div></div><div class="d4">约 31.7 万<small>5060 Ti · Token/小时</small></div></div>
             <div class="ditem"><div class="d3"><b>RTX 5060</b> · 约 75 tok/s<div class="tier-bar"><i data-w="23"></i></div></div><div class="d4">约 27.0 万<small>5060 · Token/小时</small></div></div>
@@ -1505,7 +1505,7 @@
         </div>
         <div class="drow">
           <div class="d1">12GB<small>显存档</small></div>
-          <div class="d2">14B 模型</div>
+          <div class="d2">14B Q4 模型</div>
           <div class="dlist">
             <div class="ditem"><div class="d3"><b>RTX 5070</b> · 约 120 tok/s<div class="tier-bar"><i data-w="38"></i></div></div><div class="d4">约 43.2 万<small>5070 · Token/小时</small></div></div>
             <div class="ditem"><div class="d3"><b>RTX 4070 Ti</b> · 约 115 tok/s<div class="tier-bar"><i data-w="36"></i></div></div><div class="d4">约 41.4 万<small>4070 Ti · Token/小时</small></div></div>
@@ -1514,7 +1514,7 @@
         </div>
         <div class="drow">
           <div class="d1">16GB<small>显存档</small></div>
-          <div class="d2">14B 模型</div>
+          <div class="d2">14B Q4 模型</div>
           <div class="dlist">
             <div class="ditem"><div class="d3"><b>RTX 5080</b> · 约 210 tok/s<div class="tier-bar"><i data-w="66"></i></div></div><div class="d4">约 75.6 万<small>5080 · Token/小时</small></div></div>
             <div class="ditem"><div class="d3"><b>RTX 4080 SUPER</b> · 约 195 tok/s<div class="tier-bar"><i data-w="61"></i></div></div><div class="d4">约 70.2 万<small>4080 SUPER · Token/小时</small></div></div>
@@ -1524,7 +1524,7 @@
         </div>
         <div class="drow">
           <div class="d1">24–32GB<small>推荐档</small></div>
-          <div class="d2">32B 模型</div>
+          <div class="d2">32B Q4 模型</div>
           <div class="dlist">
             <div class="ditem"><div class="d3"><b>RTX 5090</b> · 约 320 tok/s<div class="tier-bar"><i data-w="100"></i></div></div><div class="d4">约 115.2 万<small>5090 · Token/小时 · 参考分配</small></div></div>
             <div class="ditem"><div class="d3"><b>RTX 4090</b> · 约 248 tok/s<div class="tier-bar"><i data-w="78"></i></div></div><div class="d4">约 89.3 万<small>4090 · Token/小时</small></div></div>
@@ -1537,7 +1537,7 @@
         <div class="vrow"><div class="vl">短上下文<br />低并发</div><div class="vstack" aria-hidden="true"><i class="w" style="width:46%">量化权重</i><i class="kv" style="width:16%">KV Cache</i><i class="rt" style="width:10%">开销</i><i class="free" style="width:28%">余量用于批量处理</i></div></div>
         <div class="vrow"><div class="vl">长上下文<br />高并发</div><div class="vstack" aria-hidden="true"><i class="w" style="width:46%">量化权重</i><i class="kv" style="width:38%">KV Cache 占用增加</i><i class="rt" style="width:10%">开销</i><i class="free" style="width:6%"></i></div></div>
       </div>
-      <p class="sub" style="margin:16px 0 0">30 系与算力专用卡按显存档位接入，低算力显卡承接自研大模型任务并参与分配；<br class="lb">10GB 显存（如 RTX 3080）同档接入 14B 模型，为档位例外；<br class="lb">全型号权重排名详见<button type="button" class="inline-link" data-goto="earn">分配与兑换页</button>。</p>
+      <p class="sub" style="margin:16px 0 0">30 系与算力专用卡按显存档位接入，低算力显卡承接自研大模型任务并参与分配；<br class="lb">RTX 3060 12GB 可完整驻留 14B Q4 权重（约 8.5GB），无需 CPU 卸载，余量用于 8K 以内上下文的 KV Cache；10GB 显存（如 RTX 3080）仅短上下文、低并发同档接入；<br class="lb">全型号权重排名详见<button type="button" class="inline-link" data-goto="earn">分配与兑换页</button>。</p>
     </div>
   </section>
 
@@ -1915,7 +1915,7 @@
           <p>整批任务提交至队列，平台逐卡分发执行并回传结果，<b>无需同步等待</b>。</p>
           <div class="limit"><b>限定：</b>完成时间随在线节点浮动，弹性档不承诺截止时限。</div></div>
         <div class="card term"><div class="tt"><h3>量化 + KV Cache<small>Quantization</small></h3><span class="use">实际应用</span></div>
-          <p>7B / 14B / 32B 均为<b>量化版</b>，可部署于消费级显存；剩余显存用于 <b>KV Cache</b>，决定上下文与并发能力。</p>
+          <p>7B / 14B / 32B 均为<b>Q4 量化版</b>，可部署于消费级显存；14B 权重约 8.5GB，12GB 显存可完整驻留、无需 CPU 卸载，剩余显存用于 <b>KV Cache</b>，默认按 8K 以内上下文调度。</p>
           <div class="limit"><b>限定：</b>量化精度与上下文上限以<button type="button" class="inline-link" data-goto-anchor="biz-access">接入说明</button>标注为准，质量与全精度不完全等同，上线前应以样本进行评估。</div></div>
         <div class="card term"><div class="tt"><h3>有效吞吐<small>Effective Throughput</small></h3><span class="use">结算口径</span></div>
           <p>仅统计<b>成功完成并校验通过</b>的输出；重试、被抢占产生的无效计算不计入吞吐与产出。</p>
@@ -1945,22 +1945,22 @@
       <div class="card biz-table">
         <div class="biz-row">
           <div class="b1">8GB 显存档<small>量化后约占 4.5GB</small></div>
-          <div class="b2">7B 量化版</div>
+          <div class="b2">7B Q4 量化版</div>
           <div class="b3"><span class="nb">RTX 5060 Ti 约 <b>88 tok/s</b></span>、<span class="nb">5060 约 <b>75 tok/s</b></span>、<span class="nb">5050 约 <b>55 tok/s</b></span>（批处理合计）；<br class="lb">40 / 30 系 8GB 卡同档接入，适合轻量推理；并发上限受 KV Cache 与上下文长度限制。</div>
         </div>
         <div class="biz-row">
-          <div class="b1">12–16GB 显存档<small>量化后约占 8.5GB · 10GB 同档接入（例外）</small></div>
-          <div class="b2">14B 量化版</div>
-          <div class="b3"><span class="nb">RTX 5080 约 <b>210 tok/s</b></span>、<span class="nb">5070 Ti 约 <b>150 tok/s</b></span>、<span class="nb">5070 约 <b>120 tok/s</b></span>（批处理合计）；<br class="lb">另有 <span class="nb">4080 约 <b>185 tok/s</b></span>、<span class="nb">4070 Ti 约 <b>115 tok/s</b></span>、<span class="nb">4070 SUPER 约 <b>110 tok/s</b></span>、<span class="nb">3060 约 <b>49 tok/s</b></span> 同档接入；<span class="nb">3080（10GB）约 <b>98 tok/s</b></span> 同档接入 14B，为档位例外。<br class="lb">模型规模更大，适用于对回答质量要求较高的场景。</div>
+          <div class="b1">12–16GB 显存档<small>Q4 权重约 8.5GB · 12GB 完整驻留 · 8K 以内上下文</small></div>
+          <div class="b2">14B Q4 量化版</div>
+          <div class="b3"><span class="nb">RTX 5080 约 <b>210 tok/s</b></span>、<span class="nb">5070 Ti 约 <b>150 tok/s</b></span>、<span class="nb">5070 约 <b>120 tok/s</b></span>（批处理合计）；<br class="lb">另有 <span class="nb">4080 约 <b>185 tok/s</b></span>、<span class="nb">4070 Ti 约 <b>115 tok/s</b></span>、<span class="nb">4070 SUPER 约 <b>110 tok/s</b></span>、<span class="nb">3060（12GB）约 <b>49 tok/s</b></span> 同档接入（批处理合计，非单路对话速度）；<span class="nb">3080（10GB）约 <b>98 tok/s</b></span> 仅短上下文、低并发同档接入。<br class="lb">模型规模更大，适用于对回答质量要求较高的场景。</div>
         </div>
         <div class="biz-row">
           <div class="b1">24–32GB 显存档<small>量化后约占 19.5GB · 5090 推荐型号</small></div>
-          <div class="b2">32B 量化版</div>
+          <div class="b2">32B Q4 量化版</div>
           <div class="b3"><span class="nb">RTX 5090 约 <b>320 tok/s</b></span>、<span class="nb">4090 约 <b>248 tok/s</b></span>、<span class="nb">3090 约 <b>165 tok/s</b></span>（批处理合计）；<br class="lb">5090 为消费级档位中批处理合计吞吐最高者，32GB 显存余量可支持更大批量或更长上下文（二者需权衡），上下文上限以<button type="button" class="inline-link" data-goto-anchor="biz-access">接入说明</button>为准。</div>
         </div>
         <div class="biz-row">
           <div class="b1">48GB 及以上专用卡<small>量化后约占 19.5GB · 同档 32B</small></div>
-          <div class="b2">32B 量化版</div>
+          <div class="b2">32B Q4 量化版</div>
           <div class="b3">算力专用卡 <span class="nb">H100（80GB）约 <b>680 tok/s</b></span>、<span class="nb">A100（80GB）约 <b>420 tok/s</b></span>、<span class="nb">L40S（48GB）约 <b>360 tok/s</b></span>、<span class="nb">RTX A6000（48GB）约 <b>155 tok/s</b></span>（批处理合计），为全部档位中最高。</div>
         </div>
       </div>
@@ -1995,7 +1995,7 @@
   <section id="biz-access">
     <div class="wrap">
       <h2>接入方式</h2>
-      <p class="sub">通过商务对接统一接入，无需逐台协商节点。</p>
+      <p class="sub">通过商务对接统一接入，无需逐台协商节点。<br class="lb">三档均为 Q4 量化版；14B 权重约 8.5GB，12GB 节点可完整驻留、无需 CPU 卸载，默认按 8K 以内上下文调度，长上下文或高并发需降批量或升档；本站 tok/s 为批处理合计有效吞吐，非单路对话速度。</p>
       <div class="grid3">
         <div class="card step"><div class="num">1</div><h3>预约与需求确认</h3><p>提交下方表单，确认模型档位、量级与时延要求。<br class="lb"><b>工作日 1 天内响应</b>（内测口径）。</p></div>
         <div class="card step"><div class="num">2</div><h3>开通通道</h3><p>确认档位后开通 API Key / 任务通道，预付充值后按量扣费。</p></div>
@@ -2079,7 +2079,7 @@
 
         <details class="card faq">
           <summary>显卡可运行何种模型？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-          <div class="ans">按显存自动匹配自研量化版模型：<br class="lb"><b>8GB 显存 → 7B</b>（量化后约占 4.5GB，如 RTX 5060 Ti、5060、5050）；<br class="lb"><b>12–16GB 显存 → 14B</b>（约占 8.5GB，如 RTX 5080、5070 Ti、5070、4080、4070 Ti、4070 SUPER、3060）；10GB 显存（如 RTX 3080）同档接入 14B，为档位例外；<br class="lb"><b>24–32GB 显存 → 32B</b>（约占 19.5GB，如推荐型号 RTX 5090、4090、3090），48GB 及以上算力专用卡（H100 / A100 / L40S / RTX A6000）同档 32B。<br class="lb">排名按算力权重由高到低排列，RTX 50 / 40 / 30 系每系 4 款，算力专用卡并列入排名。<br class="lb">显存用于承载量化权重，剩余空间用于 KV Cache 并决定上下文与并发；分配占比由算力权重（按批处理合计有效吞吐 tok/s 标定，非单路速度）与有效运行时长确定。</div>
+          <div class="ans">按显存自动匹配自研 Q4 量化版模型：<br class="lb"><b>8GB 显存 → 7B</b>（量化后约占 4.5GB，如 RTX 5060 Ti、5060、5050）；<br class="lb"><b>12–16GB 显存 → 14B Q4</b>（权重约占 8.5GB，如 RTX 5080、5070 Ti、5070、4080、4070 Ti、4070 SUPER、3060）；3060 的 12GB 可完整驻留权重、无需 CPU 卸载，余量用于 8K 以内上下文的 KV Cache；10GB 显存（如 RTX 3080）仅短上下文、低并发同档接入；<br class="lb"><b>24–32GB 显存 → 32B</b>（约占 19.5GB，如推荐型号 RTX 5090、4090、3090），48GB 及以上算力专用卡（H100 / A100 / L40S / RTX A6000）同档 32B。<br class="lb">排名按算力权重由高到低排列，RTX 50 / 40 / 30 系每系 4 款，算力专用卡并列入排名。<br class="lb">显存用于承载量化权重，剩余空间用于 KV Cache 并决定上下文与并发；分配占比由算力权重（按批处理合计有效吞吐 tok/s 标定，非单路速度）与有效运行时长确定。</div>
         </details>
 
         <details class="card faq">
@@ -2672,51 +2672,51 @@
      既有标定不变（5090=320 为锚、专用卡 H100=680/A100=420/L40S=360），
      其余型号按同系算力/显存带宽比例在锚点之间插值。 */
   var MODELS = [
-    { name:"RTX 5090", full:"GeForce RTX 5090", series:"RTX 50 系", tag:"50系", vram:"32GB", model:"32B 量化版", tps:320, capsule:true },
-    { name:"RTX PRO 6000 Max-Q", full:"NVIDIA RTX PRO 6000 Max-Q", series:"RTX 工作站", tag:"工作站", vram:"96GB", model:"32B 量化版", tps:300, capsule:false },
-    { name:"RTX 4090", full:"GeForce RTX 4090", series:"RTX 40 系", tag:"40系", vram:"24GB", model:"32B 量化版", tps:248, capsule:true },
-    { name:"RTX 5080", full:"GeForce RTX 5080", series:"RTX 50 系", tag:"50系", vram:"16GB", model:"14B 量化版", tps:210, capsule:true },
-    { name:"RTX 4080 SUPER", full:"GeForce RTX 4080 Super", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B 量化版", tps:195, capsule:false },
-    { name:"RTX 5070 Ti", full:"GeForce RTX 5070 Ti", series:"RTX 50 系", tag:"50系", vram:"16GB", model:"14B 量化版", tps:150, capsule:true },
-    { name:"RTX 4080", full:"GeForce RTX 4080", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B 量化版", tps:185, capsule:true },
-    { name:"RTX 4070 Ti SUPER", full:"GeForce RTX 4070 Ti Super", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B 量化版", tps:140, capsule:false },
-    { name:"RTX 5070", full:"GeForce RTX 5070", series:"RTX 50 系", tag:"50系", vram:"12GB", model:"14B 量化版", tps:120, capsule:true },
-    { name:"RTX 3090 Ti", full:"GeForce RTX 3090 Ti", series:"RTX 30 系", tag:"30系", vram:"24GB", model:"32B 量化版", tps:180, capsule:false },
-    { name:"RTX 5000 Ada", full:"NVIDIA RTX 5000 Ada", series:"RTX 工作站", tag:"工作站", vram:"32GB", model:"32B 量化版", tps:175, capsule:false },
-    { name:"RTX 3090", full:"GeForce RTX 3090", series:"RTX 30 系", tag:"30系", vram:"24GB", model:"32B 量化版", tps:165, capsule:true },
-    { name:"RTX 4070 Ti", full:"GeForce RTX 4070 Ti", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B 量化版", tps:115, capsule:true },
-    { name:"RTX 4070 SUPER", full:"GeForce RTX 4070 Super", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B 量化版", tps:110, capsule:true },
-    { name:"RTX 3080 Ti", full:"GeForce RTX 3080 Ti", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B 量化版", tps:118, capsule:false },
-    { name:"RTX 5060 Ti", full:"GeForce RTX 5060 Ti", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B 量化版", tps:88, capsule:false },
-    { name:"RTX 4070", full:"GeForce RTX 4070", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B 量化版", tps:95, capsule:false },
-    { name:"RTX 4000 Ada", full:"NVIDIA RTX 4000 Ada", series:"RTX 工作站", tag:"工作站", vram:"20GB", model:"14B 量化版", tps:85, capsule:false },
-    { name:"RTX 5060", full:"GeForce RTX 5060", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B 量化版", tps:75, capsule:false },
-    { name:"TITAN RTX", full:"NVIDIA TITAN RTX", series:"RTX 工作站", tag:"工作站", vram:"24GB", model:"32B 量化版", tps:78, capsule:false },
-    { name:"RTX 3080", full:"GeForce RTX 3080", series:"RTX 30 系", tag:"30系", vram:"10GB", model:"14B 量化版", tps:98, capsule:true },
-    { name:"RTX 3070 Ti", full:"GeForce RTX 3070 Ti", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B 量化版", tps:72, capsule:false },
-    { name:"RTX 4060 Ti", full:"GeForce RTX 4060 Ti", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B 量化版", tps:70, capsule:false },
-    { name:"RTX 3060 Ti", full:"GeForce RTX 3060 Ti", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B 量化版", tps:68, capsule:false },
-    { name:"RTX 4060", full:"GeForce RTX 4060", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B 量化版", tps:58, capsule:false },
-    { name:"RTX 3070", full:"GeForce RTX 3070", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B 量化版", tps:62, capsule:true },
-    { name:"RTX 5050", full:"GeForce RTX 5050", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B 量化版", tps:55, capsule:false },
-    { name:"RTX 2080 Ti", full:"GeForce RTX 2080 Ti", series:"RTX 20 系", tag:"20系", vram:"11GB", model:"14B 量化版", tps:66, capsule:false },
-    { name:"RTX 3060", full:"GeForce RTX 3060", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B 量化版", tps:49, capsule:true },
-    { name:"RTX 2080 SUPER", full:"GeForce RTX 2080 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B 量化版", tps:60, capsule:false },
-    { name:"RTX 2070 SUPER", full:"GeForce RTX 2070 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B 量化版", tps:52, capsule:false },
-    { name:"RTX 2080", full:"GeForce RTX 2080", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B 量化版", tps:56, capsule:false },
-    { name:"RTX 2060 SUPER", full:"GeForce RTX 2060 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B 量化版", tps:44, capsule:false },
-    { name:"RTX 2070", full:"GeForce RTX 2070", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B 量化版", tps:47, capsule:false },
-    { name:"RTX 2060", full:"GeForce RTX 2060", series:"RTX 20 系", tag:"20系", vram:"6GB", model:"7B 量化版", tps:40, capsule:false },
-    { name:"RTX 3050", full:"GeForce RTX 3050", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B 量化版", tps:35, capsule:false },
-    { name:"GTX 1660 Ti", full:"GeForce GTX 1660 Ti", series:"GTX 16 系", tag:"16系", vram:"6GB", model:"7B 量化版", tps:32, capsule:false },
-    { name:"GTX 1660 SUPER", full:"GeForce GTX 1660 Super", series:"GTX 16 系", tag:"16系", vram:"6GB", model:"7B 量化版", tps:30, capsule:false },
-    { name:"GTX 1660", full:"GeForce GTX 1660", series:"GTX 16 系", tag:"16系", vram:"6GB", model:"7B 量化版", tps:26, capsule:false },
-    { name:"GTX 1650 SUPER", full:"GeForce GTX 1650 Super", series:"GTX 16 系", tag:"16系", vram:"4GB", model:"7B 量化版", tps:21, capsule:false },
-    { name:"GTX 1650", full:"GeForce GTX 1650", series:"GTX 16 系", tag:"16系", vram:"4GB", model:"7B 量化版", tps:17, capsule:false },
-    { name:"NVIDIA H100", full:"NVIDIA H100", series:"算力专用卡", tag:"算力专用卡", vram:"80GB", model:"32B 量化版", tps:680, capsule:true },
-    { name:"NVIDIA A100", full:"NVIDIA A100", series:"算力专用卡", tag:"算力专用卡", vram:"80GB", model:"32B 量化版", tps:420, capsule:true },
-    { name:"NVIDIA L40S", full:"NVIDIA L40S", series:"算力专用卡", tag:"算力专用卡", vram:"48GB", model:"32B 量化版", tps:360, capsule:true },
-    { name:"RTX A6000", full:"NVIDIA RTX A6000", series:"算力专用卡", tag:"算力专用卡", vram:"48GB", model:"32B 量化版", tps:155, capsule:true }
+    { name:"RTX 5090", full:"GeForce RTX 5090", series:"RTX 50 系", tag:"50系", vram:"32GB", model:"32B Q4 量化版", tps:320, capsule:true },
+    { name:"RTX PRO 6000 Max-Q", full:"NVIDIA RTX PRO 6000 Max-Q", series:"RTX 工作站", tag:"工作站", vram:"96GB", model:"32B Q4 量化版", tps:300, capsule:false },
+    { name:"RTX 4090", full:"GeForce RTX 4090", series:"RTX 40 系", tag:"40系", vram:"24GB", model:"32B Q4 量化版", tps:248, capsule:true },
+    { name:"RTX 5080", full:"GeForce RTX 5080", series:"RTX 50 系", tag:"50系", vram:"16GB", model:"14B Q4 量化版", tps:210, capsule:true },
+    { name:"RTX 4080 SUPER", full:"GeForce RTX 4080 Super", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B Q4 量化版", tps:195, capsule:false },
+    { name:"RTX 5070 Ti", full:"GeForce RTX 5070 Ti", series:"RTX 50 系", tag:"50系", vram:"16GB", model:"14B Q4 量化版", tps:150, capsule:true },
+    { name:"RTX 4080", full:"GeForce RTX 4080", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B Q4 量化版", tps:185, capsule:true },
+    { name:"RTX 4070 Ti SUPER", full:"GeForce RTX 4070 Ti Super", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B Q4 量化版", tps:140, capsule:false },
+    { name:"RTX 5070", full:"GeForce RTX 5070", series:"RTX 50 系", tag:"50系", vram:"12GB", model:"14B Q4 量化版", tps:120, capsule:true },
+    { name:"RTX 3090 Ti", full:"GeForce RTX 3090 Ti", series:"RTX 30 系", tag:"30系", vram:"24GB", model:"32B Q4 量化版", tps:180, capsule:false },
+    { name:"RTX 5000 Ada", full:"NVIDIA RTX 5000 Ada", series:"RTX 工作站", tag:"工作站", vram:"32GB", model:"32B Q4 量化版", tps:175, capsule:false },
+    { name:"RTX 3090", full:"GeForce RTX 3090", series:"RTX 30 系", tag:"30系", vram:"24GB", model:"32B Q4 量化版", tps:165, capsule:true },
+    { name:"RTX 4070 Ti", full:"GeForce RTX 4070 Ti", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B Q4 量化版", tps:115, capsule:true },
+    { name:"RTX 4070 SUPER", full:"GeForce RTX 4070 Super", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B Q4 量化版", tps:110, capsule:true },
+    { name:"RTX 3080 Ti", full:"GeForce RTX 3080 Ti", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B Q4 量化版", tps:118, capsule:false },
+    { name:"RTX 5060 Ti", full:"GeForce RTX 5060 Ti", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:88, capsule:false },
+    { name:"RTX 4070", full:"GeForce RTX 4070", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B Q4 量化版", tps:95, capsule:false },
+    { name:"RTX 4000 Ada", full:"NVIDIA RTX 4000 Ada", series:"RTX 工作站", tag:"工作站", vram:"20GB", model:"14B Q4 量化版", tps:85, capsule:false },
+    { name:"RTX 5060", full:"GeForce RTX 5060", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:75, capsule:false },
+    { name:"TITAN RTX", full:"NVIDIA TITAN RTX", series:"RTX 工作站", tag:"工作站", vram:"24GB", model:"32B Q4 量化版", tps:78, capsule:false },
+    { name:"RTX 3080", full:"GeForce RTX 3080", series:"RTX 30 系", tag:"30系", vram:"10GB", model:"14B Q4 量化版", tps:98, capsule:true },
+    { name:"RTX 3070 Ti", full:"GeForce RTX 3070 Ti", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:72, capsule:false },
+    { name:"RTX 4060 Ti", full:"GeForce RTX 4060 Ti", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B Q4 量化版", tps:70, capsule:false },
+    { name:"RTX 3060 Ti", full:"GeForce RTX 3060 Ti", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:68, capsule:false },
+    { name:"RTX 4060", full:"GeForce RTX 4060", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B Q4 量化版", tps:58, capsule:false },
+    { name:"RTX 3070", full:"GeForce RTX 3070", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:62, capsule:true },
+    { name:"RTX 5050", full:"GeForce RTX 5050", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:55, capsule:false },
+    { name:"RTX 2080 Ti", full:"GeForce RTX 2080 Ti", series:"RTX 20 系", tag:"20系", vram:"11GB", model:"14B Q4 量化版", tps:66, capsule:false },
+    { name:"RTX 3060", full:"GeForce RTX 3060", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B Q4 量化版", tps:49, capsule:true },
+    { name:"RTX 2080 SUPER", full:"GeForce RTX 2080 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:60, capsule:false },
+    { name:"RTX 2070 SUPER", full:"GeForce RTX 2070 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:52, capsule:false },
+    { name:"RTX 2080", full:"GeForce RTX 2080", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:56, capsule:false },
+    { name:"RTX 2060 SUPER", full:"GeForce RTX 2060 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:44, capsule:false },
+    { name:"RTX 2070", full:"GeForce RTX 2070", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:47, capsule:false },
+    { name:"RTX 2060", full:"GeForce RTX 2060", series:"RTX 20 系", tag:"20系", vram:"6GB", model:"7B Q4 量化版", tps:40, capsule:false },
+    { name:"RTX 3050", full:"GeForce RTX 3050", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:35, capsule:false },
+    { name:"GTX 1660 Ti", full:"GeForce GTX 1660 Ti", series:"GTX 16 系", tag:"16系", vram:"6GB", model:"7B Q4 量化版", tps:32, capsule:false },
+    { name:"GTX 1660 SUPER", full:"GeForce GTX 1660 Super", series:"GTX 16 系", tag:"16系", vram:"6GB", model:"7B Q4 量化版", tps:30, capsule:false },
+    { name:"GTX 1660", full:"GeForce GTX 1660", series:"GTX 16 系", tag:"16系", vram:"6GB", model:"7B Q4 量化版", tps:26, capsule:false },
+    { name:"GTX 1650 SUPER", full:"GeForce GTX 1650 Super", series:"GTX 16 系", tag:"16系", vram:"4GB", model:"7B Q4 量化版", tps:21, capsule:false },
+    { name:"GTX 1650", full:"GeForce GTX 1650", series:"GTX 16 系", tag:"16系", vram:"4GB", model:"7B Q4 量化版", tps:17, capsule:false },
+    { name:"NVIDIA H100", full:"NVIDIA H100", series:"算力专用卡", tag:"算力专用卡", vram:"80GB", model:"32B Q4 量化版", tps:680, capsule:true },
+    { name:"NVIDIA A100", full:"NVIDIA A100", series:"算力专用卡", tag:"算力专用卡", vram:"80GB", model:"32B Q4 量化版", tps:420, capsule:true },
+    { name:"NVIDIA L40S", full:"NVIDIA L40S", series:"算力专用卡", tag:"算力专用卡", vram:"48GB", model:"32B Q4 量化版", tps:360, capsule:true },
+    { name:"RTX A6000", full:"NVIDIA RTX A6000", series:"算力专用卡", tag:"算力专用卡", vram:"48GB", model:"32B Q4 量化版", tps:155, capsule:true }
   ];
   var MAX_TPS = Math.max.apply(null, MODELS.map(function(m){ return m.tps; }));
   var CARD = 45000000;                 /* 50 元京东卡兑换价 */
