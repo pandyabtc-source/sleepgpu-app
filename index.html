@@ -2230,11 +2230,11 @@
         </div>
         <div class="card support-strip">
           <div>
-            <h3>客服与公告</h3>
-            <p>账号、余额与兑换问题通过控制台客服入口联系；<br class="lb">版本更新与规则变更见站内公告。</p>
+            <h3>工单与公告</h3>
+            <p>账号、余额与兑换问题点击右下角「提交工单」联系；<br class="lb">版本更新与规则变更见站内公告。</p>
           </div>
           <div class="acts">
-            <button type="button" class="btn btn-primary" data-goto="notice">联系客服 / 查看公告</button>
+            <button type="button" class="btn btn-primary" data-goto="notice">查看公告</button>
             <button type="button" class="btn btn-ghost" data-goto="download">下载页（版本与哈希）</button>
           </div>
         </div>
@@ -2340,11 +2340,10 @@
       </div>
       <div class="card support-strip" id="support">
         <div>
-          <h3>联系客服</h3>
-          <p>账号与兑换问题：进入控制台，使用控制台内客服入口。<br class="lb">业务合作：填写商务对接预约单后复制文本，经客服入口发送。</p>
+          <h3>提交工单</h3>
+          <p>账号与兑换问题：登录后点击右下角「提交工单」。<br class="lb">业务合作：填写商务对接预约单后复制文本，经工单发送。</p>
         </div>
         <div class="acts">
-          <button type="button" class="btn btn-primary" data-goto="console">进入控制台联系客服</button>
           <button type="button" class="btn btn-ghost" data-goto-page-anchor="business:biz-contact">业务方预约对接</button>
         </div>
       </div>
@@ -3847,12 +3846,39 @@
 </script>
 
 <!-- v4 工单与兑换接线 -->
-<div id="sgV4Bar" style="position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;gap:8px">
+<style>
+#sgV4Bar{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;gap:8px}
+#sgV4Bar .btn{padding:12px 22px;border-radius:999px;box-shadow:var(--shadow-lg)}
+#sgTicketBtn{background:var(--card-solid);border-color:var(--border);color:var(--text)}
+#sgV4Dlg{max-width:520px;width:92vw;border-radius:20px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);padding:26px;box-shadow:var(--shadow-lg)}
+#sgV4Dlg::backdrop{background:rgba(4,10,24,.62);backdrop-filter:blur(4px)}
+#sgV4Body h3{margin:0 0 6px;font-size:20px;font-weight:900}
+#sgV4Body .tk-sub{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+#sgV4Body label{display:block;margin:14px 0 8px;font-size:13px;font-weight:700}
+#sgV4Body input,#sgV4Body textarea,#sgV4Body select{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+#sgV4Body textarea{resize:vertical;min-height:110px;line-height:1.7}
+#sgV4Body input::placeholder,#sgV4Body textarea::placeholder{color:var(--muted)}
+#sgV4Body input:focus,#sgV4Body textarea:focus,#sgV4Body select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,191,166,.22)}
+.tk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tk-chip{padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:var(--chip-bg);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.tk-chip:active{transform:scale(.97)}
+.tk-chip.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(11,140,220,.32)}
+.tk-msg{min-height:22px;margin:12px 0 0;font-size:13.5px;line-height:1.6}
+.tk-msg.err{color:#ff8a8a}
+.tk-msg.ok{color:var(--teal-text);font-weight:700}
+.tk-acts{display:flex;gap:10px;margin-top:18px}
+.tk-acts .btn{padding:13px 24px}
+.tk-acts #tkSend{flex:1}
+.tk-acts .btn[disabled]{opacity:.55;cursor:default}
+#sgV4Foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#sgV4Close{background:var(--card);border-color:var(--border);color:var(--text);padding:12px 24px}
+</style>
+<div id="sgV4Bar">
 <button id="sgRedeemBtn" type="button" class="btn btn-primary">兑换商城</button>
 <button id="sgTicketBtn" type="button" class="btn">提交工单</button></div>
-<dialog id="sgV4Dlg" style="max-width:520px;width:92vw;border-radius:16px;border:1px solid #2a4a6b;background:#0b1d33;color:#eaf4ff;padding:20px">
+<dialog id="sgV4Dlg">
 <div id="sgV4Body"></div>
-<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button id="sgV4Close" type="button" class="btn">关闭</button></div></dialog>
+<div id="sgV4Foot"><button id="sgV4Close" type="button" class="btn">关闭</button></div></dialog>
 <script>
 (function(){
 var API="https://gpu-api.x-mining.ru/gpuapi";
@@ -3860,15 +3886,29 @@ function tok(){try{return localStorage.getItem("idleGpuToken")||""}catch(e){retu
 function api(path,body){var o={method:body?"POST":"GET",headers:{}};var t=tok();if(t)o.headers.Authorization="Bearer "+t;if(body){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}return fetch(API+path,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||("请求失败 "+r.status));return j})})}
 var dlg=document.getElementById("sgV4Dlg"),body=document.getElementById("sgV4Body");
 document.getElementById("sgV4Close").onclick=function(){dlg.close()};
-function open(html){body.innerHTML=html;if(!dlg.open)dlg.showModal()}
+function open(html,hideFoot){body.innerHTML=html;document.getElementById("sgV4Foot").style.display=hideFoot?"none":"flex";if(!dlg.open)dlg.showModal()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 document.getElementById("sgTicketBtn").onclick=function(){
- if(!tok()){open("<h3>提交工单</h3><p>请先登录账号后再提交工单。</p>");return}
- open('<h3>提交工单</h3><label>类型<br><select id="tkType" style="width:100%"><option>兑换问题</option><option>收益问题</option><option>客户端问题</option><option>账号问题</option><option>其他</option></select></label><label>联系邮箱<br><input id="tkEmail" type="email" style="width:100%"></label><label>内容<br><textarea id="tkText" rows="5" style="width:100%"></textarea></label><p id="tkMsg"></p><button id="tkSend" type="button" class="btn btn-primary">提交</button>');
+ if(!tok()){open('<h3>提交工单</h3><p class="tk-sub">请先登录账号后再提交工单。</p>');return}
+ var types=["兑换问题","收益问题","客户端问题","账号问题","其他"],tkType=types[0];
+ open('<h3>提交工单</h3><p class="tk-sub">账号、余额与兑换问题都可在此提交，处理结果回复到联系邮箱。</p>'
+  +'<label>问题类型</label><div class="tk-chips">'+types.map(function(t,i){return '<button type="button" class="tk-chip'+(i===0?" on":"")+'" data-tk="'+t+'">'+t+'</button>'}).join("")+'</div>'
+  +'<label for="tkEmail">联系邮箱</label><input id="tkEmail" type="email" placeholder="用于接收处理结果" autocomplete="email">'
+  +'<label for="tkText">问题内容</label><textarea id="tkText" rows="5" placeholder="请描述遇到的问题，兑换问题请附商品名称与提交时间"></textarea>'
+  +'<p class="tk-msg" id="tkMsg"></p>'
+  +'<div class="tk-acts"><button id="tkCancel" type="button" class="btn btn-ghost">取消</button><button id="tkSend" type="button" class="btn btn-primary">提交工单</button></div>',true);
+ body.querySelectorAll("[data-tk]").forEach(function(ch){ch.onclick=function(){tkType=ch.dataset.tk;body.querySelectorAll("[data-tk]").forEach(function(c){c.classList.toggle("on",c===ch)})}});
+ document.getElementById("tkCancel").onclick=function(){dlg.close()};
+ api("/me").then(function(me){var em=document.getElementById("tkEmail");if(em&&me&&me.email&&!em.value)em.value=me.email}).catch(function(){});
  document.getElementById("tkSend").onclick=function(){
-  api("/support-ticket",{category:document.getElementById("tkType").value,source:"website",contact_email:document.getElementById("tkEmail").value.trim(),content:document.getElementById("tkText").value.trim()})
-  .then(function(){document.getElementById("tkMsg").textContent="工单已提交，我们会尽快处理。"})
-  .catch(function(e){document.getElementById("tkMsg").textContent=e.message})};
+  var email=document.getElementById("tkEmail").value.trim(),text=document.getElementById("tkText").value.trim(),msg=document.getElementById("tkMsg"),btn=document.getElementById("tkSend");
+  msg.className="tk-msg err";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="请填写正确的联系邮箱。";return}
+  if(text.length<5){msg.textContent="请把问题描述清楚（至少 5 个字）。";return}
+  btn.disabled=true;btn.textContent="提交中…";msg.textContent="";
+  api("/support-ticket",{category:tkType,source:"website",contact_email:email,content:text})
+  .then(function(){msg.className="tk-msg ok";msg.textContent="工单已提交，我们会尽快处理，结果回复到联系邮箱。";btn.textContent="已提交";setTimeout(function(){dlg.close()},1400)})
+  .catch(function(e){msg.textContent=e.message;btn.disabled=false;btn.textContent="提交工单"})};
 };
 document.getElementById("sgRedeemBtn").onclick=function(){
  if(!tok()){open("<h3>兑换商城</h3><p>请先登录账号后再兑换。</p>");return}
