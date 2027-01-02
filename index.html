@@ -1369,7 +1369,6 @@
             免费下载客户端
           </a>
           <button type="button" class="btn btn-ghost" data-goto="earn">测算显卡分配量</button>
-          <button type="button" class="btn btn-ghost sg-detect-btn">检测我的显卡</button>
         </div>
         <div class="gpu-rec">
           <span class="pill">
@@ -1636,7 +1635,6 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
           免费下载客户端
         </a>
-        <button type="button" class="btn btn-ghost sg-detect-btn">检测我的显卡</button>
         <button type="button" class="btn btn-ghost" data-goto="help">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.8c1.4 0 2.5 1 2.5 2.2 0 1.7-2.4 2-2.4 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
           查看常见问题
@@ -1652,6 +1650,10 @@
       <div class="card calc">
         <div class="calc-grid">
           <div>
+            <div class="sg-detect-inline">
+              <div><b>不知道显卡型号？</b><span>在本机浏览器初步检测，自动匹配下方选型，不上传硬件信息。</span></div>
+              <button type="button" class="btn btn-primary sg-detect-btn">检测我的显卡</button>
+            </div>
             <label class="lab" for="gpuSelect">显卡型号（49 款 · 按算力权重由高到低）</label>
             <div class="gpu-select-wrap">
               <select id="gpuSelect" class="gpu-select" aria-label="显卡型号（49 款，按算力权重由高到低）"></select>
@@ -2301,7 +2303,6 @@
           <div class="dl-actions">
             <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.14/SleepGPU-Setup-v1.14-test.exe" target="_blank" rel="noopener">从 GitHub 下载客户端</a>
             <button type="button" class="btn btn-ghost" id="copyHash">复制 SHA-256</button>
-            <button type="button" class="btn btn-ghost sg-detect-btn">检测我的显卡</button>
           </div>
           <div class="toast" id="dlToast" role="status" aria-live="polite"></div>
         </div>
@@ -3957,7 +3958,17 @@ document.getElementById("sgRedeemBtn").onclick=function(){
 .sgd-acts .btn{padding:13px 20px}
 .sgd-acts .sgd-main{flex:1}
 .sgd-choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-@media (max-width:480px){.sgd-rows{grid-template-columns:1fr}}
+.sg-detect-inline{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin:0 0 18px;background:linear-gradient(135deg,rgba(0,191,166,.12),rgba(18,135,255,.08))}
+.sg-detect-inline b{display:block;font-size:15px;margin-bottom:3px}
+.sg-detect-inline span{color:var(--muted);font-size:12.5px;line-height:1.6}
+.sg-detect-inline .btn{flex:none;padding:12px 18px;white-space:nowrap}
+#sgDetectDlg{max-width:560px;padding:28px}
+.sgd-acts{display:grid;grid-template-columns:1fr auto auto;align-items:stretch}
+.sgd-acts .btn{justify-content:center;white-space:nowrap}
+.sgd-acts .sgd-main{flex:none}
+.sgd-days{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--card);font-size:14px;line-height:1.7;margin:0}
+@media (max-width:640px){.sg-detect-inline{align-items:flex-start;flex-direction:column}.sg-detect-inline .btn{width:100%}.sgd-acts{grid-template-columns:1fr 1fr}.sgd-acts .sgd-main{grid-column:1/-1}}
+@media (max-width:480px){.sgd-rows{grid-template-columns:1fr 1fr}}
 </style>
 <dialog id="sgDetectDlg" aria-labelledby="sgDetectTitle">
 <div id="sgDetectBody"></div>
@@ -3965,7 +3976,6 @@ document.getElementById("sgRedeemBtn").onclick=function(){
 <script>
 (function(){
   "use strict";
-  var DL = "https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.14/SleepGPU-Setup-v1.14-test.exe";
   var dlg = document.getElementById("sgDetectDlg");
   var body = document.getElementById("sgDetectBody");
   if (!dlg || !body) return;
@@ -3985,9 +3995,8 @@ document.getElementById("sgRedeemBtn").onclick=function(){
   }
   function foot(extra){
     return '<div class="sgd-acts">'
-      + '<a class="btn btn-primary sgd-main" href="' + DL + '" target="_blank" rel="noopener">免费下载客户端</a>'
-      + (extra || "")
-      + '<button type="button" class="btn btn-ghost" data-sgd="manual">手动选择型号</button>'
+      + (extra || '<button type="button" class="btn btn-primary sgd-main" data-sgd="manual">手动选择型号</button>')
+      + (extra ? '<button type="button" class="btn btn-ghost" data-sgd="manual">手动选择</button>' : '')
       + '<button type="button" class="btn btn-ghost" data-sgd="close">关闭</button></div>'
       + '<p class="sgd-note">初步检测在本机浏览器内完成，不上传硬件信息；浏览器读不到真实显存容量与多卡列表，最终型号、显存与档位以客户端检测为准。参考分配为基准任务量假设，实际随当日任务总量浮动。</p>';
   }
@@ -4022,8 +4031,8 @@ document.getElementById("sgRedeemBtn").onclick=function(){
       + '<div class="sgd-cell"><div class="k">算力权重（批处理合计）</div><div class="v">约 ' + m.tps + ' tok/s</div></div>'
       + '<div class="sgd-cell"><div class="k">夜间 8 小时参考分配</div><div class="v">约 ' + calc.fmt(perDay) + ' Token</div></div>'
       + '</div>'
-      + '<p class="sgd-sub">按夜间运行 8 小时、基准任务量测算，约第 <b>' + days + ' 天</b>累计达到 50 元京东卡兑换额度（4,500 万 Token）。</p>'
-      + foot('<button type="button" class="btn btn-ghost" data-sgd="calc" data-idx="' + idx + '">用这张卡测算</button>'));
+      + '<p class="sgd-days">按夜间运行 8 小时、基准任务量测算，约第 <b>' + days + ' 天</b>累计达到 <span class="nb">50 元京东卡</span>兑换额度<span class="nb">（4,500 万 Token）</span>。</p>'
+      + foot('<button type="button" class="btn btn-primary sgd-main" data-sgd="calc" data-idx="' + idx + '">用这张卡测算</button>'));
   }
   function showAmbiguous(base, options, raw, laptop){
     var calc = window.__sgCalc;
@@ -4042,7 +4051,7 @@ document.getElementById("sgRedeemBtn").onclick=function(){
   function showMsg(title, text, retry){
     show('<h3 id="sgDetectTitle">' + esc(title) + '</h3>'
       + '<p class="sgd-sub">' + text + '</p>'
-      + foot(retry ? '<button type="button" class="btn btn-ghost" data-sgd="retry">重新检测</button>' : ""));
+      + foot(retry ? '<button type="button" class="btn btn-primary sgd-main" data-sgd="retry">重新检测</button>' : ""));
   }
 
   function norm(t){
