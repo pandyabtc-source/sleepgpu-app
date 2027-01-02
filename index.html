@@ -610,7 +610,7 @@
   .chip,.btn,.eyebrow,.net-tags span,.rtag,.rname small,.orow b,.hstat .v small{white-space:nowrap}
   .faq .ans,.legal p,.legal li{line-height:1.95}
   @media (max-width:700px){.lb-d{display:none}}
-  /* 原官网显卡选择框：45 款下拉，与胶囊/测算联动 */
+  /* 原官网显卡选择框：49 款下拉，与胶囊/测算联动 */
   .gpu-select-wrap{position:relative;margin-bottom:12px}
   .gpu-select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;
     font-size:15.5px;font-weight:600;color:var(--text);cursor:pointer;
@@ -1369,6 +1369,7 @@
             免费下载客户端
           </a>
           <button type="button" class="btn btn-ghost" data-goto="earn">测算显卡分配量</button>
+          <button type="button" class="btn btn-ghost sg-detect-btn">检测我的显卡</button>
         </div>
         <div class="gpu-rec">
           <span class="pill">
@@ -1635,6 +1636,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
           免费下载客户端
         </a>
+        <button type="button" class="btn btn-ghost sg-detect-btn">检测我的显卡</button>
         <button type="button" class="btn btn-ghost" data-goto="help">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.8c1.4 0 2.5 1 2.5 2.2 0 1.7-2.4 2-2.4 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
           查看常见问题
@@ -1650,9 +1652,9 @@
       <div class="card calc">
         <div class="calc-grid">
           <div>
-            <label class="lab" for="gpuSelect">显卡型号（45 款 · 按算力权重由高到低）</label>
+            <label class="lab" for="gpuSelect">显卡型号（49 款 · 按算力权重由高到低）</label>
             <div class="gpu-select-wrap">
-              <select id="gpuSelect" class="gpu-select" aria-label="显卡型号（45 款，按算力权重由高到低）"></select>
+              <select id="gpuSelect" class="gpu-select" aria-label="显卡型号（49 款，按算力权重由高到低）"></select>
               <svg class="gpu-select-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
             </div>
             <p class="gpu-select-hint">下拉列表按算力权重（tok/s）由高到低排列，选择后测算结果同步更新；<br class="lb">下方为常用型号快捷选择，选中状态同步显示。</p>
@@ -2299,6 +2301,7 @@
           <div class="dl-actions">
             <a class="btn btn-primary" href="https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.14/SleepGPU-Setup-v1.14-test.exe" target="_blank" rel="noopener">从 GitHub 下载客户端</a>
             <button type="button" class="btn btn-ghost" id="copyHash">复制 SHA-256</button>
+            <button type="button" class="btn btn-ghost sg-detect-btn">检测我的显卡</button>
           </div>
           <div class="toast" id="dlToast" role="status" aria-live="polite"></div>
         </div>
@@ -2665,7 +2668,7 @@
   window.addEventListener("hashchange", fromHash);
 
   /* ---------- 算力测算 ---------- */
-  /* 下拉框 45 款主流 NVIDIA 显卡（展示时按 tps 由高到低排行），capsule 为下方快捷胶囊/排行榜的 16 款；
+  /* 下拉框 49 款主流 NVIDIA 显卡（展示时按 tps 由高到低排行），capsule 为下方快捷胶囊/排行榜的 16 款；
      既有标定不变（5090=320 为锚、专用卡 H100=680/A100=420/L40S=360），
      其余型号按同系算力/显存带宽比例在锚点之间插值。 */
   var MODELS = [
@@ -2684,20 +2687,24 @@
     { name:"RTX 4070 Ti", full:"GeForce RTX 4070 Ti", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B Q4 量化版", tps:115, capsule:true },
     { name:"RTX 4070 SUPER", full:"GeForce RTX 4070 Super", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B Q4 量化版", tps:110, capsule:true },
     { name:"RTX 3080 Ti", full:"GeForce RTX 3080 Ti", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B Q4 量化版", tps:118, capsule:false },
-    { name:"RTX 5060 Ti", full:"GeForce RTX 5060 Ti", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:88, capsule:false },
+    { name:"RTX 5060 Ti", full:"GeForce RTX 5060 Ti 8GB", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:88, capsule:false },
+    { name:"RTX 5060 Ti 16GB", full:"GeForce RTX 5060 Ti 16GB", series:"RTX 50 系", tag:"50系", vram:"16GB", model:"14B Q4 量化版", tps:88, capsule:false },
     { name:"RTX 4070", full:"GeForce RTX 4070", series:"RTX 40 系", tag:"40系", vram:"12GB", model:"14B Q4 量化版", tps:95, capsule:false },
     { name:"RTX 4000 Ada", full:"NVIDIA RTX 4000 Ada", series:"RTX 工作站", tag:"工作站", vram:"20GB", model:"14B Q4 量化版", tps:85, capsule:false },
     { name:"RTX 5060", full:"GeForce RTX 5060", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:75, capsule:false },
     { name:"TITAN RTX", full:"NVIDIA TITAN RTX", series:"RTX 工作站", tag:"工作站", vram:"24GB", model:"32B Q4 量化版", tps:78, capsule:false },
-    { name:"RTX 3080", full:"GeForce RTX 3080", series:"RTX 30 系", tag:"30系", vram:"10GB", model:"14B Q4 量化版", tps:98, capsule:true },
+    { name:"RTX 3080", full:"GeForce RTX 3080 10GB", series:"RTX 30 系", tag:"30系", vram:"10GB", model:"14B Q4 量化版", tps:98, capsule:true },
+    { name:"RTX 3080 12GB", full:"GeForce RTX 3080 12GB", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B Q4 量化版", tps:98, capsule:false },
     { name:"RTX 3070 Ti", full:"GeForce RTX 3070 Ti", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:72, capsule:false },
-    { name:"RTX 4060 Ti", full:"GeForce RTX 4060 Ti", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B Q4 量化版", tps:70, capsule:false },
+    { name:"RTX 4060 Ti", full:"GeForce RTX 4060 Ti 8GB", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B Q4 量化版", tps:70, capsule:false },
+    { name:"RTX 4060 Ti 16GB", full:"GeForce RTX 4060 Ti 16GB", series:"RTX 40 系", tag:"40系", vram:"16GB", model:"14B Q4 量化版", tps:70, capsule:false },
     { name:"RTX 3060 Ti", full:"GeForce RTX 3060 Ti", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:68, capsule:false },
     { name:"RTX 4060", full:"GeForce RTX 4060", series:"RTX 40 系", tag:"40系", vram:"8GB", model:"7B Q4 量化版", tps:58, capsule:false },
     { name:"RTX 3070", full:"GeForce RTX 3070", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:62, capsule:true },
     { name:"RTX 5050", full:"GeForce RTX 5050", series:"RTX 50 系", tag:"50系", vram:"8GB", model:"7B Q4 量化版", tps:55, capsule:false },
     { name:"RTX 2080 Ti", full:"GeForce RTX 2080 Ti", series:"RTX 20 系", tag:"20系", vram:"11GB", model:"14B Q4 量化版", tps:66, capsule:false },
-    { name:"RTX 3060", full:"GeForce RTX 3060", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B Q4 量化版", tps:49, capsule:true },
+    { name:"RTX 3060", full:"GeForce RTX 3060 12GB", series:"RTX 30 系", tag:"30系", vram:"12GB", model:"14B Q4 量化版", tps:49, capsule:true },
+    { name:"RTX 3060 8GB", full:"GeForce RTX 3060 8GB", series:"RTX 30 系", tag:"30系", vram:"8GB", model:"7B Q4 量化版", tps:42, capsule:false },
     { name:"RTX 2080 SUPER", full:"GeForce RTX 2080 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:60, capsule:false },
     { name:"RTX 2070 SUPER", full:"GeForce RTX 2070 Super", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:52, capsule:false },
     { name:"RTX 2080", full:"GeForce RTX 2080", series:"RTX 20 系", tag:"20系", vram:"8GB", model:"7B Q4 量化版", tps:56, capsule:false },
@@ -2729,7 +2736,7 @@
   }
   function $(id){ return document.getElementById(id); }
 
-  /* 显卡选择框：45 款下拉按算力权重（tps）由高到低排行；
+  /* 显卡选择框：49 款下拉按算力权重（tps）由高到低排行；
      option.value 保留 MODELS 原索引，选中与下方胶囊/测算联动不变 */
   var gpuSelect = $("gpuSelect");
   MODELS.map(function(m, i){ return {m:m, i:i}; })
@@ -2836,6 +2843,8 @@
       Math.round(perMonth / MAX_MONTH * 100) + "%。";
   }
   render();
+  window.__sgCalc = { models: MODELS, fmt: fmt, card: CARD,
+    set: function(i){ cur = i; render(); } };
 
   /* ---------- 帮助中心搜索 ---------- */
   var search = $("faqSearch");
@@ -3929,6 +3938,230 @@ document.getElementById("sgRedeemBtn").onclick=function(){
   }});
  }).catch(function(e){open("<h3>兑换商城</h3><p>"+esc(e.message)+"</p>")});
 };
+})();
+</script>
+
+<!-- 网站初步检测显卡（WebGL 本地识别，不上传） -->
+<style>
+#sgDetectDlg{max-width:540px;width:92vw;border-radius:20px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);padding:26px;box-shadow:var(--shadow-lg)}
+#sgDetectDlg::backdrop{background:rgba(4,10,24,.62);backdrop-filter:blur(4px)}
+#sgDetectBody h3{margin:0 0 6px;font-size:20px;font-weight:900}
+#sgDetectBody .sgd-sub{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.sgd-gpu{font-size:22px;font-weight:900;margin:4px 0 2px}
+.sgd-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.sgd-cell{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--card)}
+.sgd-cell .k{font-size:12px;color:var(--muted);margin-bottom:4px}
+.sgd-cell .v{font-size:16px;font-weight:800}
+.sgd-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:12px 0 0}
+.sgd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sgd-acts .btn{padding:13px 20px}
+.sgd-acts .sgd-main{flex:1}
+.sgd-choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+@media (max-width:480px){.sgd-rows{grid-template-columns:1fr}}
+</style>
+<dialog id="sgDetectDlg" aria-labelledby="sgDetectTitle">
+<div id="sgDetectBody"></div>
+</dialog>
+<script>
+(function(){
+  "use strict";
+  var DL = "https://github.com/pandyabtc-source/sleepgpu/releases/download/v1.14/SleepGPU-Setup-v1.14-test.exe";
+  var dlg = document.getElementById("sgDetectDlg");
+  var body = document.getElementById("sgDetectBody");
+  if (!dlg || !body) return;
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function open(html){ body.innerHTML = html; if (!dlg.open) dlg.showModal(); }
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+
+  function gotoCalc(focusSelect){
+    dlg.close();
+    if (location.hash !== "#earn") location.hash = "earn";
+    setTimeout(function(){
+      var el = document.getElementById("calc-section");
+      if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      if (focusSelect){ var sel = document.getElementById("gpuSelect"); if (sel) sel.focus(); }
+    }, 60);
+  }
+  function foot(extra){
+    return '<div class="sgd-acts">'
+      + '<a class="btn btn-primary sgd-main" href="' + DL + '" target="_blank" rel="noopener">免费下载客户端</a>'
+      + (extra || "")
+      + '<button type="button" class="btn btn-ghost" data-sgd="manual">手动选择型号</button>'
+      + '<button type="button" class="btn btn-ghost" data-sgd="close">关闭</button></div>'
+      + '<p class="sgd-note">初步检测在本机浏览器内完成，不上传硬件信息；浏览器读不到真实显存容量与多卡列表，最终型号、显存与档位以客户端检测为准。参考分配为基准任务量假设，实际随当日任务总量浮动。</p>';
+  }
+  function bind(){
+    body.querySelectorAll("[data-sgd]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var a = b.dataset.sgd;
+        if (a === "close") dlg.close();
+        else if (a === "manual") gotoCalc(true);
+        else if (a === "calc"){
+          if (window.__sgCalc) window.__sgCalc.set(+b.dataset.idx);
+          gotoCalc(false);
+        } else if (a === "pick") showResult(+b.dataset.idx, b.dataset.raw || "");
+        else if (a === "retry") detect();
+      });
+    });
+  }
+  function show(html){ open(html); bind(); }
+
+  function showResult(idx, raw, laptop){
+    var calc = window.__sgCalc; if (!calc) return;
+    var m = calc.models[idx];
+    var perDay = m.tps * 3600 * 8;
+    var days = Math.ceil(calc.card / perDay);
+    show('<h3 id="sgDetectTitle">初步检测结果</h3>'
+      + '<p class="sgd-sub">浏览器当前使用的显卡识别为：</p>'
+      + '<div class="sgd-gpu">' + esc(m.full) + '</div>'
+      + (laptop ? '<p class="sgd-note">识别为笔记本显卡：下方参考值为台式机口径，笔记本功耗墙更低，实际以客户端实测为准。</p>' : '')
+      + '<div class="sgd-rows">'
+      + '<div class="sgd-cell"><div class="k">显存档</div><div class="v">' + esc(m.vram) + '</div></div>'
+      + '<div class="sgd-cell"><div class="k">匹配模型</div><div class="v">自研 ' + esc(m.model) + '</div></div>'
+      + '<div class="sgd-cell"><div class="k">算力权重（批处理合计）</div><div class="v">约 ' + m.tps + ' tok/s</div></div>'
+      + '<div class="sgd-cell"><div class="k">夜间 8 小时参考分配</div><div class="v">约 ' + calc.fmt(perDay) + ' Token</div></div>'
+      + '</div>'
+      + '<p class="sgd-sub">按夜间运行 8 小时、基准任务量测算，约第 <b>' + days + ' 天</b>累计达到 50 元京东卡兑换额度（4,500 万 Token）。</p>'
+      + foot('<button type="button" class="btn btn-ghost" data-sgd="calc" data-idx="' + idx + '">用这张卡测算</button>'));
+  }
+  function showAmbiguous(base, options, raw, laptop){
+    var calc = window.__sgCalc;
+    var chips = options.map(function(o){
+      return '<button type="button" class="tk-chip" data-sgd="pick" data-idx="' + o.idx
+        + '" data-raw="' + esc(raw) + '">' + esc(o.label) + '</button>';
+    }).join("");
+    show('<h3 id="sgDetectTitle">初步检测结果</h3>'
+      + '<p class="sgd-sub">识别到 <b>' + esc(base) + '</b>，该型号有不同显存版本，浏览器读不到真实显存容量，请确认你的版本后定档：</p>'
+      + '<div class="sgd-choices">' + chips + '</div>'
+      + '<p class="sgd-note">不确定显存版本时，可在 Windows 任务管理器「性能 → GPU」中查看专用 GPU 内存；下载客户端后也会自动识别。</p>'
+      + foot(""));
+    if (laptop) body.insertAdjacentHTML("beforeend",
+      '<p class="sgd-note">识别为笔记本显卡，参考值为台式机口径，以客户端实测为准。</p>');
+  }
+  function showMsg(title, text, retry){
+    show('<h3 id="sgDetectTitle">' + esc(title) + '</h3>'
+      + '<p class="sgd-sub">' + text + '</p>'
+      + foot(retry ? '<button type="button" class="btn btn-ghost" data-sgd="retry">重新检测</button>' : ""));
+  }
+
+  function norm(t){
+    return String(t || "").toUpperCase()
+      .replace(/NVIDIA|GEFORCE/g, " ")
+      .replace(/[^A-Z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var AMBIG = {
+    "RTX 3060":    [{label:"12GB 版 · 14B Q4", name:"RTX 3060"}, {label:"8GB 版 · 7B Q4", name:"RTX 3060 8GB"}],
+    "RTX 4060 TI": [{label:"8GB 版 · 7B Q4", name:"RTX 4060 Ti"}, {label:"16GB 版 · 14B Q4", name:"RTX 4060 Ti 16GB"}],
+    "RTX 5060 TI": [{label:"8GB 版 · 7B Q4", name:"RTX 5060 Ti"}, {label:"16GB 版 · 14B Q4", name:"RTX 5060 Ti 16GB"}],
+    "RTX 3080":    [{label:"10GB 版 · 短上下文低并发", name:"RTX 3080"}, {label:"12GB 版 · 14B Q4", name:"RTX 3080 12GB"}]
+  };
+  function matchModel(clean){
+    var calc = window.__sgCalc; if (!calc) return null;
+    var n = " " + norm(clean) + " ";
+    var keys = Object.keys(AMBIG);
+    for (var k = 0; k < keys.length; k++){
+      if (n.indexOf(" " + keys[k] + " ") !== -1){
+        /* 3080 Ti / 3060 Ti 等带 Ti 的先排除 */
+        if (n.indexOf(" " + keys[k] + " TI ") !== -1) continue;
+        var opts = AMBIG[keys[k]].map(function(o){
+          var idx = calc.models.findIndex(function(m){ return m.name === o.name; });
+          return {label:o.label, idx:idx};
+        }).filter(function(o){ return o.idx >= 0; });
+        return {ambiguous: keys[k], options: opts};
+      }
+    }
+    var best = null;
+    calc.models.forEach(function(m, i){
+      [m.name, m.full].forEach(function(nm){
+        var key = norm(nm).replace(/ (8|10|12|16)GB$/, "");
+        if (key && n.indexOf(" " + key + " ") !== -1){
+          if (!best || key.length > best.len) best = {idx:i, len:key.length};
+        }
+      });
+    });
+    return best ? {idx: best.idx} : null;
+  }
+
+  function readWebGL(){
+    try{
+      var c = document.createElement("canvas");
+      var gl = c.getContext("webgl2") || c.getContext("webgl");
+      if (!gl) return "";
+      var ext = gl.getExtension("WEBGL_debug_renderer_info");
+      var r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      return String(r || "");
+    }catch(e){ return ""; }
+  }
+  function cleanRenderer(r){
+    var m = r.match(/^ANGLE \((.+)\)$/);
+    if (m){
+      var parts = m[1].split(", ");
+      r = parts.length > 1 ? parts.slice(1).join(", ") : m[1];
+    }
+    return r.replace(/\(0x[0-9a-fA-F]+\)/g, " ")
+      .replace(/\bDirect3D.*$/i, " ").replace(/\bOpenGL.*$/i, " ")
+      .replace(/\bVulkan.*$/i, " ").replace(/\s+/g, " ").trim();
+  }
+  function webgpuVendor(){
+    if (!navigator.gpu || !navigator.gpu.requestAdapter) return Promise.resolve("");
+    return Promise.race([
+      navigator.gpu.requestAdapter().then(function(a){
+        return a && a.info ? String(a.info.vendor || "") : "";
+      }).catch(function(){ return ""; }),
+      new Promise(function(res){ setTimeout(function(){ res(""); }, 800); })
+    ]);
+  }
+
+  function detect(){
+    show('<h3 id="sgDetectTitle">正在初步检测…</h3><p class="sgd-sub">读取浏览器当前使用的显卡型号，本机完成、不上传。</p>');
+    var ua = navigator.userAgent || "";
+    var isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
+    var isWin = /Windows/i.test(ua);
+    var raw = readWebGL();
+    var clean = cleanRenderer(raw);
+    var up = clean.toUpperCase();
+    var laptop = /LAPTOP/.test(up);
+    function finish(vendor){
+      if (isMobile){
+        showMsg("请用电脑打开检测",
+          "当前为手机浏览器，客户端为 Windows 64 位程序。请在装有显卡的 Windows 电脑上打开本页再检测，或先手动选择型号测算。");
+        return;
+      }
+      if (!clean || /SWIFTSHADER|LLVPIPE|SOFTWARE|MICROSOFT BASIC/.test(up)){
+        showMsg("未检测到显卡型号",
+          "浏览器当前为软件渲染或型号被打码，常见于硬件加速关闭、远程桌面或虚拟机。可在浏览器设置中开启硬件加速后重新检测，或手动选择型号测算。", true);
+        return;
+      }
+      if (/INTEL|IRIS|UHD|XE GRAPHICS/.test(up) || /AMD RADEON\(TM\) GRAPHICS|RADEON VEGA|APPLE/.test(up)){
+        showMsg("浏览器当前使用核显",
+          "初步检测到的是集成显卡（" + esc(clean) + "），未检测到独立显卡。笔记本双卡常见此情况：可手动选择独显型号测算，或在 Windows「设置 → 系统 → 显示 → 图形」中把浏览器设为高性能 GPU 后重新检测。下载客户端后会自动识别独显。", true);
+        return;
+      }
+      if (/RADEON RX|AMD RADEON/.test(up)){
+        showMsg("暂不在推荐范围",
+          "初步检测到 AMD 显卡（" + esc(clean) + "）。客户端现行推荐范围以 NVIDIA 显卡为主，该卡暂不参与推荐；可手动选择相近 NVIDIA 型号了解测算口径。");
+        return;
+      }
+      var hit = matchModel(clean);
+      if (hit && hit.ambiguous){ showAmbiguous(hit.ambiguous, hit.options, clean, laptop); return; }
+      if (hit){ showResult(hit.idx, clean, laptop); return; }
+      if (/RTX|GTX|QUADRO|TESLA|TITAN/.test(up) || vendor === "nvidia"){
+        showMsg("识别到 NVIDIA 显卡，未匹配到库内型号",
+          "初步检测为「" + esc(clean) + "」，站内 49 款库中暂无完全对应条目。可手动选择相近型号测算，下载客户端后会自动识别并定档。");
+        return;
+      }
+      showMsg("未检测到可匹配的显卡",
+        "初步检测结果为「" + esc(clean) + "」，暂无法匹配档位。可手动选择型号测算，或下载客户端自动识别。");
+    }
+    webgpuVendor().then(finish, function(){ finish(""); });
+    if (!isWin && !isMobile){
+      /* 非 Windows 仍检测，但结果页脚注已说明客户端为 Windows；此处不拦截 */
+    }
+  }
+  document.querySelectorAll(".sg-detect-btn").forEach(function(b){
+    b.addEventListener("click", detect);
+  });
 })();
 </script>
 </body>
