@@ -1675,7 +1675,7 @@
             <div class="big"><span id="outMonth"></span> <small>Token / 每月</small></div>
             <div class="orow"><span>每小时参考分配</span><b id="outHour"></b></div>
             <div class="orow"><span>每天参考分配</span><b id="outDay"></b></div>
-            <div class="orow"><span>累计达到 50 元京东卡兑换额度（4,500 万 Token）</span><b class="hl" id="outDays"></b></div>
+            <div class="orow"><span>累计达到 <span class="nb">50 元</span>京东卡兑换额度<span class="nb">（4,500 万 Token）</span></span><b class="hl" id="outDays"></b></div>
             <div class="orow"><span>每月约可兑换</span><b id="outGross"></b></div>
             <div class="calc-foot">
               <div class="mbar" aria-hidden="true"><i id="monthBar" style="width:10%"></i></div>
@@ -2242,7 +2242,7 @@
           <div class="card hstat"><div class="v" id="conStatToday">— <small>Token</small></div><div class="k">今日分配量</div></div>
           <div class="card hstat"><div class="v" id="conStatWeek">— <small>Token</small></div><div class="k">本周分配量</div></div>
           <div class="card hstat"><div class="v" id="conStatRuntime">— <small>小时</small></div><div class="k">今日有效运行时长，<br class="lb">暂停与本地使用不计入</div></div>
-          <div class="card hstat"><div class="v" id="conStatNeed">— <small>Token</small></div><div class="k" id="conStatNeedCap">距 50 元京东卡（4,500 万 Token）尚需额度</div></div>
+          <div class="card hstat"><div class="v" id="conStatNeed">— <small>Token</small></div><div class="k" id="conStatNeedCap">距 50 元京东卡（4,500 万 Token）尚需额度</div></div>
         </div>
       </div>
 
@@ -3113,16 +3113,16 @@
     var pct = pending == null ? 0 : Math.min(100, Math.max(0, pending / CARD * 100));
     $("conBalanceBar").style.width = pct.toFixed(1) + "%";
     $("conBalanceCap").textContent = pending == null ? "余额同步中…" :
-      pending >= CARD ? "已达到 50 元京东卡（4,500 万 Token）兑换额度，可在兑换商城提交。" :
-      "距 50 元京东卡（4,500 万 Token）尚需 " + fmtTokUnit(CARD - pending) + "，已累计 " + pct.toFixed(1).replace(/\.0$/, "") + "%。";
+      pending >= CARD ? "已达到 50 元京东卡（4,500 万 Token）兑换额度，可在兑换商城提交。" :
+      "距 50 元京东卡（4,500 万 Token）尚需 " + fmtTokUnit(CARD - pending) + "，已累计 " + pct.toFixed(1).replace(/\.0$/, "") + "%。";
     $("conStatToday").innerHTML = fmtTok(today) + " <small>Token</small>";
     $("conStatWeek").innerHTML = fmtTok(week) + " <small>Token</small>";
     var runtime = earn && earn.today ? numOrNull(earn.today.runtime_hours) : null;
     $("conStatRuntime").innerHTML = (runtime == null ? "—" : runtime.toFixed(2).replace(/\.?0+$/, "")) + " <small>小时</small>";
     $("conStatNeed").innerHTML = (pending == null ? "—" : fmtTok(Math.max(0, CARD - pending))) + " <small>Token</small>";
     $("conStatNeedCap").textContent = pending != null && pending >= CARD ?
-      "已达到 50 元京东卡（4,500 万 Token）兑换额度" :
-      "距 50 元京东卡（4,500 万 Token）尚需额度" + (pending == null ? "" : "，已累计 " + pct.toFixed(1).replace(/\.0$/, "") + "%");
+      "已达到 50 元京东卡（4,500 万 Token）兑换额度" :
+      "距 50 元京东卡（4,500 万 Token）尚需额度" + (pending == null ? "" : "，已累计 " + pct.toFixed(1).replace(/\.0$/, "") + "%");
     /* 近 7 天柱图：daily_tokens 按日真实入账（展示 Token） */
     var rows = (earn && Array.isArray(earn.daily_tokens)) ? earn.daily_tokens.slice() : [];
     var byDay = {};
